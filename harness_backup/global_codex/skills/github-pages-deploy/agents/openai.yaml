@@ -1,0 +1,7 @@
+interface:
+  display_name: "GitHub Pages Deploy"
+  short_description: "One-pass GitHub Pages deployment"
+  default_prompt: "Use $github-pages-deploy to validate this project, commit and push it to GitHub, configure GitHub Pages Actions, and verify the live URL."
+
+policy:
+  allow_implicit_invocation: true

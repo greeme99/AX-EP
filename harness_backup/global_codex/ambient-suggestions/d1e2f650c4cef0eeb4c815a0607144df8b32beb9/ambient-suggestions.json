@@ -1,0 +1,67 @@
+{
+  "projectRoot": "/Users/greeme/Antigravity/R&D Portal",
+  "generatedAtMs": 1785020215140,
+  "currentSuggestionIds": [],
+  "suggestions": [
+    {
+      "id": "7d627aa2-5564-4a7b-95b4-d7607404b1de",
+      "title": "Turn the blank homepage into the AX R&D dashboard demo",
+      "description": "`apps/web/src/app/page.tsx` is still the stock Next.js starter, while `prototype/`, the screen spec, and mock KPI data are already in this repo. You also sent the architecture/spec bundle externally on July 3, so Codex can turn the homepage into something presentation-ready now.",
+      "prompt": "Replace the starter Next.js homepage in this project with the AX Platform R&D dashboard from `prototype/`, using the existing mock data and the local screen-definition docs so it looks and behaves like the intended MVP.",
+      "appIds": [
+        "2128aebfecb84f64a069897515042a44"
+      ],
+      "status": "pending",
+      "createdAtMs": 1783484691472,
+      "updatedAtMs": 1783484691472
+    },
+    {
+      "id": "288578d1-8d8f-46ef-9822-47d707ea4d1a",
+      "title": "Build the project list and detail flow on top of the existing Nest API",
+      "description": "The backend already has Prisma models plus `GET /api/v1/projects` and `GET /api/v1/projects/:id`, but the frontend still has no `/projects` flow. Codex can wire the core hub screen next so the dashboard drills into real project, stage, document, approval, test, change, and issue data instead of stopping at a mock landing page.",
+      "prompt": "Create the `/projects` list and `/projects/[id]` detail flow in this repo, reusing the existing NestJS projects API and the local R&D portal specs so the dashboard can drill into a realistic end-to-end MVP workflow.",
+      "appIds": [
+        "2128aebfecb84f64a069897515042a44"
+      ],
+      "status": "pending",
+      "createdAtMs": 1783484691472,
+      "updatedAtMs": 1783484691472
+    },
+    {
+      "id": "3a4cd3fe-1b80-4fd5-ba9e-a94a8904da0c",
+      "title": "Seed tomorrow’s AX-ERP demo with real AX initiative data",
+      "description": "You viewed `2025_AX_추진과제_all.pdf` on Drive today, and `월례회의` is on July 10. The current AX-ERP UI is still static mock data, so Codex can turn that document into believable dashboard metrics and module tables before the meeting.",
+      "prompt": "Use the Google Drive file `2025_AX_추진과제_all.pdf` that I viewed today to replace the static mock metrics and tables in this AX-ERP project with realistic seeded data for the most relevant initiatives, so the dashboard is demo-ready for tomorrow's monthly meeting.",
+      "appIds": [
+        "5f3c8c41a1e54ad7a76272c89e2554fa"
+      ],
+      "status": "pending",
+      "createdAtMs": 1783605804392,
+      "updatedAtMs": 1783605804392
+    },
+    {
+      "id": "e093bd7c-f9d5-4b81-ab8c-b3a005d057e1",
+      "title": "Reconnect the AX-ERP screens to the NestJS backend",
+      "description": "The latest repo commit reworked the app into an AX-ERP suite, but the frontend still renders hard-coded module data while the backend already has Prisma-backed services. Codex can close that gap now so this stops being a static shell.",
+      "prompt": "Audit this repo and replace the current hard-coded AX-ERP frontend data flow with real calls to the existing NestJS/Prisma backend where possible, adding the minimum API or seed data needed so the main dashboard and one or two core modules are actually live.",
+      "appIds": [
+        "76869538009648d5b282a4bb21c3d157"
+      ],
+      "status": "pending",
+      "createdAtMs": 1783605804392,
+      "updatedAtMs": 1783605804392
+    },
+    {
+      "id": "7e2abcb7-bc77-4d40-b7b3-ca0c7037d6bd",
+      "title": "Build the missing AX task portfolio page at /projects",
+      "description": "`/projects` currently just redirects to `/sales`, while today's Drive material includes a concrete AX rollout list with 완료, 진행중, 확산과제, and 신규과제. Codex can turn that gap into a real portfolio page instead of leaving a dead route in tomorrow’s demo.",
+      "prompt": "Create a real `/projects` page for this AX-ERP project by using the AX initiative lists from the Drive materials I viewed today, with filters for 완료, 진행중, 확산과제, and 신규과제, and make it match the current ERP visual style.",
+      "appIds": [
+        "5f3c8c41a1e54ad7a76272c89e2554fa"
+      ],
+      "status": "pending",
+      "createdAtMs": 1783605804392,
+      "updatedAtMs": 1783605804392
+    }
+  ]
+}

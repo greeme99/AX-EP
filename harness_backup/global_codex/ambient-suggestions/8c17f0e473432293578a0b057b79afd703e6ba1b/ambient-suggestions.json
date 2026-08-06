@@ -1,0 +1,47 @@
+{
+  "projectRoot": "/Users/greeme/Documents/5. AX-Demo/VLM-AOI",
+  "generatedAtMs": 1783496757961,
+  "currentSuggestionIds": [
+    "de03855b-e944-4e7b-874b-3b5c3c99ed1e",
+    "c0ea89e5-cbe3-4c1b-a142-c7f5abaf015b",
+    "d2c4c540-45b0-4a4a-9854-f2e4f30fe8fa"
+  ],
+  "suggestions": [
+    {
+      "id": "de03855b-e944-4e7b-874b-3b5c3c99ed1e",
+      "title": "Turn the award-winning SW BOX AOI into a deployment-ready full-stack pilot",
+      "description": "The July 8, 2026 SJI completion report names this vision inspection app as a top case, and the next phase calls for AI server and ERP/MES linkage. `fullstack/` is still effectively empty, so Codex can scaffold the missing FastAPI + React version now from the working HTML.",
+      "prompt": "Use this VLM-AOI project to scaffold the missing full-stack pilot for the SW BOX vision inspection app. Port the current HTML logic into a FastAPI backend plus a minimal React frontend in `fullstack/`, prioritizing camera ingestion, ROI/master image handling, inspection result streaming, and a clean path toward ERP/MES integration.",
+      "appIds": [
+        "2128aebfecb84f64a069897515042a44"
+      ],
+      "status": "pending",
+      "createdAtMs": 1783496757961,
+      "updatedAtMs": 1783496757961
+    },
+    {
+      "id": "c0ea89e5-cbe3-4c1b-a142-c7f5abaf015b",
+      "title": "Add MES-ready inspection exports before the SJI follow-up turns data-linked",
+      "description": "The July 8, 2026 SJI report pushes the next stage toward ERP/MES backend integration and away from ad hoc sheet-based tracking, while this app mainly saves XLSX and local state today. Codex can add structured result logs with the barcode and inspection metadata you will need later.",
+      "prompt": "Extend the current standalone AOI app so inspection results are exportable in MES-ready structured formats, not just XLSX. Add JSON/CSV export and/or append-only result logs with barcode, channel, ROI/model info, similarity scores, timestamps, and saved image paths so this project is ready for the 2026 H2 data-link stage.",
+      "appIds": [
+        "2128aebfecb84f64a069897515042a44"
+      ],
+      "status": "pending",
+      "createdAtMs": 1783496757961,
+      "updatedAtMs": 1783496757961
+    },
+    {
+      "id": "d2c4c540-45b0-4a4a-9854-f2e4f30fe8fa",
+      "title": "Build a training mode from this AOI demo for the new AX survey",
+      "description": "You sent an AX pre-survey today asking about hands-on AI training, quality analysis, and vibe coding. This project is a concrete manufacturing-quality use case, so Codex can turn it into a workshop-friendly build instead of making you demo raw dev tooling.",
+      "prompt": "Turn this VLM-AOI project into a workshop-friendly training build for the AX pre-survey audience. Add a training/demo mode that loads sample assets, exposes ROI/template/DL similarity overlays clearly, and makes the quality-inspection flow easy to show in a hands-on session without requiring live hardware setup.",
+      "appIds": [
+        "2128aebfecb84f64a069897515042a44"
+      ],
+      "status": "pending",
+      "createdAtMs": 1783496757961,
+      "updatedAtMs": 1783496757961
+    }
+  ]
+}

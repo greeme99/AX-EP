@@ -1,0 +1,35 @@
+{
+  "mcpServers": {
+    "GitKraken": {
+      "args": [
+        "mcp",
+        "--host=antigravity",
+        "--source=gitlens",
+        "--scheme=antigravity"
+      ],
+      "command": "/Users/greeme/Library/Application Support/Antigravity/User/globalStorage/eamodio.gitlens/gk",
+      "type": "stdio"
+    },
+    "notebooks": {
+      "command": "node",
+      "args": [
+        "/Users/greeme/.antigravity-ide/extensions/googlecloudtools.datacloud-0.7.2-universal/mcp_servers/cli/mcp_proxy_bundle.js",
+        "notebooks-antigravityide"
+      ]
+    },
+    "visualization": {
+      "command": "node",
+      "args": [
+        "/Users/greeme/.antigravity-ide/extensions/googlecloudtools.datacloud-0.7.2-universal/mcp_servers/cli/mcp_proxy_bundle.js",
+        "visualization-antigravityide"
+      ]
+    },
+    "context": {
+      "command": "node",
+      "args": [
+        "/Users/greeme/.antigravity-ide/extensions/googlecloudtools.datacloud-0.7.2-universal/mcp_servers/cli/mcp_proxy_bundle.js",
+        "context-antigravityide"
+      ]
+    }
+  }
+}

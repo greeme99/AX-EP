@@ -1,0 +1,299 @@
+{
+  "projectRoot": "/Users/greeme/Documents/3.Antigravity/VLM-동작분석",
+  "generatedAtMs": 1779697261345,
+  "currentSuggestionIds": [
+    "7d4f6247-19ef-45be-a4f9-45873f0c3260",
+    "21dd51fe-e23c-410f-bf99-269f02d42bab",
+    "a8726f55-5fc9-4782-8641-3b2986387fbf"
+  ],
+  "suggestions": [
+    {
+      "id": "d6aa50ed-f643-48ff-ab7b-8e5ab7a29929",
+      "title": "Align the prototype with the UI guide",
+      "description": "Google Drive shows an Apr 29 UI/UX guide for this exact VLM motion-analysis app, but today’s `index.html` still lacks the prompt textarea, confidence view, and Gemini 2.5 Flash option that guide calls for. Codex can merge that spec into the local prototype before the doc and HTML drift further apart.",
+      "prompt": "Use the Apr 29 Google Drive document `VLM 기반 동작 분석 웹 플랫폼 제작 가이드` as the source of truth and update this local `index.html` to match it. Add the analysis prompt textarea, a confidence visualization area, and a Gemini 2.5 Flash model option while preserving the current dashboard style.",
+      "appIds": [
+        "5f3c8c41a1e54ad7a76272c89e2554fa"
+      ],
+      "status": "pending",
+      "createdAtMs": 1777552171731,
+      "updatedAtMs": 1777552171731
+    },
+    {
+      "id": "0c2f048e-9cd2-49ae-a072-e5ff6e8ff4f5",
+      "title": "Replace the fake analysis flow",
+      "description": "Today’s `index.html` still runs analysis with timed steps and random `buildData()` events, while the Apr 28 development guide in the same project folder defines a real FastAPI/OpenCV/Mediapipe/VLM JSON pipeline. Codex can turn the upload screen into a real integration scaffold instead of a simulation.",
+      "prompt": "Replace the simulated analysis flow in this project with a real integration scaffold. Remove the random `buildData()` pipeline, define a concrete request/response contract for the FastAPI/OpenCV/Mediapipe/VLM flow described in `VLM_동작분석_웹앱개발_가이드.md`, and wire the UI to parse real JSON results with a mock fallback only when the backend is unavailable.",
+      "appIds": [
+        "5f3c8c41a1e54ad7a76272c89e2554fa"
+      ],
+      "status": "pending",
+      "createdAtMs": 1777552171731,
+      "updatedAtMs": 1777552171731
+    },
+    {
+      "id": "390fb522-6d92-43fb-9bd8-345cb96928b9",
+      "title": "Externalize the MODAPTS rule set",
+      "description": "The current prototype hard-codes a narrow MODAPTS table and simple waste heuristics, but your Drive folder already contains the Apr 28 guide plus multiple April research PDFs on richer MODAPTS mappings. Codex can move those rules into data files so the analyzer stops depending on one large inline JS block.",
+      "prompt": "Refactor this prototype so the MODAPTS codes, labels, time values, and waste heuristics are loaded from external JSON/config instead of being hard-coded in `index.html`. Keep the current UI behavior, but make the rule set easy to expand from the project’s VLM/MODAPTS research docs.",
+      "appIds": [
+        "5f3c8c41a1e54ad7a76272c89e2554fa"
+      ],
+      "status": "pending",
+      "createdAtMs": 1777552171731,
+      "updatedAtMs": 1777552171731
+    },
+    {
+      "id": "3991bd78-3545-4137-b1f5-d74acfa779d9",
+      "title": "Add real Time Prism Excel export",
+      "description": "Your May 1 Google Drive Time Prism spec explicitly calls for a standard-work Excel output with formulas, conditional formatting, and takt-time warning icons. The local app currently exports Time Prism as CSV, JSON, and PDF only, so this is a clear next gap after the new Time Prism tab work.",
+      "prompt": "Use the May 1 `타임프리즘(Time Prism) 기반 영상 분석 및 표준시간 산출 웹앱 개발 명세서` as the source of truth and upgrade this local Time Prism report flow to generate a real Excel standard-work workbook, not just CSV/JSON/PDF. Include the spec’s column formulas, color coding by work type, and a visible takt-time overrun warning treatment while preserving the current browser-based prototype flow.",
+      "appIds": [
+        "5f3c8c41a1e54ad7a76272c89e2554fa"
+      ],
+      "status": "pending",
+      "createdAtMs": 1777701289680,
+      "updatedAtMs": 1777701289680
+    },
+    {
+      "id": "da22a226-590b-4ab1-a821-d161592c55c4",
+      "title": "Sync Gantt replay with the video",
+      "description": "The May 1 Time Prism spec requires drag-and-drop balancing with video-timeline sync and a current time line during preview. In `index.html`, I see drag/drop, click-to-seek, and a preview bar, but not a true live current-time line tied to replay and reassignment behavior.",
+      "prompt": "Tighten the Time Prism balancing UX in this local `index.html`. Make the Gantt replay and the uploaded video stay in sync with a real current-time line, and ensure drag-and-drop reassignment gives immediate visual/video feedback that matches the May 1 Time Prism spec.",
+      "appIds": [
+        "5f3c8c41a1e54ad7a76272c89e2554fa"
+      ],
+      "status": "pending",
+      "createdAtMs": 1777701289680,
+      "updatedAtMs": 1777701289680
+    },
+    {
+      "id": "9cf51520-b588-4b76-ada5-0fbdec94e936",
+      "title": "Match Time Prism ST math to spec",
+      "description": "The new Time Prism spec defines NT as observed average time times rating, then ST with structured P/F/D allowance rules by work intensity. The current prototype only exposes a single allowance percent and switches between `MODAPTS 이론 NT` or raw observed time, so the calculation model is still simplified.",
+      "prompt": "Update the Time Prism standard-time calculation in this project so it matches the May 1 spec. Add a proper rating-based NT path plus explicit P/F/D allowance handling by work intensity, and surface the breakdown clearly in the `ST 산출 · PDF 여유율` area instead of the current single-percent shortcut.",
+      "appIds": [
+        "5f3c8c41a1e54ad7a76272c89e2554fa"
+      ],
+      "status": "pending",
+      "createdAtMs": 1777701289680,
+      "updatedAtMs": 1777701289680
+    },
+    {
+      "id": "9210e143-1d1a-455c-ad38-73cf0f4be81a",
+      "title": "Fix Time Prism float and critical path math",
+      "description": "You viewed the May 1 `타임프리즘 TF FF DF 실제 계산 사례` doc, and the current `index.html` still computes FF/DF from a serial placeholder in `tpComputeBalance()`. That makes most FF values collapse to 0 and weakens the CP and TT-overrun signals in the new Time Prism balance view.",
+      "prompt": "Use the May 1 `타임프리즘 TF FF DF 실제 계산 사례` as the reference and fix the Time Prism float calculation in this project. In `index.html`, replace the current serial-placeholder `tpComputeBalance()` logic with TF/FF/DF math that matches the actual worker/task arrangement shown in the Gantt, then update the CP and TT-overrun indicators so the balance table and chart are trustworthy after drag-and-drop rebalancing.",
+      "appIds": [
+        "5f3c8c41a1e54ad7a76272c89e2554fa"
+      ],
+      "status": "pending",
+      "createdAtMs": 1777805463372,
+      "updatedAtMs": 1777805463372
+    },
+    {
+      "id": "7b70a37b-928f-42ec-a15f-8acf4744c875",
+      "title": "Make 3D ROI changes rebalance the line",
+      "description": "The May 1 strategy/spec docs describe distance-driven MODAPTS changes feeding back into the layout analysis, but the current `tpRenderSimulation()` only shows a side calculation. It does not update Time Prism segments, Gantt load, or efficiency when the bin distance changes.",
+      "prompt": "Upgrade the `3D ROI 시뮬레이션` panel in this local Time Prism app so distance changes are not just informational. When the user changes the current/improved bin distance, apply the resulting MODAPTS movement-code change back into the relevant Time Prism segment(s), rerun the Gantt/balance/ST calculations, and show the before/after effect directly in the same workflow.",
+      "appIds": [
+        "5f3c8c41a1e54ad7a76272c89e2554fa"
+      ],
+      "status": "pending",
+      "createdAtMs": 1777805463372,
+      "updatedAtMs": 1777805463372
+    },
+    {
+      "id": "9b0db927-4f71-455c-a013-efd99f77a500",
+      "title": "Add a Time Prism API handoff payload",
+      "description": "On May 1 you viewed the Time Prism API schema and Node.js endpoint design docs, while the local app still stops at CSV, JSON, and PDF downloads plus a static ERP summary. A schema-aligned handoff payload would turn this prototype into something you can actually connect to a backend next.",
+      "prompt": "Use the May 1 `타임프리즘 API 데이터베이스 스키마 설계 예제` and `타임프리즘 Node.js API 엔드포인트 설계 예제` as the contract, and extend this local app with an API-ready Time Prism handoff payload. Keep it frontend-friendly: generate a structured session/actions/gantt/metrics JSON bundle that matches those docs, add a clear export or mock-send path from the report flow, and surface the exact fields that a future UniERP/Node backend would consume.",
+      "appIds": [
+        "5f3c8c41a1e54ad7a76272c89e2554fa"
+      ],
+      "status": "pending",
+      "createdAtMs": 1777805463372,
+      "updatedAtMs": 1777805463372
+    },
+    {
+      "id": "2067870f-3197-4ee9-832b-384f57284b2c",
+      "title": "Add edit-time mode and split-merge controls",
+      "description": "On May 1 you viewed the Time Prism time-calculation and analysis-logic docs, both of which call out switching between 계측시간 and 편집시간 plus 분리/연결 editing. The current `index.html` lets you change raw start/end values, but it still has no explicit time-mode toggle or split/merge workflow, so the V2 analysis cannot follow the adjustment flow those docs describe.",
+      "prompt": "Use the May 1 `타임프리즘 시간계산 상세 사례` and `타임프리즘 분석 상세 로직` as the reference, and extend this local Time Prism app with a real 계측시간/편집시간 workflow. Add an explicit time-mode toggle, support splitting and merging segments during analysis, and make NT/ST, Gap, Gantt, and report outputs recalculate against the selected mode so edited layouts can be validated without manually rewriting timestamps.",
+      "appIds": [
+        "5f3c8c41a1e54ad7a76272c89e2554fa"
+      ],
+      "status": "pending",
+      "createdAtMs": 1778110691782,
+      "updatedAtMs": 1778110691782
+    },
+    {
+      "id": "78e0a294-4f2b-48a0-9eec-8318435d1eb7",
+      "title": "Add undoable multi-select Gantt balancing",
+      "description": "Your May 1 strategy and drag-and-drop reference docs both describe Shift multi-select and Ctrl+Z style recovery during Time Prism rebalancing. The current Gantt only drags one block at a time and immediately mutates worker assignment with no history, which makes iterative balancing risky now that the Time Prism tab is in place.",
+      "prompt": "Upgrade the Time Prism Gantt rebalancing flow in this project so it supports real iterative editing. Add multi-select drag for moving several segments together, keep an undo/redo history for drag-and-drop and auto-balance changes, and preserve recalculated worker loads, TF/FF/DF, and Preview playback after each restore step.",
+      "appIds": [
+        "5f3c8c41a1e54ad7a76272c89e2554fa"
+      ],
+      "status": "pending",
+      "createdAtMs": 1778110691782,
+      "updatedAtMs": 1778110691782
+    },
+    {
+      "id": "ae00375f-d736-4186-b275-e6b95b3aaf9d",
+      "title": "Build the Excel Gantt export the docs describe",
+      "description": "You viewed the May 1 Excel output references, and the spec file in this project also calls for Excel automation with conditional formatting and TT warning icons. The local app still stops at CSV, JSON, and PDF, so there is no practical Time Prism 조합표 export for the line-balancing workflow you just added.",
+      "prompt": "Implement a real Time Prism Excel 조합표 export for this local app. Use the project spec plus the May 1 `타임프리즘 조합표 Excel 출력 상세 설정 방법` as the contract, add export options for time scale and visible columns, generate a Gantt-style workbook with worker rows and TT/분류 formatting, and make the output match the current rebalanced Time Prism data instead of the simpler CSV dump.",
+      "appIds": [
+        "5f3c8c41a1e54ad7a76272c89e2554fa"
+      ],
+      "status": "pending",
+      "createdAtMs": 1778110691782,
+      "updatedAtMs": 1778110691782
+    },
+    {
+      "id": "3e00c4ca-9253-4e57-818e-d97fcd9a8e21",
+      "title": "Make the emailed index.html work fully offline for client handoff",
+      "description": "You emailed `index.html` on May 11, but the app still depends on Google Fonts and jsDelivr for charts and PDF export. I can turn this into a single self-contained deliverable so the next client share works without CDN failures.",
+      "prompt": "Make this VLM app fully self-contained for external sharing. Remove runtime CDN dependencies from `index.html`, bundle or inline the assets it needs for charts/PDF export/fonts, and make sure the emailed HTML still works offline when opened locally. Keep the current UI and export behavior intact.",
+      "appIds": [
+        "mcp__codex_apps__gmail"
+      ],
+      "status": "pending",
+      "createdAtMs": 1778733411728,
+      "updatedAtMs": 1778733411728
+    },
+    {
+      "id": "9bd6e2e9-a718-4e3b-83bc-04e142354583",
+      "title": "Add one-click presets for the three local demo videos and report outputs",
+      "description": "This folder already has three sample MP4s, and Drive shows fresh `modapts_analysis_report.pdf` and `time_prism_standard_work.pdf` outputs from May 7. I can wire those videos into built-in presets so you can open the app and regenerate a demo/report without redoing setup each time.",
+      "prompt": "Turn the three local sample videos in this project into built-in demo presets. Add a simple preset picker that preloads each scenario with sensible process metadata and Time Prism defaults, and make report export a one-click flow for each preset so I can rerun demos quickly.",
+      "appIds": [
+        "mcp__codex_apps__google_drive"
+      ],
+      "status": "pending",
+      "createdAtMs": 1778733411728,
+      "updatedAtMs": 1778733411728
+    },
+    {
+      "id": "437040b7-7f3d-4bf7-aa52-567d3e3c96b3",
+      "title": "Add client profiles for 동양이엔피 and 이랜텍 report headers",
+      "description": "Your recent Gmail and Notion activity shows this same VLM work being reused across at least 동양이엔피 and 이랜텍. I can add client profiles so headers, report titles, export filenames, and default process labels switch cleanly without hand-editing the HTML before each share.",
+      "prompt": "Add client profile support to this app for at least 동양이엔피 and 이랜텍. Make the selected profile drive the header text, report titles, export filenames, and default process labels so I can reuse the same build across client demos without manual rewrites.",
+      "appIds": [
+        "mcp__codex_apps__notion"
+      ],
+      "status": "pending",
+      "createdAtMs": 1778733411728,
+      "updatedAtMs": 1778733411728
+    },
+    {
+      "id": "fb272252-6111-4efd-9813-6294907545c5",
+      "title": "Stabilize Firebase deploy config after the Blaze and Spark flip",
+      "description": "Firebase sent both Blaze-upgrade and Spark-downgrade emails on May 14, and this repo now has fresh `firebase.json`, `.firebaserc`, `functions-entry.ts`, and Firebase env wiring. Codex can finish the production-safe config so hosting, functions, auth, storage, and realtime progress do not break on the next deploy.",
+      "prompt": "Audit this repo's new Firebase Hosting/Functions setup against the May 14 plan-change emails, then make the code/config changes needed for a production-safe deploy. Focus on env/secrets handling, Hosting-to-Functions routing, Firebase runtime config fallbacks, and any gaps that could break uploads, auth, storage, or realtime progress after a redeploy. Verify the repo is internally consistent and summarize what I still need to set outside the codebase.",
+      "appIds": [
+        "mcp__codex_apps__gmail"
+      ],
+      "status": "pending",
+      "createdAtMs": 1778984024096,
+      "updatedAtMs": 1778984024096
+    },
+    {
+      "id": "beab7474-8d0a-43b8-b8b1-053e1e404326",
+      "title": "Add a real Excel export for the Time Prism standard work chart",
+      "description": "Your recent W20 AX reporting is spreadsheet-heavy, and the Drive doc `타임프리즘 표준작업조합표 엑셀 템플릿.md` defines the exact Excel-shaped output while the current Time Prism UI only exports CSV, JSON, and PDF. Codex can implement `.xlsx` export that matches the template instead of making you rebuild it manually each week.",
+      "prompt": "Implement a native `.xlsx` export for the Time Prism section in this project. Use the existing Time Prism report data and align the workbook structure with the standard-work Excel template in the Time Prism reference docs, including the key columns needed for Gantt-style downstream use. Reuse the project's current export patterns where sensible, then show me what changed and any limitations.",
+      "appIds": [
+        "mcp__codex_apps__google_drive"
+      ],
+      "status": "pending",
+      "createdAtMs": 1778984024096,
+      "updatedAtMs": 1778984024096
+    },
+    {
+      "id": "e1b26141-4191-4d34-98e3-f078b12979dd",
+      "title": "Persist Time Prism runs into Firebase instead of leaving them browser-only",
+      "description": "The Time Prism schema and workflow docs in Drive describe sessions, actions, workers, Gantt arrangements, and metrics, but the repo shows Time Prism living only inside `index.html` with no backend persistence. Now that Firebase/Firestore landed in the repo on May 15, Codex can wire Time Prism runs into storage so analyses can be reopened and reported later.",
+      "prompt": "Connect the current Time Prism flow in this repo to the Firebase-backed backend so a run is saved as a real session with its segments/actions, worker allocation, balance results, and summary metrics instead of existing only in browser state. Start by finding the smallest coherent persistence slice that fits the current codebase, implement it, and explain how the saved data can be reopened or reused later.",
+      "appIds": [
+        "mcp__codex_apps__google_drive"
+      ],
+      "status": "pending",
+      "createdAtMs": 1778984024096,
+      "updatedAtMs": 1778984024096
+    },
+    {
+      "id": "8f4ca709-153a-4a94-bec4-c7b7549cd34e",
+      "title": "Fix the new dashboard’s date buckets before Tuesday’s AX 교류회",
+      "description": "The W21 feedback mail says the 5/26 AX 추진과제 교류회 is next, and this repo’s new dashboard likely mis-buckets recent activity because `startedAt` is stored in ms while several dashboard queries still multiply by 1000. Codex can patch the time filters and verify the cards and charts show the right week and day data.",
+      "prompt": "이번 주 5/26 AX 추진과제 교류회 전에 이 프로젝트의 새 대시보드 날짜 집계 버그를 잡아줘. 최근 커밋으로 추가된 dashboard 라우터와 UI를 점검해서 `startedAt` 단위(ms/sec) 불일치나 기간 필터 오류 때문에 today/thisWeek/시간대/요일 차트가 잘못 나오는 부분을 수정하고, 실제로 어떤 값이 틀렸는지 확인 결과까지 정리해줘.",
+      "appIds": [
+        "2128aebfecb84f64a069897515042a44"
+      ],
+      "status": "pending",
+      "createdAtMs": 1779548759430,
+      "updatedAtMs": 1779548759430
+    },
+    {
+      "id": "88a888b2-9fda-461a-a623-1fdf46c5476b",
+      "title": "Turn the sample line videos into a 제조팀 quick-win demo",
+      "description": "The W21 report calls out 제조팀’s four tasks as stalled and needing technical support, while this repo already has three factory videos in the project root. Codex can turn those into preset upload cards, Korean prompt templates, and a faster demo path you can run immediately with the team.",
+      "prompt": "이 프로젝트 루트에 있는 3개 제조 영상 샘플을 바로 시연 가능한 제조팀 데모 흐름으로 묶어줘. 업로드 화면에 샘플 선택 카드, 공정별 한국어 프롬프트 프리셋, 그리고 결과 페이지에서 바로 보여줄 핵심 지표와 설명을 추가해서 제조팀이 즉시 '우리 공정에도 적용 가능하다'고 느끼게 만들어줘.",
+      "appIds": [
+        "2128aebfecb84f64a069897515042a44"
+      ],
+      "status": "pending",
+      "createdAtMs": 1779548759430,
+      "updatedAtMs": 1779548759430
+    },
+    {
+      "id": "b2a59b27-5abd-4844-b899-611b91fca2d5",
+      "title": "Make the Firebase dashboard degrade safely on the Spark plan",
+      "description": "Firebase emailed on May 14 that `VLM-Analyzer` was downgraded to Spark, but the latest commits now lean heavily on Realtime Database for progress and analytics. Codex can add health checks, clearer failure states, and a demo-safe fallback so the app does not collapse if quotas or config block live data.",
+      "prompt": "5월 14일에 Firebase `VLM-Analyzer`가 Spark 요금제로 내려갔다는 메일이 왔고, 이 repo는 최근 Realtime Database 대시보드 의존도가 커졌어. 현재 코드에서 Spark나 설정 문제로 깨질 수 있는 지점을 찾아서 서버와 클라이언트에 health check, 친절한 에러 상태, 그리고 데모 가능한 fallback/mock 동작을 추가해줘.",
+      "appIds": [
+        "2128aebfecb84f64a069897515042a44"
+      ],
+      "status": "pending",
+      "createdAtMs": 1779548759430,
+      "updatedAtMs": 1779548759430
+    },
+    {
+      "id": "7d4f6247-19ef-45be-a4f9-45873f0c3260",
+      "title": "Finish the Time Prism demo deploy linked from the Dongyang E&P consulting page",
+      "description": "The Notion page updated on May 24 links this repo, and your May 23 Codex thread already pushed toward a separate `vlm-prism.html` deploy. The repo now has fresh Firebase Hosting files plus recent Firebase billing churn, so this is the right moment to make the demo URL stable and presentation-safe.",
+      "prompt": "Finish the deploy path for `vlm-prism.html` so it can be opened reliably as the client-facing Time Prism demo linked from my Dongyang E&P consulting materials. Check the current Firebase Hosting setup, remove anything that would break a static/demo deploy, make the page work from its deployed URL, and leave the repo ready for me to publish immediately.",
+      "appIds": [
+        "asdk_app_693a0a79ffe48191901173077edcf914"
+      ],
+      "status": "pending",
+      "createdAtMs": 1779697261345,
+      "updatedAtMs": 1779697261345
+    },
+    {
+      "id": "21dd51fe-e23c-410f-bf99-269f02d42bab",
+      "title": "Replace the fake upload and report flow before the next live walkthrough",
+      "description": "Your consulting materials are active again, but this repo still has placeholder project creation and report endpoints that return mock data or random IDs. Codex can turn those stubs into a real end-to-end flow now, before they surface in a demo.",
+      "prompt": "Audit the current upload and report flow in this project and replace any placeholder behavior with a real working path. Specifically fix project creation after upload, connect it to actual persistence, and make HTML/CSV/PDF/XLSX report downloads produce real outputs instead of stub responses.",
+      "appIds": [
+        "5f3c8c41a1e54ad7a76272c89e2554fa"
+      ],
+      "status": "pending",
+      "createdAtMs": 1779697261345,
+      "updatedAtMs": 1779697261345
+    },
+    {
+      "id": "a8726f55-5fc9-4782-8641-3b2986387fbf",
+      "title": "Turn the three new factory videos into a seeded client demo with ready-made outputs",
+      "description": "There are three fresh MP4s sitting untracked in the repo, and Google Drive already has sample Time Prism and MODAPTS exports from earlier work. Codex can package those into a zero-friction demo so you do not have to drive the app live from scratch.",
+      "prompt": "Use the three local sample videos in this repo to create a seeded demo mode for the app. I want sample analyses, believable precomputed outputs, and downloadable example reports so the product opens in a polished state for client walkthroughs instead of starting empty.",
+      "appIds": [
+        "5f3c8c41a1e54ad7a76272c89e2554fa"
+      ],
+      "status": "pending",
+      "createdAtMs": 1779697261345,
+      "updatedAtMs": 1779697261345
+    }
+  ]
+}

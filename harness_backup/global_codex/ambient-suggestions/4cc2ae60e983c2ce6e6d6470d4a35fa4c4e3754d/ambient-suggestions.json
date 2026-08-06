@@ -1,0 +1,47 @@
+{
+  "projectRoot": "/Users/greeme/Claude/Projects/Standard-ERP",
+  "generatedAtMs": 1783527337524,
+  "currentSuggestionIds": [
+    "6a971ab9-0a5a-4e93-8e5e-5d86d8ab444b",
+    "e4813bbb-0c00-4460-bb6b-983cc8e4dc1c",
+    "ebc6d39f-cc99-4db2-a2d2-67e4eac06eb1"
+  ],
+  "suggestions": [
+    {
+      "id": "6a971ab9-0a5a-4e93-8e5e-5d86d8ab444b",
+      "title": "Implement the logistics wave around W20 outsourcing and transport",
+      "description": "`task-plan-v9-full-menu-rollout.md` says v12 logistics is next, and the `생산계획시스템` sheet you viewed on July 8 shows outsourcing volume climbing to 32,370 in W19 and 36,118 in W20. Codex can turn that into the next concrete slice now: container, transport, logistics-cost, and import/export tracking wired into the current prototype instead of leaving the spike in a spreadsheet.",
+      "prompt": "Implement the v12 logistics wave in this project, using my recent `생산계획시스템` sheet as the grounding example. Add the minimum schema, API, tests, and React UI for container tracking, transport/TMS records, logistics cost settlement, and simple import/export status so the prototype can represent the rising W19-W20 outsourcing volume instead of leaving it outside the ERP.",
+      "appIds": [
+        "5f3c8c41a1e54ad7a76272c89e2554fa"
+      ],
+      "status": "pending",
+      "createdAtMs": 1783527337524,
+      "updatedAtMs": 1783527337524
+    },
+    {
+      "id": "e4813bbb-0c00-4460-bb6b-983cc8e4dc1c",
+      "title": "Import your Exchange_DB sheet as the ERP exchange-rate master",
+      "description": "You viewed and updated `Exchange_DB` on July 8, and the project still has no exchange-rate master or rate import even though customer/PO data already carries currencies. Codex can add a lightweight rate table and import flow now, which is a cleaner relief valve than keeping FX outside the ERP until the later MDM/FI waves.",
+      "prompt": "Add a lightweight exchange-rate master to this ERP and import the latest rows from my `Exchange_DB` Google Sheet. Keep it prototype-level: additive migration, a simple import/sync path, read APIs, a small UI under MDM or FI, and tests. Then use the imported rates anywhere we already store non-KRW currency values so the app stops depending on a separate sheet for FX context.",
+      "appIds": [
+        "5f3c8c41a1e54ad7a76272c89e2554fa"
+      ],
+      "status": "pending",
+      "createdAtMs": 1783527337524,
+      "updatedAtMs": 1783527337524
+    },
+    {
+      "id": "ebc6d39f-cc99-4db2-a2d2-67e4eac06eb1",
+      "title": "Turn the AX follow-up emails into a live prototype demo flow",
+      "description": "The July 6-8 AX consulting threads with SJI, Elentec, and Dongyang ENP show active follow-up right now, including asks about team-vs-company rollout and second-half expansion. Codex can convert the current prototype into a cleaner live demo artifact for those conversations by building a guided scenario instead of making you keep explaining it through decks and email.",
+      "prompt": "Build a live demo flow in this project that I can use in AX consulting follow-ups from the recent SJI, Elentec, and Dongyang ENP email threads. Add a prototype-safe guided scenario with seeded data, a short executive path through the key pages, and any lightweight dashboard or helper screen needed to show team-level usage, cross-functional rollout, and second-half expansion without relying on PPT alone.",
+      "appIds": [
+        "2128aebfecb84f64a069897515042a44"
+      ],
+      "status": "pending",
+      "createdAtMs": 1783527337524,
+      "updatedAtMs": 1783527337524
+    }
+  ]
+}

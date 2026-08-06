@@ -1,0 +1,34 @@
+{
+  "projectRoot": "/Users/greeme/Codex/wine-belt-cinema-blog",
+  "generatedAtMs": 1783139810612,
+  "currentSuggestionIds": [
+    "57cacaa1-f55d-47f1-8742-933f40aeada7",
+    "df3b01e8-3de1-467b-9743-f233cbfbe1eb"
+  ],
+  "suggestions": [
+    {
+      "id": "57cacaa1-f55d-47f1-8742-933f40aeada7",
+      "title": "Fix the header hydration error before you keep styling the homepage",
+      "description": "Today’s local browser log shows a nested `<a>` error in `Header.tsx`, and that kind of DOM mismatch will keep polluting the app while you iterate on the wine-blog UI. Codex can patch the Wouter link usage and verify the warning is gone.",
+      "prompt": "Fix the current hydration/DOM nesting error in this project’s header. The browser log from today shows a nested `<a>` inside `Header.tsx`; update the component to use Wouter correctly, then verify the homepage no longer throws that warning.",
+      "appIds": [
+        "76869538009648d5b282a4bb21c3d157"
+      ],
+      "status": "pending",
+      "createdAtMs": 1783139810612,
+      "updatedAtMs": 1783139810612
+    },
+    {
+      "id": "df3b01e8-3de1-467b-9743-f233cbfbe1eb",
+      "title": "Align the Bottle Shock winery data with the article’s Napa story",
+      "description": "Your current article copy, itinerary, and `wineries.json` are not fully telling the same 1976 Napa story, so the interactive site risks presenting contradictory wine-history details. Codex can reconcile the JSON, on-page copy, and map labels into one fact-consistent version.",
+      "prompt": "Audit this project’s Bottle Shock / Napa Valley content for internal inconsistencies across `blog_content.md`, `tour_itinerary.md`, `Home.tsx`, and `client/src/data/wineries.json`, then update the site data and copy so the interactive map and article tell one consistent 1976 Napa wine-history story.",
+      "appIds": [
+        "76869538009648d5b282a4bb21c3d157"
+      ],
+      "status": "pending",
+      "createdAtMs": 1783139810612,
+      "updatedAtMs": 1783139810612
+    }
+  ]
+}

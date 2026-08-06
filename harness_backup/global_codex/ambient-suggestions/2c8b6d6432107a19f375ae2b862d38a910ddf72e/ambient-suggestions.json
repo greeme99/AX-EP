@@ -1,0 +1,143 @@
+{
+  "projectRoot": "/Users/greeme/Documents/3.Vibe_Coding/인생수레바퀴",
+  "generatedAtMs": 1779548506919,
+  "currentSuggestionIds": [
+    "a2f58122-e628-48bd-ac7a-daaccccafcf0",
+    "f80c9e8f-45f6-4dae-95c1-fa4b646a839b",
+    "c439d2b8-276d-4252-8045-322e126b30f8"
+  ],
+  "suggestions": [
+    {
+      "id": "3a08326e-add8-4a8d-a8e5-4ef2b861b136",
+      "title": "Turn today’s life wheel draft into 선종욱’s 5/24 session packet",
+      "description": "You logged 선종욱’s 1회차 yesterday, his 2회차 is set for May 24, and his current material points to 미래 불안, 돈, 취업 걱정. Codex can turn this DOCX into a participant worksheet plus coach prompts tailored to that exact thread.",
+      "prompt": "Use this local `인생 수레바퀴` DOCX together with my recent 선종욱 materials from Gmail, Google Drive, and Notion to make a 5/24 2회기 packet. I want a cleaner participant-facing blank wheel, a short coach-only guide tied to 미래 불안·돈·취업 걱정, and a concise summary I can paste into 선종욱의 Notion 코칭 다이어리.",
+      "appIds": [
+        "asdk_app_693a0a79ffe48191901173077edcf914"
+      ],
+      "status": "pending",
+      "createdAtMs": 1778984203257,
+      "updatedAtMs": 1778984203257
+    },
+    {
+      "id": "4197c231-348f-453f-8ef9-9978613c5352",
+      "title": "Add this life wheel tool to your Notion coaching kit",
+      "description": "Your mentoring hub was updated on May 16 and its coaching-tool section still shows 마음카드 and 가치 매트릭스, but no life wheel tool. Codex can polish this new draft, import it to Drive, and wire it into the shared toolbox before the next coaching sessions.",
+      "prompt": "Polish this `인생 수레바퀴` DOCX for reuse, create a shareable Google Drive version, and add it into my Notion coaching 도구(Tool) 가이드 with a short usage note on when to use it with mentees.",
+      "appIds": [
+        "asdk_app_693a0a79ffe48191901173077edcf914"
+      ],
+      "status": "pending",
+      "createdAtMs": 1778984203257,
+      "updatedAtMs": 1778984203257
+    },
+    {
+      "id": "9cd26409-6e6c-49d3-a79c-58752d0191aa",
+      "title": "Prevent one mentee from overwriting another in life wheel sessions",
+      "description": "This app auto-saves to a single local key today, but your Notion workspace shows active client work like the May 17, 2026 `김나영 고객` coaching page. Codex can add named client/session snapshots so each mentee’s wheel stays separate and reusable.",
+      "prompt": "Add multi-client session management to this `인생 수레바퀴` app so one coaching record does not overwrite another. Inspect the current localStorage flow, then implement named client/session saves, switching between saved sessions, and a safe reset for just the current session while preserving the existing UI tone.",
+      "appIds": [
+        "asdk_app_69c18c28f1188191bf5b8445c4ab0a2e"
+      ],
+      "status": "pending",
+      "createdAtMs": 1779111639382,
+      "updatedAtMs": 1779111639382
+    },
+    {
+      "id": "694fdffe-78bd-4e29-9d0e-08ff7eb7f8ba",
+      "title": "Export a Notion-ready coaching note from each completed wheel",
+      "description": "Your `CiT 3Cs I Basic 코칭 모델 및 대화 핸드북` already contains a Life Balance Wheel check and follow-up structure, and this app already captures notes plus a weekly action. Codex can generate a one-click Markdown export that drops straight into that coaching workflow.",
+      "prompt": "Extend this `인생 수레바퀴` project with a Notion-ready export. Use the app’s existing fields and scores to generate a polished Korean coaching note in Markdown that fits a STAR-style session record: current highlights, care areas, biggest target shift, per-domain notes, and this week’s small action. Add a copy/export action in the UI.",
+      "appIds": [
+        "asdk_app_69c18c28f1188191bf5b8445c4ab0a2e"
+      ],
+      "status": "pending",
+      "createdAtMs": 1779111639382,
+      "updatedAtMs": 1779111639382
+    },
+    {
+      "id": "ccf6e504-faf4-43b7-9863-cf24743f2f64",
+      "title": "Create a client-safe A4 handout instead of PNG-only export",
+      "description": "You viewed `생애곡선 리포트_CiT.pdf` on May 16, 2026 and `D-H-B Coaching Model.html` on May 18, 2026, which suggests you are actively packaging coaching outputs for delivery. Codex can upgrade this project from PNG-only export to a branded A4 handout with chart, notes, and next action.",
+      "prompt": "Upgrade the export flow in this `인생 수레바퀴` app from PNG-only to a polished A4 client handout. Reuse the current visual language, include current vs. future wheel data, summary metrics, per-domain reflections, and the weekly action, and make the output look like a deliverable the user can send after a coaching session.",
+      "appIds": [
+        "asdk_app_693a0a79ffe48191901173077edcf914"
+      ],
+      "status": "pending",
+      "createdAtMs": 1779111639382,
+      "updatedAtMs": 1779111639382
+    },
+    {
+      "id": "0ea6e30f-d2b7-4182-85ce-1315b8407b02",
+      "title": "Turn the wheel into 박준형’s 5/29 coaching guide",
+      "description": "박준형 고객 페이지 was updated on May 19, 2026 and already has a placeholder `인생곡선` upload, while your recent `마음카드` workflow produced a much richer client guide. Add a one-click export here that turns wheel scores, deltas, and notes into a coach-ready markdown brief for the May 29, 2026 3회기.",
+      "prompt": "박준형 고객의 2026-05-29 3회기에 바로 쓸 수 있게 이 인생 수레바퀴 앱에 `코칭 가이드 생성` 기능을 추가해줘. 현재 점수, 목표 점수, 이동 폭, 메모를 바탕으로 마음카드 가이드처럼 한국어 markdown 요약을 만들어서 `핵심 패턴`, `코칭 관점`, `심화 질문`, `다음 회기 액션`까지 자동 생성하게 해줘. 이 프로젝트의 기존 톤과 BLISS/코칭GPS13 맥락에 맞추고, PNG 저장과 별도로 복사 가능한 텍스트 결과도 보여줘.",
+      "appIds": [
+        "5f3c8c41a1e54ad7a76272c89e2554fa"
+      ],
+      "status": "pending",
+      "createdAtMs": 1779200122539,
+      "updatedAtMs": 1779200122539
+    },
+    {
+      "id": "93c8287d-cfae-4807-9397-83aa39068d08",
+      "title": "Port 생애곡선’s PDF export into 인생 수레바퀴",
+      "description": "Your `학교 보고서 업로드` flow and the `4조_ 진행 및 서류제출 현황 트래커` were active on May 19, 2026, but this app still stops at PNG. `생애곡선_v1.3.html` already has the PDF/save-fallback pipeline, so porting that here would remove a manual packaging step immediately.",
+      "prompt": "이 프로젝트의 인생 수레바퀴 앱에 `생애곡선_v1.3.html` 스타일의 PDF 리포트 export를 이식해줘. 지금 앱은 PNG만 저장하니까, A4용 PDF 보고서와 저장 fallback까지 붙여서 `학교 보고서 업로드`에 바로 올릴 수 있는 산출물로 만들어줘. 기존 디자인 톤은 유지하고, 저작권/브랜딩 문구도 현재 앱 기준으로 정리해줘.",
+      "appIds": [
+        "5f3c8c41a1e54ad7a76272c89e2554fa"
+      ],
+      "status": "pending",
+      "createdAtMs": 1779200122539,
+      "updatedAtMs": 1779200122539
+    },
+    {
+      "id": "59937d74-4a97-4303-a1d0-8bb91539aea0",
+      "title": "Add client profiles so mentees stop overwriting each other",
+      "description": "You have multiple active client records in Notion, but this app stores everything in one local key: `cit-life-wheel-v1`. That means the next mentee session can silently overwrite the previous wheel, so profile-based saves would prevent an avoidable coaching-day failure.",
+      "prompt": "이 인생 수레바퀴 앱에 멘티별 프로필 저장 기능을 넣어줘. 지금은 localStorage 키가 하나라서 여러 고객을 쓰면 데이터가 덮어써지니까, `고객명 기준 프로필 생성/불러오기/복제/삭제`와 마지막 수정일 표시를 추가해줘. 코칭 현장에서 바로 쓸 수 있게 최대한 단순한 UI로 구현하고, 기존 PNG/PDF export와도 자연스럽게 연결해줘.",
+      "appIds": [
+        "asdk_app_693a0a79ffe48191901173077edcf914"
+      ],
+      "status": "pending",
+      "createdAtMs": 1779200122539,
+      "updatedAtMs": 1779200122539
+    },
+    {
+      "id": "a2f58122-e628-48bd-ac7a-daaccccafcf0",
+      "title": "Tailor 인생수레바퀴 for 장시영’s May 28 coaching session",
+      "description": "Your Notion coaching page for 장시영 was updated on May 21, 2026, with the next session set for May 28 and a newly created but still-empty 인생수레바퀴 page. Use this project to turn his stated themes, values, and time-management goals into a session-ready version of the app and report.",
+      "prompt": "Open the local 인생수레바퀴 project and adapt it for 장시영’s May 28, 2026 coaching session. Pull context from the Notion pages for 장시영 고객 and 인생수레바퀴, then update the app so the prompts, reflection language, and exported report fit his coaching themes around 가치관, 시간관리, and future direction.",
+      "appIds": [
+        "asdk_app_69c18c28f1188191bf5b8445c4ab0a2e"
+      ],
+      "status": "pending",
+      "createdAtMs": 1779548506919,
+      "updatedAtMs": 1779548506919
+    },
+    {
+      "id": "f80c9e8f-45f6-4dae-95c1-fa4b646a839b",
+      "title": "Package 인생수레바퀴 like your recent 마음카드 client sendouts",
+      "description": "On May 10 and May 17, 2026 you emailed HTML coaching tools directly to clients, and this 인생수레바퀴 HTML was viewed in Drive on May 19. Codex can make this project feel equally handoff-ready by tightening the in-app guide, mobile-first instructions, and export flow before you send it to a mentee.",
+      "prompt": "Make this 인생수레바퀴 app client-handoff ready based on how I recently sent 마음카드.html to coaching clients by email. Improve the zero-install guidance, mobile/browser instructions, and export UX so I can send this HTML to a mentee the same way with minimal explanation.",
+      "appIds": [
+        "2128aebfecb84f64a069897515042a44"
+      ],
+      "status": "pending",
+      "createdAtMs": 1779548506919,
+      "updatedAtMs": 1779548506919
+    },
+    {
+      "id": "c439d2b8-276d-4252-8045-322e126b30f8",
+      "title": "Add coaching-diary copy from wheel results for each mentee",
+      "description": "Your April 30, 2026 program email requires a mentoring log every session, and your current Notion coaching diary tracks action items and reflection per meeting. Codex can turn this app into an admin-saver by generating copyable summary text from the wheel so you can paste it straight into the diary after each session.",
+      "prompt": "Extend the local 인생수레바퀴 app so it generates a copyable coaching summary alongside the PNG report. Use the coaching-log structure from my recent program emails and Notion coaching pages so the output is easy to paste into each mentee’s session diary.",
+      "appIds": [
+        "asdk_app_69c18c28f1188191bf5b8445c4ab0a2e"
+      ],
+      "status": "pending",
+      "createdAtMs": 1779548506919,
+      "updatedAtMs": 1779548506919
+    }
+  ]
+}

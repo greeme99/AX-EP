@@ -1,0 +1,4 @@
+interface:
+  display_name: "Static Webapp Deploy"
+  short_description: "Deploy static apps across common hosts"
+  default_prompt: "Use $static-webapp-deploy to validate this static web project, choose an appropriate hosting target, deploy it, and verify the live URL."

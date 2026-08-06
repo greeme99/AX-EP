@@ -1,0 +1,127 @@
+{
+  "projectRoot": "/Users/greeme/Documents/업무챗봇",
+  "generatedAtMs": 1777906714848,
+  "currentSuggestionIds": [
+    "8e708b86-29ca-4562-8b71-18c3c5d57d97",
+    "7cc5c583-9139-40a4-8d7a-971004d71b5d"
+  ],
+  "suggestions": [
+    {
+      "id": "2d8cab37-9d64-489e-9c55-dbee9ec8bc15",
+      "title": "Ingest the Apr 15 AX kickoff docs",
+      "description": "Gmail on April 15, 2026 and April 20, 2026 brought in the AX kickoff deck, the 65-task selection sheet, and the kickoff results, and your Google Drive `업무챗봇` folder was updated on April 16. This project is already set up as a local RAG bot with `/documents`, source citations, and a document monitor, so loading those real client artifacts is the most direct next code change.",
+      "prompt": "Add the April 15 AX consulting attachments and the April 20 kickoff results docs to this local RAG bot end to end. I want the project to ingest them cleanly, answer questions about the selected tasks with citations, and expose any code changes needed in the ingest pipeline or source rendering.",
+      "threadAction": {
+        "type": "new-thread"
+      },
+      "appIds": [],
+      "status": "pending",
+      "createdAtMs": 1776816364876,
+      "updatedAtMs": 1776816364876
+    },
+    {
+      "id": "0438fe45-c4b9-4e80-bca3-f908b4372cb0",
+      "title": "Add a PII gate before indexing",
+      "description": "Your spec explicitly calls for 개인정보 filtering and local-only handling, and the April 15 selection sheet includes named owners, teams, and internal task details from the AX consulting work. A concrete next step here is to make the ingest path enforce that policy instead of relying on the docs alone.",
+      "prompt": "Implement a real pre-ingest security gate in this project for the AX consulting documents. Scan incoming files for personal or sensitive fields before indexing, block or redact what should not enter the vector store, and show me the exact code paths and tests or verification steps needed.",
+      "threadAction": {
+        "type": "new-thread"
+      },
+      "appIds": [],
+      "status": "pending",
+      "createdAtMs": 1776816364876,
+      "updatedAtMs": 1776816364876
+    },
+    {
+      "id": "f49db01c-3608-4389-8b02-40dc8bc13e2f",
+      "title": "Wire the loaded-doc sidebar and source chips",
+      "description": "The UI spec already defines a learned-document sidebar, source bubbles, and quick copy actions, and the Drive folder shows the bot was actively revised on April 16 right after the kickoff materials arrived. That makes verification UX more important now, especially if this is headed toward an internal demo.",
+      "prompt": "Finish the document visibility UX in this project. I want the sidebar to show which files are currently indexed, and each answer should surface clickable source chips or previews so I can verify grounding quickly when asking about the AX kickoff materials.",
+      "threadAction": {
+        "type": "new-thread"
+      },
+      "appIds": [],
+      "status": "pending",
+      "createdAtMs": 1776816364876,
+      "updatedAtMs": 1776816364876
+    },
+    {
+      "id": "20920f7a-8a30-49bf-b394-6792ddebcef5",
+      "title": "Ingest the April 28 progress dashboard",
+      "description": "A human email from 이승수 on April 28 shared an 이랜텍 progress dashboard URL, and the linked Google Sheet was updated the same day with many 0% to 30% tasks due June 19. This project’s spec and security doc are built around local RAG, but the current scope is PDF/DOCX-centric, so adding spreadsheet and dashboard ingestion is the clearest next code change.",
+      "prompt": "Add the April 28 이랜텍 progress dashboard into this local 업무챗봇 end to end. I want the project to ingest the shared Google Sheet or its exported snapshot, answer questions by 부서명/담당자/과제명/진척도/완료예정일정 with citations, and handle the new spreadsheet-shaped data cleanly in the ingest and retrieval pipeline.",
+      "threadAction": {
+        "type": "new-thread"
+      },
+      "appIds": [],
+      "status": "pending",
+      "createdAtMs": 1777447470584,
+      "updatedAtMs": 1777447470584
+    },
+    {
+      "id": "edf3658e-0103-42ea-a631-9a813028c31d",
+      "title": "Fix the offline npm install blocker",
+      "description": "The project’s Google Drive mirror shows `npm_install.log` updated on April 27 with `ENOTFOUND registry.npmjs.org` while trying to fetch `@langchain/community`, and the local server files were touched again on April 28. That is a concrete open loop in this project itself: the bot needs to boot reliably before the new AX materials and progress data are useful.",
+      "prompt": "Diagnose and fix the install/startup blocker in this local 업무챗봇 project. Work from the current dependency setup so the app can install and boot cleanly even in a restricted network environment, and make whatever code or packaging changes are needed to reduce or remove the failing `@langchain/community` install path.",
+      "threadAction": {
+        "type": "new-thread"
+      },
+      "appIds": [],
+      "status": "pending",
+      "createdAtMs": 1777447470584,
+      "updatedAtMs": 1777447470584
+    },
+    {
+      "id": "d559b896-9347-4a5b-a76e-3b11cf3dbbcd",
+      "title": "Ingest the W18 동양이엔피 workbook",
+      "description": "Gmail has a fresh unread April 30 reply from 김지민 with `동양이엔피_AX 과제 진척관리(W18).xlsx`, and the local bot still only ingests PDFs. That makes today’s client progress file the clearest next artifact to wire into this project.",
+      "prompt": "Add support for the latest 동양이엔피 progress workbook in this local 업무챗봇. I want the app to ingest `동양이엔피_AX 과제 진척관리(W18).xlsx`, answer questions by 과제명/담당자/진척률/계획 일정/실적 일정 with citations, and preserve enough sheet metadata that I can tell which weekly workbook an answer came from.",
+      "threadAction": {
+        "type": "new-thread"
+      },
+      "appIds": [],
+      "status": "pending",
+      "createdAtMs": 1777552099889,
+      "updatedAtMs": 1777552099889
+    },
+    {
+      "id": "91a35e9c-08b5-41e2-bebc-64f7515d14f5",
+      "title": "Add docx support for kick-off materials",
+      "description": "Your April 20 Gmail thread for `동양이엔피 AX 컨설팅 Kick-off 결과` includes a `.docx` deliverable, but this codebase indexes only `.pdf` files even though the surrounding AX workflow is document-heavy. Extending ingestion beyond PDF would immediately make the attached consulting packet usable in the bot.",
+      "prompt": "Extend this local 업무챗봇 so it can ingest Word-based consulting materials, starting with the `동양이엔피_AX 컨설팅 Kick Off 결과_2026.04.15.docx` packet. Update the parser and retrieval flow so DOCX sources are chunked, cited, and shown alongside PDFs without breaking the current local-first setup.",
+      "threadAction": {
+        "type": "new-thread"
+      },
+      "appIds": [],
+      "status": "pending",
+      "createdAtMs": 1777552099889,
+      "updatedAtMs": 1777552099889
+    },
+    {
+      "id": "8e708b86-29ca-4562-8b71-18c3c5d57d97",
+      "title": "Add pptx slide citations for AX decks",
+      "description": "Your April 15 and April 20 Gmail threads include fresh 동양이엔피 Kick Off `.pptx` decks, while the project docs in Drive still describe a PDF/Word-only corpus. Adding slide-aware PPTX ingestion would make the core kickoff materials usable in this bot without waiting on manual conversion.",
+      "prompt": "Extend this local 업무챗봇 so it can ingest PowerPoint consulting decks, starting with `동양이엔피_AX 컨설팅 Kick Off_2026.04.15_vf.pptx`. I want slide text and speaker-note content chunked with slide-number citations, and answers should show which deck and slide each claim came from without breaking the current local-first RAG flow.",
+      "threadAction": {
+        "type": "new-thread"
+      },
+      "appIds": [],
+      "status": "pending",
+      "createdAtMs": 1777906714848,
+      "updatedAtMs": 1777906714848
+    },
+    {
+      "id": "7cc5c583-9139-40a4-8d7a-971004d71b5d",
+      "title": "Redact sensitive fields in AX trackers",
+      "description": "The Drive/Notion project spec is explicitly security-first, and the April 30 동양이엔피 tracker emails introduce named owner and schedule data that will end up in retrieval and logs once spreadsheet support lands. A field allowlist plus log redaction would remove a real compliance risk before those workbook sources become part of the bot.",
+      "prompt": "Harden this local 업무챗봇 for security-first spreadsheet ingestion. Add a configurable allowlist/redaction layer so AX tracker files can keep fields like 과제명, 담당자, 진척률, 계획 일정, 실적 일정 for retrieval, while masking or dropping any extra personal or sensitive columns from embeddings, stored chunks, API prompts, and logs.",
+      "threadAction": {
+        "type": "new-thread"
+      },
+      "appIds": [],
+      "status": "pending",
+      "createdAtMs": 1777906714848,
+      "updatedAtMs": 1777906714848
+    }
+  ]
+}

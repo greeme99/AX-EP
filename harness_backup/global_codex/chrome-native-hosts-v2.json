@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "entries": [
+    {
+      "schemaVersion": 2,
+      "appServerProtocolVersion": 2,
+      "appVersion": "26.727.51351",
+      "channel": "prod",
+      "cliVersion": "26.727.51351",
+      "entryId": "codex-runtime-de62fbb161fc706d1ea70c5c200755c9",
+      "extensionBuildChannels": [
+        "prod"
+      ],
+      "extensionIds": [
+        "hehggadaopoacecdllhhajmbjkdcmajg"
+      ],
+      "installId": "codex-install-969fc7b2a2aa6905085f11e732c4b40a",
+      "nativeHostNames": [
+        "com.openai.codexextension"
+      ],
+      "nativeHostProtocolVersion": 2,
+      "nativeHostVersion": "26.727.51351",
+      "paths": {
+        "browserClientPath": "/Users/greeme/.codex/plugins/cache/openai-bundled/chrome/latest/scripts/browser-client.mjs",
+        "codexCliPath": "/Users/greeme/.codex/plugins/.plugin-appserver/codex",
+        "codexHome": "/Users/greeme/.codex",
+        "extensionHostPath": "/Users/greeme/.codex/plugins/cache/openai-bundled/chrome/latest/extension-host/macos/arm64/ChatGPT for Chrome",
+        "nodePath": "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node",
+        "nodeModuleDirs": [
+          "/Applications/ChatGPT.app/Contents/Resources/cua_node/lib/node_modules"
+        ],
+        "nodeReplPath": "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node_repl",
+        "resourcesPath": "/Applications/ChatGPT.app/Contents/Resources"
+      },
+      "presence": {
+        "lastSeenAt": "2026-08-01T11:33:16.803Z",
+        "pid": 17019,
+        "startedAt": "2026-08-01T11:33:16.803Z"
+      },
+      "proxyHost": "127.0.0.1",
+      "proxyPort": 0,
+      "updatedAt": "2026-08-01T11:33:16.803Z"
+    }
+  ]
+}

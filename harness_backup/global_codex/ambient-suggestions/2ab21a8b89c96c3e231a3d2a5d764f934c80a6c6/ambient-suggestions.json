@@ -1,0 +1,166 @@
+{
+  "projectRoot": "/Users/greeme/Claude/workspace",
+  "generatedAtMs": 1785584130542,
+  "currentSuggestionIds": [
+    "5bb10832-ff4f-4dfa-b4a0-6c329f2d5862",
+    "06a671a4-f81e-4f23-93d2-5d78fa4185e7"
+  ],
+  "suggestions": [
+    {
+      "id": "dfefff01-9dea-4996-91ff-d68beeacefd2",
+      "title": "Ship the AX-SCM control tower demo before Build Week closes",
+      "description": "OpenAI's July 17 email says Build Week submissions close on July 21, 2026 at 5:00 PM PT, which is July 22 at 9:00 AM Korea time. AX-SCM already has deployment prep committed and an in-progress operational audit log page plus tests in the working tree, so Codex can finish the demo-critical path now.",
+      "prompt": "In /Users/greeme/Claude/workspace, finish the in-progress AX-SCM demo so it is ready for an OpenAI Build Week submission before July 22, 2026 9:00 AM KST. Focus on the uncommitted AX-SCM operational audit log work, get the relevant tests passing, tighten Streamlit deployment readiness, and leave me with a concise demo/submission checklist.",
+      "appIds": [
+        "2128aebfecb84f64a069897515042a44"
+      ],
+      "status": "pending",
+      "createdAtMs": 1784335596415,
+      "updatedAtMs": 1784335596415
+    },
+    {
+      "id": "1626a8c7-86d1-4e70-88b7-8177c6127338",
+      "title": "Complete AX-MES WP2 SSO hardening and Vercel login verification",
+      "description": "AX-MES is still mid-auth pass: the working tree is concentrated in `login/page.tsx`, `lib/auth.ts`, a new `ax-jwt.guard.ts`, and `task-plan-wp2-sso.md`, right after the July 8, 2026 Vercel and NextAuth fixes. Codex can close that open loop by finishing the SSO wiring and checking the login flow end to end.",
+      "prompt": "In /Users/greeme/Claude/workspace, complete the AX-MES WP2 SSO/auth hardening work. Use the current AX-MES changes around `mes-portal/src/app/login/page.tsx`, `mes-portal/src/lib/auth.ts`, `api/src/modules/auth/guards/ax-jwt.guard.ts`, and `task-plan-wp2-sso.md` to finish the intended login flow, wire the backend guard correctly, and verify the Vercel-oriented auth path as far as the local project allows.",
+      "appIds": [
+        "76869538009648d5b282a4bb21c3d157"
+      ],
+      "status": "pending",
+      "createdAtMs": 1784335596415,
+      "updatedAtMs": 1784335596415
+    },
+    {
+      "id": "005e121f-9403-44f4-b00c-948e8fa95ad5",
+      "title": "QMS의 CRM 클레임 이벤트 계약 불일치 수정",
+      "description": "7월 19일 비준 기록에서 QMS가 존재하지 않는 CRM 이벤트를 소비한다고 확인됐습니다. QMS 계약만 실제 발행 이벤트로 정정하고 검증할 수 있습니다.",
+      "prompt": "AX-QMS의 `com.ax.crm.claim.registered.v1` 소비 계약을 실제 CRM 이벤트 `com.ax.crm.customer-claim.received.v1`로 정정하고, 관련 계약 검증을 실행해줘.",
+      "appIds": [
+        "openai-codex-document-control"
+      ],
+      "status": "pending",
+      "createdAtMs": 1784634865293,
+      "updatedAtMs": 1784634865293
+    },
+    {
+      "id": "2d0c3b1d-83c0-4592-855c-d94fa020a001",
+      "title": "PLM G2-3 ECR·ECO 변경 통제 수직기능 구현",
+      "description": "Product·Revision과 EBOM 단계가 완료됐고, 승인된 MVP에서 다음 미구현 범위는 ECR·ECO 변경 통제입니다. 설계된 상태전이와 직무분리를 그대로 구현해 Design-to-Release 흐름을 완결할 수 있습니다.",
+      "prompt": "AX-PLM의 승인된 G2-3 범위로 ECR·ECO 변경 통제 수직기능을 구현해줘. 기존 Product·Revision·EBOM 계약과 비간섭 경계를 유지하고, 계획·체크리스트·컨텍스트 노트를 갱신한 뒤 관용 검증을 실행해줘.",
+      "appIds": [
+        "openai-codex-document-control"
+      ],
+      "status": "pending",
+      "createdAtMs": 1784634865293,
+      "updatedAtMs": 1784634865293
+    },
+    {
+      "id": "66cea551-e84b-4903-8bc3-aec3ef6eeecf",
+      "title": "PLM→MES Wave 3 관통 E2E를 재실행해 남은 두 SKIP을 종료",
+      "description": "7월 21일 MES 증적은 PLM 미기동·HTTP 릴레이 미개통으로 두 항목을 SKIP했습니다. 이후 PLM W3-2가 완료되어 실제 MES 전달도 확인됐으므로, 자동 E2E를 다시 돌려 C3 관통 판정을 확정할 수 있습니다.",
+      "prompt": "AX-PLM과 AX-MES의 Wave 3 PLM→MES 자동 E2E를 재실행해 이전 SKIP 2건을 검증하고, 실패가 있으면 각 시스템 소유권을 지키며 수정한 뒤 최종 증적을 갱신해줘.",
+      "appIds": [
+        "openai-codex-document-control"
+      ],
+      "status": "pending",
+      "createdAtMs": 1784727714829,
+      "updatedAtMs": 1784727714829
+    },
+    {
+      "id": "613a39c0-ae3f-4b0a-8b7f-e8477a64ae3e",
+      "title": "Wave 4의 CRM·QMS 소비자 8종 수신 경로를 실제 서비스와 정합화",
+      "description": "어제 두 도메인에 소비자 계약 초안이 생겼지만, ERP·QMS·MES·WMS·CRM 수신 경로는 아직 Owner 승인 전 제안값입니다. 실제 라우트와 인증·Inbox 관례를 대조해 승인 가능한 차이 목록으로 정리하세요.",
+      "prompt": "AX-CRM과 AX-QMS의 2026-07-25 R-3-1 소비자 계약 초안을 기준으로, 각 수신 도메인의 실제 API prefix·Controller 관례·OIDC 내부 호출 방식과 대조해 Wave 4 계약 정합성 보고서를 작성해줘. 타 도메인 코드와 중앙 Catalog는 수정하지 말고, 확정 가능 항목과 Owner 승인이 필요한 항목을 Event별로 분리해줘.",
+      "appIds": [
+        "openai-codex-document-control"
+      ],
+      "status": "pending",
+      "createdAtMs": 1785068550804,
+      "updatedAtMs": 1785068550804
+    },
+    {
+      "id": "4025bd72-0df2-4580-ba58-ddbc82e5971e",
+      "title": "PP/MRP C4 경로를 PostgreSQL로 이관하고 MES Event ID를 보존",
+      "description": "PP/MRP는 여전히 SQLite를 사용해 ADR-002 표준에서 이탈해 있으며, 최근 지원 우선순위에도 SQLite→PostgreSQL과 mesEventId 확정이 남아 있습니다. 기존 C4 관통 동작을 깨지 않는 최소 이관 범위를 구현할 수 있습니다.",
+      "prompt": "AX-PP_MRP의 SQLite Prisma 구성과 C4 연계 경로를 점검하고, 승인된 기준선을 먼저 확인해 PostgreSQL 이관 및 MES mesEventId 보존을 위한 최소 구현을 진행해줘. 기존 C4 흐름과 Inbox 멱등성을 회귀 검증하고, 계획·체크리스트·컨텍스트 노트를 최신화한 뒤 테스트 결과를 보고해줘.",
+      "appIds": [
+        "openai-codex-document-control"
+      ],
+      "status": "pending",
+      "createdAtMs": 1785068550804,
+      "updatedAtMs": 1785068550804
+    },
+    {
+      "id": "6b6523ef-af1b-4adf-b7d4-8b3effb7cd5c",
+      "title": "Fix the MES work-order 500 blocking PLM R-2 acceptance",
+      "description": "The July 26 PLM R-2 run reaches MES but fails at work-order creation before the MDM projection can be accepted. Trace the existing MES runtime error and make the smallest owner-approved fix, then rerun Step 10 unchanged.",
+      "prompt": "AX-PLM R-2 Step 10 is blocked by the MES POST /api/work-orders HTTP 500 recorded on July 26. Inspect the actual MES runtime error, implement only the minimal approved fix, and rerun CHECK_MDM_PROJECTION=1 unchanged to complete the PLM-to-MDM acceptance evidence.",
+      "appIds": [
+        "openai-codex-document-control"
+      ],
+      "status": "pending",
+      "createdAtMs": 1785238191141,
+      "updatedAtMs": 1785238191141
+    },
+    {
+      "id": "2cf8accf-641c-44b7-adfd-a290be5afc96",
+      "title": "Run CRM and QMS archive acceptance with the new service account",
+      "description": "CRM and QMS were aligned to the new svc-event-archive IAM contract on July 26, but neither has runtime proof because their default ports conflict with the PLM environment. WMS has already proven the same path successfully.",
+      "prompt": "Run authenticated Event Archive runtime acceptance for AX-CRM and AX-QMS using the new svc-event-archive client-credentials contract. Use non-conflicting local ports, verify archive success and retry isolation, and record evidence without changing business delivery or consumer accounting.",
+      "appIds": [
+        "openai-codex-document-control"
+      ],
+      "status": "pending",
+      "createdAtMs": 1785238191141,
+      "updatedAtMs": 1785238191141
+    },
+    {
+      "id": "007fc973-b526-423a-b86c-05f6c9781bb7",
+      "title": "QMS SoD 500을 403으로 고치고 OIDC 관측 경로 복구",
+      "description": "7월 29일 아카이브 실증에서 QMS review의 직무분리 거부가 500으로 숨겨지고 로그도 남지 않는 결함이 확인됐습니다. 이를 바로잡으면 3-actor OIDC 활성화 체인과 QMS 실보관 검증을 다시 진행할 수 있습니다.",
+      "prompt": "AX-QMS에서 inspection specification review의 SoD 위반이 500이 아닌 RFC 9457 형식의 403으로 반환되도록 고치고, 예외 필터에 원인 로그를 추가해 주세요. 승인된 기준선과 QMS 작업 규칙을 먼저 확인하고 checklist.md와 context-notes.md를 갱신한 뒤, 재현 테스트와 프로젝트 관용 검증을 실행해 결과를 기록해 주세요. 범위는 D-QMS-01 해소에만 한정하고 다른 시스템이나 중앙 플랫폼 자산은 수정하지 마세요.",
+      "appIds": [
+        "openai-codex-document-control"
+      ],
+      "status": "pending",
+      "createdAtMs": 1785325037106,
+      "updatedAtMs": 1785325037106
+    },
+    {
+      "id": "d65ed1cc-f40e-4874-89c3-61c6e1553eb3",
+      "title": "PP/MRP C4를 PostgreSQL과 mesEventId 멱등성으로 완결",
+      "description": "어제 지원 가이드에서 C4 범위가 확정됐지만, 현재 PP/MRP는 SQLite와 InboxEvent.eventId만 사용합니다. MES 생산실적 재전송을 안전하게 추적하는 PostgreSQL 이관을 실제로 끝낼 수 있습니다.",
+      "prompt": "AX-PP_MRP의 승인된 ADR과 도메인 문서를 다시 확인한 뒤, C4 범위로 MES 생산실적 소비자의 PostgreSQL 이관과 ProductionResult mesEventId 멱등성 추적을 구현해줘. 먼저 plan, checklist.md, context-notes.md를 만들고 기준선이 불명확하면 구현하지 말고 차이를 보고해줘. 기존 MES 이벤트 계약과 롤업 동작은 바꾸지 말고, 마이그레이션·중복 재전송 테스트·타입검사·빌드까지 검증해줘.",
+      "appIds": [
+        "openai-codex-document-control"
+      ],
+      "status": "pending",
+      "createdAtMs": 1785423551500,
+      "updatedAtMs": 1785423551500
+    },
+    {
+      "id": "5bb10832-ff4f-4dfa-b4a0-6c329f2d5862",
+      "title": "Run the remaining all-in-one SSO acceptance flow locally",
+      "description": "The July 31 SSO work is implemented but the real Keycloak → portal → ERP → R&D path still has six unchecked runtime acceptance items. Codex can run the exact checks, capture failures, and fix only verified gaps.",
+      "prompt": "In AX-Platform, run the remaining all-in-one SSO local acceptance checklist for Keycloak, portal, ERP, and R&D. Record evidence and fix any verified defects without expanding scope.",
+      "appIds": [
+        "connector_76869538009648d5b282a4bb21c3d157"
+      ],
+      "status": "pending",
+      "createdAtMs": 1785584130542,
+      "updatedAtMs": 1785584130542
+    },
+    {
+      "id": "06a671a4-f81e-4f23-93d2-5d78fa4185e7",
+      "title": "Implement PP/MRP event traceability and PostgreSQL migration",
+      "description": "D-PP-01 and D-PP-02 remain the high-priority blockers to turning the Wave 2 MES→PP/MRP result flow from approximate to fully traceable. The current PP/MRP edits are UI-only, so this can progress independently.",
+      "prompt": "Implement approved R-5 in AX-PP_MRP: persist mesEventId on ProductionResult, migrate SQLite to PostgreSQL per ADR-002, update the Wave 2 E2E verification to join by event ID, and run the project checks.",
+      "appIds": [
+        "connector_76869538009648d5b282a4bb21c3d157"
+      ],
+      "status": "pending",
+      "createdAtMs": 1785584130542,
+      "updatedAtMs": 1785584130542
+    }
+  ]
+}

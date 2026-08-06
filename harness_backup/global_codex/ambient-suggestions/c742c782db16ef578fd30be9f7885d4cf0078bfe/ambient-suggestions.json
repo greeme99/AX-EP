@@ -1,0 +1,34 @@
+{
+  "projectRoot": "/Users/greeme/Claude/workspace/AX-WMS",
+  "generatedAtMs": 1784371967113,
+  "currentSuggestionIds": [
+    "5e537035-4435-4c0e-ac07-d83f980b2a1a",
+    "3d0071dc-1c04-4e27-b735-638dc977e4a2"
+  ],
+  "suggestions": [
+    {
+      "id": "5e537035-4435-4c0e-ac07-d83f980b2a1a",
+      "title": "Replace the temporary WMS HTTP relay with the approved broker adapter",
+      "description": "Today’s ERP↔WMS O2C and partial-shipment loops passed, but production is still blocked on replacing the development-only HTTP relay with the Platform broker adapter. Have Codex verify the approved Redis Streams or NATS choice, wire only the WMS side, and rerun the same closed-loop E2E.",
+      "prompt": "Inspect the current Platform broker decision and contracts. If Redis Streams or NATS is approved, replace AX-WMS’s development-only HTTP Outbox relay with that approved adapter, preserve CloudEvents and idempotent delivery, and rerun the ERP↔WMS full and partial O2C E2E. Keep changes within approved WMS ownership and record any Platform-owned blocker instead of modifying shared packages.",
+      "appIds": [
+        "openai-codex-document-control"
+      ],
+      "status": "pending",
+      "createdAtMs": 1784371967113,
+      "updatedAtMs": 1784371967113
+    },
+    {
+      "id": "3d0071dc-1c04-4e27-b735-638dc977e4a2",
+      "title": "Make the ERP–WMS E2E harness reproducible without pnpm Prisma client collisions",
+      "description": "The just-completed partial-shipment E2E again hit filtered-install symlink loss and shared Prisma Client output collisions. Codex can isolate the WMS-owned test setup or produce an exact Platform handoff, so the next broker validation is not delayed by environment repair.",
+      "prompt": "Reproduce the ERP–WMS E2E harness setup problem reported on 2026-07-18, identify the smallest WMS-scoped way to prevent pnpm filtered-install and shared Prisma Client collisions, implement it if it stays within WMS ownership, and rerun the existing O2C E2E. If the fix belongs to Platform packages, leave them unchanged and prepare a precise evidence-backed Platform Team request.",
+      "appIds": [
+        "openai-codex-document-control"
+      ],
+      "status": "pending",
+      "createdAtMs": 1784371967113,
+      "updatedAtMs": 1784371967113
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "0c887a78-470d-496a-9284-cbd8e0f10b73",
+  "name": "9. 특강",
+  "projectResources": {
+    "resources": [
+      {
+        "folderUri": "file:///Users/greeme/Documents/2.%20AX/9.%20%E1%84%90%E1%85%B3%E1%86%A8%E1%84%80%E1%85%A1%E1%86%BC"
+      }
+    ]
+  },
+  "settings": {
+    "fileAccessPolicy": "AGENT_SETTING_POLICY_ASK",
+    "internetPolicy": "AGENT_SETTING_POLICY_ASK",
+    "autoExecutionPolicy": "CASCADE_COMMANDS_AUTO_EXECUTION_OFF",
+    "artifactReviewMode": "ARTIFACT_REVIEW_MODE_ALWAYS"
+  },
+  "updatedAt": "2026-05-23T10:29:56.821199Z"
+}

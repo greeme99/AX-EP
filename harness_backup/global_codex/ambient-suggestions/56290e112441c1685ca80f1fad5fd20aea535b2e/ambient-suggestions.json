@@ -1,0 +1,21 @@
+{
+  "projectRoot": "/Users/greeme/Codex/wine-belt-cinema-blog",
+  "generatedAtMs": 1783139682333,
+  "currentSuggestionIds": [
+    "ded5331b-bf9f-473a-b85b-080dcf1c1685"
+  ],
+  "suggestions": [
+    {
+      "id": "ded5331b-bf9f-473a-b85b-080dcf1c1685",
+      "title": "Fix the broken Napa Valley card route and header hydration warning",
+      "description": "Your first Manus run today clicked the Napa Valley “영화 보기 →” card and navigated to `/movies/napa-valley`, but `MovieDetailPage` only special-cases `/napa-valley`, so that path falls into `NotFound`. The same session also logged a nested `<a>` warning in `Header.tsx`; Codex can patch both share-blocking navigation issues in one pass.",
+      "prompt": "Fix the navigation bugs surfaced in today’s Manus session for this wine-belt-cinema-blog project. Make the Napa Valley region card open the intended combined movie page instead of falling into NotFound, and remove the nested anchor structure in Header.tsx that is causing the React hydration warning. After the code changes, verify the affected routes and links still work cleanly.",
+      "appIds": [
+        "76869538009648d5b282a4bb21c3d157"
+      ],
+      "status": "pending",
+      "createdAtMs": 1783139682333,
+      "updatedAtMs": 1783139682333
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "5553e269-5e80-4c68-a821-adcb829223aa",
+  "name": "Antigravity",
+  "projectResources": {
+    "resources": [
+      {
+        "folderUri": "file:///Users/greeme/Antigravity"
+      }
+    ]
+  },
+  "permissionGrants": {
+    "permissionGrants": {
+      "allow": [
+        "read_url(https://raw.githubusercontent.com/NousResearch/hermes-agent/main/README.md)"
+      ]
+    }
+  },
+  "settings": {
+    "fileAccessPolicy": "AGENT_SETTING_POLICY_ASK",
+    "internetPolicy": "AGENT_SETTING_POLICY_ASK",
+    "autoExecutionPolicy": "CASCADE_COMMANDS_AUTO_EXECUTION_OFF",
+    "artifactReviewMode": "ARTIFACT_REVIEW_MODE_ALWAYS"
+  },
+  "updatedAt": "2026-06-25T06:09:36.777682Z"
+}

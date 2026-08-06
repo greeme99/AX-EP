@@ -1,0 +1,47 @@
+{
+  "projectRoot": "/Users/greeme/Codex/Projects/AX-R&D Portal",
+  "generatedAtMs": 1783484130716,
+  "currentSuggestionIds": [
+    "39da3cd4-12dc-454f-96ca-de7a709c5c76",
+    "430e86aa-9464-463f-8faf-f8357140f566",
+    "ad30176d-3a21-4cfd-bc0a-c41bdaeaee84"
+  ],
+  "suggestions": [
+    {
+      "id": "39da3cd4-12dc-454f-96ca-de7a709c5c76",
+      "title": "Draft the AX survey answer around this R&D portal pilot",
+      "description": "You created and sent the AX pre-survey at 2026-07-08 01:20, and this prototype already maps cleanly to the survey’s pain points: approvals, tests, changes, issues, and project tracking. Codex can turn the current portal into a crisp Korean answer for the survey’s '구체적인 업무 과제' and course-selection fields.",
+      "prompt": "Use this AX-R&D Portal prototype to draft a strong Korean response for the AX consulting pre-survey I sent this morning. Read the local project, identify the concrete 업무 과제 this portal solves, recommend the best survey course selections, and prepare copy I can paste directly into the survey and related email follow-up.",
+      "appIds": [
+        "2128aebfecb84f64a069897515042a44"
+      ],
+      "status": "pending",
+      "createdAtMs": 1783484130716,
+      "updatedAtMs": 1783484130716
+    },
+    {
+      "id": "430e86aa-9464-463f-8faf-f8357140f566",
+      "title": "Replace mock projects with the July 6 representative task list",
+      "description": "The July 6 Dongyang/Elentec completion-report emails include the real representative tasks, and several already overlap this prototype. Codex can swap the remaining placeholder data for the actual AX task names and make the demo feel like a live continuation of the consulting work, not a generic sample.",
+      "prompt": "Refactor this AX-R&D Portal prototype so its mock data reflects the real representative AX tasks from the July 6 completion-report emails, especially the product approval PDF tool, patent review support, quality portal, and R&D dashboard themes. Keep the UI structure, but make the content read like a real follow-on demo for the consulting report.",
+      "appIds": [
+        "2128aebfecb84f64a069897515042a44"
+      ],
+      "status": "pending",
+      "createdAtMs": 1783484130716,
+      "updatedAtMs": 1783484130716
+    },
+    {
+      "id": "ad30176d-3a21-4cfd-bc0a-c41bdaeaee84",
+      "title": "Add an H2 rollout view for Crew and overseas expansion",
+      "description": "The July 7 reply explicitly points to second-half growth through more Crew, team-task expansion, and overseas rollout. Codex can add a rollout-oriented view to this portal so the next demo supports that exact conversation instead of stopping at project tracking.",
+      "prompt": "Extend this AX-R&D Portal prototype with a second-half rollout view focused on AI Crew expansion, team-task spread, and overseas site rollout. Use the current prototype structure, but add the KPIs, statuses, and screens needed to show how this portal would support the next phase after the completed AX consulting work.",
+      "appIds": [
+        "2128aebfecb84f64a069897515042a44"
+      ],
+      "status": "pending",
+      "createdAtMs": 1783484130716,
+      "updatedAtMs": 1783484130716
+    }
+  ]
+}

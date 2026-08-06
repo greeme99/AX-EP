@@ -1,0 +1,33 @@
+{
+  "id": "71b01d7e-011d-4647-9851-2a50e04c4e33",
+  "name": "R&D Portal",
+  "projectResources": {
+    "resources": [
+      {
+        "gitFolder": {
+          "folderUri": "file:///Users/greeme/Antigravity/R%26D%20Portal",
+          "defaultBranch": "main"
+        }
+      }
+    ]
+  },
+  "permissionGrants": {
+    "permissionGrants": {
+      "allow": [
+        "command(git status)",
+        "command(head)",
+        "command(npx)",
+        "command(pnpm install)",
+        "command(npx -y shadcn@latest init --yes --defaults 2>&1)",
+        "command(pnpm --filter web add clsx tailwind-merge class-variance-authority tw-animate-css lucide-react recharts)"
+      ]
+    }
+  },
+  "settings": {
+    "fileAccessPolicy": "AGENT_SETTING_POLICY_ALLOW",
+    "internetPolicy": "AGENT_SETTING_POLICY_ASK",
+    "autoExecutionPolicy": "CASCADE_COMMANDS_AUTO_EXECUTION_OFF",
+    "artifactReviewMode": "ARTIFACT_REVIEW_MODE_ALWAYS"
+  },
+  "updatedAt": "2026-07-07T14:07:44.496468Z"
+}

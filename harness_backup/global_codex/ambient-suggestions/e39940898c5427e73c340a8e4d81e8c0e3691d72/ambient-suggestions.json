@@ -1,0 +1,47 @@
+{
+  "projectRoot": "/Users/greeme/Codex/SCM Portal",
+  "generatedAtMs": 1782909729667,
+  "currentSuggestionIds": [
+    "736415dd-5f77-4527-8d60-e74aeb9ed910",
+    "8303f7c4-03cc-41c0-a363-670059272be1",
+    "8768d8ed-7016-4d87-bc7e-850c6d7868a0"
+  ],
+  "suggestions": [
+    {
+      "id": "736415dd-5f77-4527-8d60-e74aeb9ed910",
+      "title": "Wire the 재고자산평가 sheet into this portal’s inventory control tower",
+      "description": "You viewed the `재고자산평가` spreadsheet on June 29, and this repo already has `재고KPI_확장`-style inventory metrics like DOS, SLOB, and shortage risk. Codex can add a loader/mapping layer so the portal runs on that real sheet instead of sample data.",
+      "prompt": "Use this SCM Portal project to import my Google Sheet `재고자산평가` into the inventory/control-tower views. Inspect the sheet structure, map it into the repo’s inventory model, add any adapter code and tests needed, and make the portal show real DOS/SLOB/shortage metrics from that sheet instead of sample data.",
+      "appIds": [
+        "5f3c8c41a1e54ad7a76272c89e2554fa"
+      ],
+      "status": "pending",
+      "createdAtMs": 1782909729667,
+      "updatedAtMs": 1782909729667
+    },
+    {
+      "id": "8303f7c4-03cc-41c0-a363-670059272be1",
+      "title": "Add an HPSI 3PL RFQ scenario page before the July 7 deadline",
+      "description": "A July 1 email thread you forwarded today asks for a Hanwha Philly Shipyard 3PL proposal by July 7, 2026, with warehouse, shuttle, and inventory scope details. Codex can turn this repo into a quick scenario model that estimates capacity, shuttle load, and operational risk for the RFQ response.",
+      "prompt": "In this SCM Portal project, add a new scenario page for the HPSI 3PL RFQ from the July 1 Gmail thread. Use the RFQ scope to model warehouse capacity, daily shuttle volume, heavy/oversize material handling assumptions, and operational risk so I can use the app to support the technical proposal before the July 7 deadline.",
+      "appIds": [
+        "2128aebfecb84f64a069897515042a44"
+      ],
+      "status": "pending",
+      "createdAtMs": 1782909729667,
+      "updatedAtMs": 1782909729667
+    },
+    {
+      "id": "8768d8ed-7016-4d87-bc7e-850c6d7868a0",
+      "title": "Turn the Elentec AX KPI deck into an executive red-yellow-green dashboard",
+      "description": "You received the revised Elentec AX final report on June 29, and your Drive already contains an Elentec KPI monitoring brief with explicit targets, thresholds, and escalation logic. Codex can adapt this SCM portal into a client-ready AX KPI dashboard with the exact status logic from those materials.",
+      "prompt": "Use this SCM Portal codebase to build an Elentec AX executive dashboard based on the recent final report email and the `이랜텍 AX KPI 달성 실시간 모니터링 도구 & 방법` file in Drive. Add the red/yellow/green KPI logic, owner/escalation cues, and a simple upload format so the app can present those KPIs in a client-ready view.",
+      "appIds": [
+        "5f3c8c41a1e54ad7a76272c89e2554fa"
+      ],
+      "status": "pending",
+      "createdAtMs": 1782909729667,
+      "updatedAtMs": 1782909729667
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "projectRoot": "/Users/greeme/Documents/R&D Portal",
+  "generatedAtMs": 1783605247482,
+  "currentSuggestionIds": [
+    "3c762314-c14a-4c65-9ca4-6b4cb9f6a472",
+    "d2ae417a-745d-41a4-ab3f-635691baf485",
+    "62359539-8a4e-4757-bd87-c997dde7308c"
+  ],
+  "suggestions": [
+    {
+      "id": "3c762314-c14a-4c65-9ca4-6b4cb9f6a472",
+      "title": "Fix Dongyang ENP PLM schedule sync and renamed-task tracking",
+      "description": "The June 12 Dongyang ENP thread still lists four live PLM pain points: missing schedule registration, completion-state mismatch, HTML conversion validation, and renamed tasks not reflected. Your R&D_PLM page was touched yesterday, so this looks like the right moment to turn those open loops into a real portal workflow.",
+      "prompt": "Build the first MVP of this R&D Portal around the Dongyang ENP PLM tracking issues from the June 12 email thread. I want a concrete spec and working scaffold for schedule sync, completion-state rules, task-name history, and HTML/export validation so weekly AX progress stops breaking in PLM-format reporting.",
+      "appIds": [
+        "2128aebfecb84f64a069897515042a44"
+      ],
+      "status": "pending",
+      "createdAtMs": 1783483812794,
+      "updatedAtMs": 1783483812794
+    },
+    {
+      "id": "d2ae417a-745d-41a4-ab3f-635691baf485",
+      "title": "Turn today’s AX pre-survey into a portal intake and response dashboard",
+      "description": "You created and sent `AX_컨설팅_사전설문.docx` this morning, which suggests the next AX cycle is already starting. Codex can turn that Word survey into a structured intake flow with admin views instead of another round of document/email handling.",
+      "prompt": "Use this R&D Portal project to implement an AX consulting intake module based on the `AX_컨설팅_사전설문.docx` I created today. I want a respondent form, response storage design, admin dashboard, and export/report flow so future pre-surveys run inside the portal instead of Word attachments.",
+      "appIds": [
+        "5f3c8c41a1e54ad7a76272c89e2554fa"
+      ],
+      "status": "pending",
+      "createdAtMs": 1783483812794,
+      "updatedAtMs": 1783483812794
+    },
+    {
+      "id": "62359539-8a4e-4757-bd87-c997dde7308c",
+      "title": "Bootstrap the portal with Dongyang ENP showcase modules from the completed AX report",
+      "description": "The July 6-8 Dongyang ENP completion emails identify representative deliverables like FCST planning, the global quality portal, and RAG-based internal assistants, and you reviewed `LME_DB` today. A showcase shell in this repo would let you reuse those wins immediately for H2 expansion instead of retelling them manually.",
+      "prompt": "Create the portal landing structure for Dongyang ENP’s representative AX outcomes from the July completion report. Start with a showcase/dashboard architecture that can host modules like FCST planning, quality portal views, and data-backed task demos, and use the current docs and sheets as seed data/examples.",
+      "appIds": [
+        "2128aebfecb84f64a069897515042a44"
+      ],
+      "status": "pending",
+      "createdAtMs": 1783483812794,
+      "updatedAtMs": 1783483812794
+    }
+  ]
+}

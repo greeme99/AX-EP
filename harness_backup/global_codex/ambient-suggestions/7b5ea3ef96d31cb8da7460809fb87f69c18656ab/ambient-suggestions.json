@@ -1,0 +1,47 @@
+{
+  "projectRoot": "/Users/greeme/Documents/5. AX-Demo/AX-Project-Demo",
+  "generatedAtMs": 1783525363949,
+  "currentSuggestionIds": [
+    "3f3c229f-3e3a-42be-afaf-e169ba2bde24",
+    "b7201935-28d0-4799-a3c8-87e3804f9cd7",
+    "99bacd2d-af64-451d-9d1f-4ac0acca4a66"
+  ],
+  "suggestions": [
+    {
+      "id": "3f3c229f-3e3a-42be-afaf-e169ba2bde24",
+      "title": "Make the share link open the editable v2 AX gallery",
+      "description": "`index.html` still sends people to `ax-gallery.html` even though this repo already contains the richer `ax-gallery-v2.html`. With AX completion mails and survey materials going out this week, the root GitHub Pages link should land on the version that is easiest to share and update.",
+      "prompt": "Switch this project’s default entry from `ax-gallery.html` to the richer `ax-gallery-v2.html`, then clean up any obvious rough edges so the repo root is safe to share as a GitHub Pages link for current AX follow-ups.",
+      "appIds": [
+        "76869538009648d5b282a4bb21c3d157"
+      ],
+      "status": "pending",
+      "createdAtMs": 1783525363949,
+      "updatedAtMs": 1783525363949
+    },
+    {
+      "id": "b7201935-28d0-4799-a3c8-87e3804f9cd7",
+      "title": "Build an SJI follow-up page from yesterday’s 완료보고 feedback",
+      "description": "SJI’s July 6 feedback explicitly asked for a personal/team/company task-mix view and a leader survey, and the `SJI 완료 보고` meeting was on July 8. Codex can turn that into a concrete static follow-up page here instead of another PPT-only revision.",
+      "prompt": "Add a new SJI follow-up page to this project based on the July 6 feedback and July 8 `SJI 완료 보고` context: show the 개인/팀/전사 과제 비중 dashboard, include a manager-facing AX expansion survey, and fit it into the existing gallery style.",
+      "appIds": [
+        "2128aebfecb84f64a069897515042a44"
+      ],
+      "status": "pending",
+      "createdAtMs": 1783525363949,
+      "updatedAtMs": 1783525363949
+    },
+    {
+      "id": "99bacd2d-af64-451d-9d1f-4ac0acca4a66",
+      "title": "Create a Dongyang E&P demo gallery from the representative tasks list",
+      "description": "Dongyang E&P sent a representative-task list on July 6, and the corrected completion-report mail on July 8 had to resend without the PPT because of security issues. A company-specific clickable gallery would be easier to forward than another attachment and matches what this repo already does.",
+      "prompt": "Create a Dongyang E&P-specific page in this repo using the representative tasks from the July 6 email, reusing the existing demo cards and links where possible so I can send one client-ready gallery URL instead of another attachment.",
+      "appIds": [
+        "2128aebfecb84f64a069897515042a44"
+      ],
+      "status": "pending",
+      "createdAtMs": 1783525363949,
+      "updatedAtMs": 1783525363949
+    }
+  ]
+}

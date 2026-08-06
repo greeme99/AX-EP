@@ -1,0 +1,12 @@
+{
+  "id": "20064fa4-c854-4743-92f6-0c679143e6a0",
+  "name": "zealous-hawking",
+  "projectResources": {},
+  "settings": {
+    "fileAccessPolicy": "AGENT_SETTING_POLICY_ASK",
+    "internetPolicy": "AGENT_SETTING_POLICY_ASK",
+    "autoExecutionPolicy": "CASCADE_COMMANDS_AUTO_EXECUTION_OFF",
+    "artifactReviewMode": "ARTIFACT_REVIEW_MODE_ALWAYS"
+  },
+  "updatedAt": "2026-07-17T00:07:05.306071Z"
+}

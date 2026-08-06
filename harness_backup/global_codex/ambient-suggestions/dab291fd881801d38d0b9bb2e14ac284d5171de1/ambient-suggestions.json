@@ -1,0 +1,33 @@
+{
+  "projectRoot": "/Users/greeme/Documents/3.Antigravity/LME_비철금속시세",
+  "generatedAtMs": 1782153612529,
+  "currentSuggestionIds": [
+    "39cf1a3d-2261-4ee3-a42b-a9e1d9add03f"
+  ],
+  "suggestions": [
+    {
+      "id": "49a9c786-a0ce-45b9-936f-e60dcd6076d3",
+      "title": "Stop the 5/28 stale prices from generating new June alerts",
+      "description": "On June 8, 2026, `LME_DB` updated at the same moment your unread `[LME 긴급경보]` mail fired, but the sheet is still carrying the same 2026-05-28 prices forward through 2026-06-08 with blanks in zinc and some FX rows. Codex can fix the fetch/backfill logic so non-trading days stop looking like fresh data, duplicate alerts stop firing, and the dashboard shows a clear closed-or-stale state instead.",
+      "prompt": "오늘(2026-06-08) `LME_DB`/`Exchange_DB`와 `[LME 긴급경보]` 메일 기준으로 5/28 시세가 6/8까지 새 날짜로 반복 적재되고 아연·환율 공백도 섞여 있어. 이 프로젝트의 `Code.gs`와 `Index.html`를 점검해서 실제 신규 시세가 없을 때는 새 행/새 경보/`신규 데이터` 배지가 생기지 않게 고치고, 비영업일이나 동일 데이터는 대시보드에 `시장 휴장` 또는 `동일 시세`로 명확히 표시되게 수정해줘. 가능하면 기존 시트 데이터 정리 또는 백필 전략까지 같이 제안해줘.",
+      "appIds": [
+        "5f3c8c41a1e54ad7a76272c89e2554fa"
+      ],
+      "status": "pending",
+      "createdAtMs": 1780929106382,
+      "updatedAtMs": 1780929106382
+    },
+    {
+      "id": "39cf1a3d-2261-4ee3-a42b-a9e1d9add03f",
+      "title": "Repair the LME_DB rows corrupted after June 8 and backfill June data",
+      "description": "`LME_DB` was auto-updated again on June 22, 2026, but rows from June 9 onward are still writing repeated placeholder prices (`9989.96`, `1953.51`, `34743`) with missing zinc and intermittent FX values. Codex can patch `Code.gs` to reject invalid payloads, stop poisoning the sheet, and add a one-off recovery path for the bad June 9-22 rows.",
+      "prompt": "Analyze the live `LME_DB` corruption from 2026-06-09 onward, compare it with the current `Code.gs` fetch logic, and implement a fix that blocks bad API payloads from being written. Then add a safe backfill/recovery routine for the corrupted June 9-22 rows and explain exactly how to run it in Apps Script.",
+      "appIds": [
+        "5f3c8c41a1e54ad7a76272c89e2554fa"
+      ],
+      "status": "pending",
+      "createdAtMs": 1782153612529,
+      "updatedAtMs": 1782153612529
+    }
+  ]
+}

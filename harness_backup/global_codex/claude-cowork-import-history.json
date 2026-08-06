@@ -1,0 +1,28 @@
+{
+  "accountSetupItems": [],
+  "connectorCandidates": [],
+  "projects": [
+    {
+      "importedAtMs": 1783213244816,
+      "sourceRoot": "/Users/greeme/Documents/기업_경쟁력_분석",
+      "spaceId": "40762478-afa3-448c-a736-60128446eaca"
+    },
+    {
+      "importedAtMs": 1783525121520,
+      "sourceRoot": "/Users/greeme/Documents/5. AX-Demo/AX-Project-Demo",
+      "spaceId": "11b62827-274d-44d9-80fd-02014f40cbeb"
+    },
+    {
+      "importedAtMs": 1783527107826,
+      "sourceRoot": "/Users/greeme/Claude/Projects/Standard-ERP",
+      "spaceId": "9290824f-05c9-4875-988e-90fc60dc6e52"
+    },
+    {
+      "importedAtMs": 1784335044615,
+      "sourceRoot": "/Users/greeme/Claude/workspace",
+      "spaceId": "02bb0d73-08b5-4123-abf4-5369d4794449"
+    }
+  ],
+  "records": [],
+  "version": 1
+}

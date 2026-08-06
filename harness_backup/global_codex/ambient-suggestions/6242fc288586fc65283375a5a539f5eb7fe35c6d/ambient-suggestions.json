@@ -1,0 +1,119 @@
+{
+  "projectRoot": "/Users/greeme/Documents/5. AX-Demo/PCB layout Optimizer",
+  "generatedAtMs": 1782353113107,
+  "currentSuggestionIds": [
+    "18050569-2aa1-472e-9552-63781e4b8d18",
+    "7d43a340-75df-427a-b570-7189f09823fb",
+    "2470435f-7ae8-4d68-a79a-0a3d60c33ed6"
+  ],
+  "suggestions": [
+    {
+      "id": "3585d35b-9a87-406e-b88f-c35ab6e01134",
+      "title": "Turn the PCB calculator into the linked AX demo app",
+      "description": "The W22 report moved `PCB 산출량 계산기` to 80% and called it a BM best-practice, but today’s Notion example page still ends with `시연 앱 연결`. Codex can turn this local project into the actual 3-minute demo path and generate the backup captures the May 26 demo guide explicitly asks for.",
+      "prompt": "Use this project to turn `PCB 산출량 계산기` into a demo-ready AX benchmark app: replace any remaining placeholder copy with the real PCB workflow and metrics, make the 3-minute live path obvious, and generate backup screenshots I can link into the Notion `AX 추진 과제 (예시)` page.",
+      "appIds": [
+        "notion"
+      ],
+      "status": "pending",
+      "createdAtMs": 1780837280815,
+      "updatedAtMs": 1780837280815
+    },
+    {
+      "id": "ffc0ea5e-7575-4fdb-961d-ac5e3930ed8a",
+      "title": "Draft the PCB calculator completion report from W22 facts",
+      "description": "A `완료보고 Template` arrived on June 5, right after the W22 weekly report marked this project as `완료 목전` and a benchmarked success case. Codex can lift the metrics and story from this project into slide-ready Korean copy instead of making you rewrite it from scratch.",
+      "prompt": "Create a completion-report draft for `PCB 산출량 계산기` using this project, the W22 progress facts, and the demo guide. I need slide-ready Korean copy with before/after metrics, architecture, rollout notes, and a concise narration flow that fits the `완료보고 Template`.",
+      "appIds": [
+        "gmail"
+      ],
+      "status": "pending",
+      "createdAtMs": 1780837280815,
+      "updatedAtMs": 1780837280815
+    },
+    {
+      "id": "e305f59d-65d3-4cd9-b6c2-33fd53a794fc",
+      "title": "Package this PCB app for the blank Code 공유 entry",
+      "description": "The `전문개발팀` Notion entry for `PCB 산출량 계산기` is basically just an attached `PCB_Count.html`, while the W22 report recommends expanding this best-practice after deployment. Codex can make the handoff reusable by adding a concise usage layer around the app, not just the raw file.",
+      "prompt": "Package this local `PCB 산출량 계산기` project for the `Code 공유 (동양이엔피)` handoff: add a concise Korean README or usage section, input-output examples, known limits, and deployment notes so the attached HTML is reusable beyond the benchmark demo.",
+      "appIds": [
+        "notion"
+      ],
+      "status": "pending",
+      "createdAtMs": 1780837280815,
+      "updatedAtMs": 1780837280815
+    },
+    {
+      "id": "db6a5b85-7661-415d-a0f6-1bcd57d8b13c",
+      "title": "주간 보고용 설정 공유 링크를 앱에 붙이기",
+      "description": "6월 5일 이랜텍 W23 진척도 메일이 왔고, 이 과제의 Notion 사례 페이지에는 이미 라이브 URL이 올라가 있습니다. 지금 앱은 `localStorage`만 써서 같은 조건을 다시 보여주기 어려우니, URL 기반 설정 공유를 붙이면 보고서와 시연 링크를 바로 재사용할 수 있습니다.",
+      "prompt": "이 프로젝트에 URL 기반 설정 공유 기능을 추가해줘. 현재 `localStorage`만 있는 상태라서, 특정 패널/제품/GAP/회전/단위/수동배치 값을 쿼리스트링이나 해시로 저장하고 다시 열면 동일 상태가 복원되게 만들어줘. 공유 버튼과 복사 UX도 넣고, GitHub Pages 배포 경로까지 고려해서 깨지지 않게 처리해줘.",
+      "appIds": [
+        "mcp__codex_apps__notion"
+      ],
+      "status": "pending",
+      "createdAtMs": 1780929072049,
+      "updatedAtMs": 1780929072049
+    },
+    {
+      "id": "aedc1f51-fbf0-499f-b932-7afd5ad293f5",
+      "title": "완료보고 템플릿에 넣을 시연 자료를 바로 뽑기",
+      "description": "6월 5일 `완료보고 Template` 메일과 같은 날 W23 진척도 메일이 들어왔고, 오늘 이 프로젝트는 inch 단위와 수동 배열까지 추가됐습니다. Codex가 현재 앱 기준으로 스크린샷, 핵심 기능 요약, 개선 포인트를 묶어주면 완료보고 슬라이드 입력물이 바로 생깁니다.",
+      "prompt": "이 프로젝트를 기준으로 완료보고용 자료 패키지를 만들어줘. 현재 구현 기능과 오늘 추가된 inch 단위/수동 배열을 반영해서 슬라이드에 바로 붙일 수 있는 요약 문구, Before/After 포인트, 대표 스크린샷 목록, 데모 시나리오 1분 스크립트까지 정리해줘.",
+      "appIds": [
+        "mcp__codex_apps__gmail"
+      ],
+      "status": "pending",
+      "createdAtMs": 1780929072049,
+      "updatedAtMs": 1780929072049
+    },
+    {
+      "id": "ea59fee8-1fb0-4d27-b7ef-670303bbc1b3",
+      "title": "주간 진척 엑셀에 붙일 결과 CSV를 추가하기",
+      "description": "최근 AX 진척도 공유가 계속 `.xlsx`로 오가는데, 앱은 아직 PNG만 저장합니다. 결과 요약 CSV를 붙이면 PCB 수량·수율·배열값을 주간 진척표나 완료보고 표에 바로 옮길 수 있어 반복 수작업을 줄일 수 있습니다.",
+      "prompt": "이 앱에 결과 요약 CSV 내보내기를 추가해줘. 주간 진척도 엑셀에 바로 붙여넣기 좋게 입력 조건, 총 수량, 수율, 배열, 남는 공간, 회전 모드, 단위까지 한 행으로 정리되게 하고, UI에서는 PNG 옆에 CSV 내보내기 버튼을 추가해줘.",
+      "appIds": [
+        "mcp__codex_apps__google_drive"
+      ],
+      "status": "pending",
+      "createdAtMs": 1780929072049,
+      "updatedAtMs": 1780929072049
+    },
+    {
+      "id": "18050569-2aa1-472e-9552-63781e4b8d18",
+      "title": "Rename the shipped app to match W25’s PCB 산출량 계산기",
+      "description": "김지민’s June 24 W25 update renamed 임태혁 책임’s task to `PCB 산출량 계산기`, but this repo and live app still say `PCB Panel Yield Visualizer` and the repo has not moved since June 8. Codex can update the product copy, export names, and standalone build so the next share-out matches the official task name.",
+      "prompt": "Update this project so it matches the new W25 task name `PCB 산출량 계산기`. Rename the visible app title/subtitle, README, standalone export naming, and any other user-facing labels that still say `PCB Panel Yield Visualizer` or `PCB 수율 최적 시뮬레이션`, while preserving the existing calculation behavior. Then verify what changed and tell me what to redeploy/share.",
+      "appIds": [
+        "2128aebfecb84f64a069897515042a44"
+      ],
+      "status": "pending",
+      "createdAtMs": 1782353113107,
+      "updatedAtMs": 1782353113107
+    },
+    {
+      "id": "7d43a340-75df-427a-b570-7189f09823fb",
+      "title": "Replace the old Notion attachment with this repo’s current standalone build",
+      "description": "The Notion page `Code 공유 (동양이엔피) > 전문개발팀 > PCB 산출량 계산기` is blank and still points to a legacy `PCB_Count.html` attachment, while this repo already has a newer React-based standalone analyzer. Codex can prepare the current artifact and the exact Notion update payload you need.",
+      "prompt": "Prepare this project for the Notion page `Code 공유 (동양이엔피) > 전문개발팀 > PCB 산출량 계산기`. Generate or validate the current standalone HTML artifact from this repo, make sure its branding matches `PCB 산출량 계산기`, and give me the exact file(s), link text, and short page copy I should use to replace the old `PCB_Count.html` attachment.",
+      "appIds": [
+        "asdk_app_69c18c28f1188191bf5b8445c4ab0a2e"
+      ],
+      "status": "pending",
+      "createdAtMs": 1782353113107,
+      "updatedAtMs": 1782353113107
+    },
+    {
+      "id": "2470435f-7ae8-4d68-a79a-0a3d60c33ed6",
+      "title": "Create the next DYEP weekly-report package from this app",
+      "description": "On June 1 you forwarded HTML attachments (`index.html` and `AX_Report_W22_20260601 (4).html`) for the DYEP weekly report, and the new W25 progress mail arrived on June 24. Codex can turn this repo into a clean report bundle for the next send instead of you hand-assembling it again.",
+      "prompt": "Create a DYEP weekly-report package from this project for the next status send. I want a stakeholder-ready standalone HTML build plus a short summary artifact that explains what this app does, what changed recently, and how it maps to the current AX task name `PCB 산출량 계산기`. Reuse this repo’s actual state and make the deliverables easy to forward.",
+      "appIds": [
+        "2128aebfecb84f64a069897515042a44"
+      ],
+      "status": "pending",
+      "createdAtMs": 1782353113107,
+      "updatedAtMs": 1782353113107
+    }
+  ]
+}

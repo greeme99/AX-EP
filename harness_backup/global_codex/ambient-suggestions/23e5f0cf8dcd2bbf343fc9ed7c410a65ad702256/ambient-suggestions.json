@@ -1,0 +1,89 @@
+{
+  "projectRoot": "/Users/greeme/Documents/4.WfA/업무챗봇/1.로컬PC_RAG_챗봇",
+  "generatedAtMs": 1778015704629,
+  "currentSuggestionIds": [
+    "eaf437e6-00f6-4b2c-b973-d09a089aabf3",
+    "0828282e-db83-487a-a73a-9974435d74ba",
+    "ecd0e742-0370-46f1-af89-6cddcef58183"
+  ],
+  "suggestions": [
+    {
+      "id": "345af618-5723-4ba6-b65c-f4adaecca00e",
+      "title": "Recover the learned-documents sidebar",
+      "description": "This repo still has `storage/hnswlib.index` and `storage/docstore.json` for an indexed PDF, but the `documents` folder is currently missing and `/api/files` only reads live PDFs. That means the UI can show no learned documents even when the vector store already loads.",
+      "prompt": "Fix the learned-documents sidebar so it reflects what is actually indexed in `storage`, not just what is currently in `/documents`. Persist or derive a stable document manifest from the vector store, update the API/UI accordingly, and verify the app still shows indexed PDFs after a restart when the source folder is empty.",
+      "threadAction": {
+        "type": "new-thread"
+      },
+      "appIds": [],
+      "status": "pending",
+      "createdAtMs": 1777906725540,
+      "updatedAtMs": 1777906725540
+    },
+    {
+      "id": "6866738b-c7b3-4638-895b-c10b9dc4ed4c",
+      "title": "Swap out the expired Gemini chat model",
+      "description": "Your Apr 22 Notion `업무 지원 도우미 챗봇` brief is still the active PoC context, and `server.js` still instantiates `gemini-1.5-flash` with a comment saying it is EOL while the wrapper defaults to `gemini-2.5-flash`. That model mismatch is a likely blocker for `/api/ask` before wider testing.",
+      "prompt": "Update the chat path to a current Gemini model end to end, remove the stale `gemini-1.5-flash`/API-version mismatch in `server.js`, and verify the ask flow still works with the local RAG setup.",
+      "threadAction": {
+        "type": "new-thread"
+      },
+      "appIds": [],
+      "status": "pending",
+      "createdAtMs": 1777906725540,
+      "updatedAtMs": 1777906725540
+    },
+    {
+      "id": "abd8a35c-f713-423e-92d9-d84bdd91db0f",
+      "title": "Expand ingest beyond PDF-only",
+      "description": "The Notion/Master Plan for this PoC says the pilot corpus should cover PDF, Word, TXT, and HTML from internal folders, but the current server ingests only `.pdf`. Closing that gap would move this from a narrow demo toward the 20-50 document pilot your brief is targeting.",
+      "prompt": "Extend the ingest pipeline beyond PDF-only so this local RAG bot can index the document types promised in the project plan, starting with the safest next formats after PDF. Keep the local-first storage model, surface clear errors per file type, and show the expanded file coverage in the UI.",
+      "threadAction": {
+        "type": "new-thread"
+      },
+      "appIds": [],
+      "status": "pending",
+      "createdAtMs": 1777906725540,
+      "updatedAtMs": 1777906725540
+    },
+    {
+      "id": "eaf437e6-00f6-4b2c-b973-d09a089aabf3",
+      "title": "Restore clause-level source citations",
+      "description": "Your Apr 22 Notion brief says answers should expose document name plus clause/page context, but `server.js` currently drops most metadata during ingest and the UI can only show filenames. That is a direct gap between the planned PoC behavior and the current prototype.",
+      "prompt": "Preserve rich source metadata through ingest and retrieval so answers can cite more than just filenames. Keep page/line/sheet/section info from each loader, surface it in `/api/ask`, and update the UI to show precise provenance like page, sheet, or section instead of only `참고문서: 파일명`.",
+      "threadAction": {
+        "type": "new-thread"
+      },
+      "appIds": [],
+      "status": "pending",
+      "createdAtMs": 1778015704629,
+      "updatedAtMs": 1778015704629
+    },
+    {
+      "id": "0828282e-db83-487a-a73a-9974435d74ba",
+      "title": "Open the pilot beyond localhost",
+      "description": "The Notion project page explicitly frames the next stage as small internal sharing from one PC, but this prototype still listens on `127.0.0.1` and only allows localhost origins. That blocks the department-test mode the brief describes.",
+      "prompt": "Adapt this local RAG bot for small internal-network pilot use instead of localhost-only testing. Update the server binding and origin handling for safe intranet access, keep the local-first security posture, and add the minimum configuration needed so the app can be opened from another device on the same internal network.",
+      "threadAction": {
+        "type": "new-thread"
+      },
+      "appIds": [],
+      "status": "pending",
+      "createdAtMs": 1778015704629,
+      "updatedAtMs": 1778015704629
+    },
+    {
+      "id": "ecd0e742-0370-46f1-af89-6cddcef58183",
+      "title": "Fix the misleading local-only banner",
+      "description": "The current UI says \"외부 통신 없이\" and `Local Mode Only`, but the project brief allows Gemini API calls and `server.js` does send prompts out for generation. Tightening that disclosure would reduce a real compliance and expectation mismatch before broader testing.",
+      "prompt": "Make the UI and runtime messaging accurately disclose what stays local and what is sent to external APIs. Replace the current misleading local-only copy with precise wording, reflect the actual Gemini and fallback behavior, and keep the trust/safety messaging aligned with the project’s security rules.",
+      "threadAction": {
+        "type": "new-thread"
+      },
+      "appIds": [],
+      "status": "pending",
+      "createdAtMs": 1778015704629,
+      "updatedAtMs": 1778015704629
+    }
+  ]
+}

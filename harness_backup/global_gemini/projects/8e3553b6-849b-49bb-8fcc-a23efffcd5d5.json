@@ -1,0 +1,16 @@
+{
+  "id": "8e3553b6-849b-49bb-8fcc-a23efffcd5d5",
+  "name": "DOE",
+  "projectResources": {
+    "resources": [
+      {
+        "gitFolder": {
+          "folderUri": "file:///Users/greeme/Documents/3.Antigravity/DOE",
+          "defaultBranch": "main",
+          "allowWrite": true
+        }
+      }
+    ]
+  },
+  "updatedAt": "2026-05-06T06:52:27.525158Z"
+}

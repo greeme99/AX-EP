@@ -1,0 +1,12 @@
+{
+  "id": "outside-of-project",
+  "name": "Outside of Project",
+  "permissionGrants": {
+    "permissionGrants": {
+      "allow": [
+        "read_file(/Users/greeme/Downloads)"
+      ]
+    }
+  },
+  "updatedAt": "2026-07-12T19:55:18.319548Z"
+}

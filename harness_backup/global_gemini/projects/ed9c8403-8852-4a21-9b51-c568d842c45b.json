@@ -1,0 +1,15 @@
+{
+  "id": "ed9c8403-8852-4a21-9b51-c568d842c45b",
+  "name": "AT_Test",
+  "projectResources": {
+    "resources": [
+      {
+        "gitFolder": {
+          "folderUri": "file:///Users/greeme/Downloads/AT_Test",
+          "allowWrite": true
+        }
+      }
+    ]
+  },
+  "updatedAt": "2026-04-21T01:41:23.136687Z"
+}

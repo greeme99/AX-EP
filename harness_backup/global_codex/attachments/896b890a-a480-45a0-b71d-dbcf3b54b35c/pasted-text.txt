@@ -1,0 +1,129 @@
+Codex has R-2 wired; the blocker is now MES 4000 — which is Claude-owned (ADR-021), so the work-orders 500 is mine to fix. Setting up tasks and diagnosing.
+
+작업 업데이트됨, desktop-commander:desktop-commander 통합 사용함, 로드된 도구
+작업 업데이트됨, desktop-commander:desktop-commander 통합 사용함, 로드된 도구
+
+MES lives in a separate repo (AX-MES/api, DB mes_db). Starting it.
+
+desktop-commander:desktop-commander 통합 사용함
+desktop-commander:desktop-commander 통합 사용함
+
+MES is up and healthy. Now reproduce the POST /api/work-orders 500 — let me see exactly how wave3 calls it.
+
+파일 읽음, desktop-commander:desktop-commander 통합 사용함
+파일 읽음, desktop-commander:desktop-commander 통합 사용함
+
+Now reproducing the exact call chain that precedes the 500.
+
+desktop-commander:desktop-commander 통합 사용함
+desktop-commander:desktop-commander 통합 사용함
+
+Reproduced — 500 confirmed. Now the server-side stack trace.
+
+desktop-commander:desktop-commander 통합 사용함
+desktop-commander:desktop-commander 통합 사용함
+
+Root cause found: woNumber is generated from a same-day row count + 1, which collides as soon as any same-day WO exists (or was deleted). Let me read the code.
+
+desktop-commander:desktop-commander 통합 사용함, 파일 읽음
+desktop-commander:desktop-commander 통합 사용함, 파일 읽음
+
+Two compounding defects. Let me confirm against the actual DB rows.
+
+desktop-commander:desktop-commander 통합 사용함
+desktop-commander:desktop-commander 통합 사용함
+
+Diagnosis confirmed precisely. Let me read the file header for imports/error types before fixing.
+
+작업 업데이트됨, 파일 읽음
+작업 업데이트됨, 파일 읽음
+
+Fixing at the root: one calendar for both prefix and sequence, and derive the sequence from the actual max number rather than a row count.
+
+파일 수정됨
+파일 수정됨
+
+Now the create path — max-based sequence plus a bounded retry for concurrent inserts.
+
+파일 수정됨, desktop-commander:desktop-commander 통합 사용함
+파일 수정됨, desktop-commander:desktop-commander 통합 사용함
+
+Compiles clean (the transient error was mid-edit). Now re-testing the exact failing call.
+
+desktop-commander:desktop-commander 통합 사용함
+desktop-commander:desktop-commander 통합 사용함
+
+Fix verified: sequential 201s with correct local business date, and 5 concurrent inserts all got unique consecutive numbers (retry path works). Committing.
+
+작업 업데이트됨, desktop-commander:desktop-commander 통합 사용함
+작업 업데이트됨, desktop-commander:desktop-commander 통합 사용함
+
+Now the actual goal — bringing PLM up so Step 10 can run. Checking Codex's R-2 relay code and PLM's env requirements.
+
+desktop-commander:desktop-commander 통합 사용함
+desktop-commander:desktop-commander 통합 사용함
+
+Codex's relay code is in and consumes exactly the env contract I defined. Starting PLM with the relay env.
+
+desktop-commander:desktop-commander 통합 사용함
+desktop-commander:desktop-commander 통합 사용함
+
+All four services up. Running the full gate — unmodified, with the delegation check enabled.
+
+desktop-commander:desktop-commander 통합 사용함
+desktop-commander:desktop-commander 통합 사용함
+
+Step 10 is delivering — V-1/V-2/V-4 D-PASS. It hit the same bash 3.2 multibyte trap at line 415 in my Step 10 code. Fixing.
+
+파일 읽음, 파일 수정됨
+파일 읽음, 파일 수정됨
+
+Let me sweep the whole script for any remaining instances of this trap before re-running.
+
+desktop-commander:desktop-commander 통합 사용함
+desktop-commander:desktop-commander 통합 사용함
+
+One more at line 419 (only fires on failure, but it would mask the real error). Fixing.
+
+파일 수정됨, desktop-commander:desktop-commander 통합 사용함
+파일 수정됨, desktop-commander:desktop-commander 통합 사용함
+
+PASS 35 · FAIL 0 · SKIP 0 and D-PASS 8 · D-FAIL 0. R-2 fully verified end-to-end, C3 intact. Committing.
+
+desktop-commander:desktop-commander 통합 사용함
+desktop-commander:desktop-commander 통합 사용함
+
+Now updating doc 24 — R-2 verified, but flagging that P-B6 third-party reproduction still applies (I authored Step 10, so my run alone isn't final).
+
+3개 파일 수정됨, 파일 읽음, 메모리 편집됨
+3개 파일 수정됨, 파일 읽음, 메모리 편집됨
+
+Codex의 차단 2건을 해소하고 R-2가 실경로로 관통했습니다.
+
+PASS 35 · FAIL 0 · SKIP 0
+위임(D-PLM-01)  D-PASS 8 · D-FAIL 0
+고친 것 (둘 다 Claude 소유 영역)
+
+① POST /api/work-orders 500 — 진짜 원인은 채번 결함
+
+접두사는 UTC 날짜(toISOString), 시퀀스는 로컬 자정 기준 건수를 쓰고 있었습니다. KST에서 로컬 자정(=전일 15:00Z)이 지나면 카운트만 0으로 리셋되는데 접두사는 아직 전일 UTC 날짜라, 이미 있는 WO-20260725-0001과 유니크 충돌(P2002)이 났습니다. 날짜가 바뀔 때마다 재발하는 시한폭탄이었습니다.
+
+우회하지 않고 채번 근거 자체를 바꿨습니다 — 접두사·시퀀스를 동일한 로컬 영업일로 통일하고, 건수 대신 같은 접두사의 최대 번호에서 증분, P2002 시 최대 5회 재채번. 행 삭제·시간대 왜곡·동시성 취약점이 함께 사라집니다. 연속 3건 + 동시 5건 모두 201에 고유번호로 실증했습니다.
+
+② Step 10이 V-4 직후 중단 — 전에 잡았던 bash 3.2 멀티바이트 함정($MDM_EVT건)이 제가 쓴 Step 10에 2곳 재발했습니다. ${VAR}로 고치고 전수 grep으로 잔여 0건 확인했습니다.
+
+위임 검증 전건
+
+V-1 투영 반영 · V-2 source_system/source_ref_id 보존 · V-4 source_revision · V-5 역방향 상관 · V-6 MDM 발행 1건 · V-6 역(PLM Outbox에 com.ax.mdm.* 0건 = 발행자 단일) · V-8 직접 INSERT 0건 — 전부 D-PASS. C3는 PASS 35 그대로 유지됐습니다(별도 카운터라 서로 안 깹니다).
+
+Codex의 릴레이 코드는 제가 정한 env 계약(MDM_RELAY_*)을 그대로 소비하도록 들어와 있어서 배선 수정 없이 붙었습니다.
+
+한 가지 — 아직 100%는 아닙니다
+
+이번 실행은 Step 10 작성자인 제가 돌린 것이라 ADR-022 P-B6상 미확정입니다. C3 때와 똑같이 Codex가 수정 없이 1회 재현해야 R-2가 종결됩니다. 현재 4개 서비스(MES 4000·MDM 4010·PLM 4040·Keycloak 8081)가 모두 떠 있으니 Codex는 바로 실행만 하면 됩니다.
+
+bash
+CHECK_MDM_PROJECTION=1 ./wave3-e2e-plm-mes.sh
+# 기대: PASS 35 · FAIL 0 · SKIP 0 / D-PASS 8 · D-FAIL 0
+
+커밋: 95eb01a(MES 채번), 45296c9(Step 10), 8c7506f(문서 24 v1.7 §2.4에 실행 결과·조치 내역·재현 절차 기록).

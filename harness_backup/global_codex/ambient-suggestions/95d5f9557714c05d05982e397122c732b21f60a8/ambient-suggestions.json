@@ -1,0 +1,34 @@
+{
+  "projectRoot": "/Users/greeme/Codex",
+  "generatedAtMs": 1783724603369,
+  "currentSuggestionIds": [
+    "c484782c-0baf-4d5b-bc48-06b8ee5be31a",
+    "7cfc9084-e781-4527-bb5f-e88205f3104b"
+  ],
+  "suggestions": [
+    {
+      "id": "c484782c-0baf-4d5b-bc48-06b8ee5be31a",
+      "title": "Replace the synthetic strategy page with your July AX master initiatives",
+      "description": "This week’s Dongyang and SJI completion-report emails plus the `2025_AX_추진과제_all.pdf` you opened on July 9 point to real initiative data the portal should use now. Codex can add a strategy-master upload flow, seed it from those artifacts, and keep the current derived portfolio only as fallback.",
+      "prompt": "In /Users/greeme/Codex/SCM Portal, replace the hard-coded strategy portfolio with a real strategy-master flow. Use the recent Dongyang/SJI AX completion-report context and the 2025_AX_추진과제_all.pdf structure as the target, add an uploadable master-sheet path and seeded sample data, update the 전략과제 page and tests, and keep the current auto-derived portfolio only when no master sheet is present.",
+      "appIds": [
+        "2128aebfecb84f64a069897515042a44"
+      ],
+      "status": "pending",
+      "createdAtMs": 1783724603369,
+      "updatedAtMs": 1783724603369
+    },
+    {
+      "id": "7cfc9084-e781-4527-bb5f-e88205f3104b",
+      "title": "Make the Streamlit app safe to share with this week’s AX stakeholders",
+      "description": "You authorized Streamlit on GitHub on July 7 and committed deployment prep on July 8, right as AX completion reports were going out to large stakeholder lists. Codex can turn the app into a share-safe demo by adding clear sample-mode labeling, read-only behavior, and deployment-time guardrails before you hand out a link.",
+      "prompt": "In /Users/greeme/Codex/SCM Portal, harden the Streamlit app for external sharing. Add an explicit sample/demo mode banner, prevent local state writes in shared mode, surface the active data source clearly on key pages, document the deployment switch, and add tests so the current deployment-ready repo becomes safe to share with stakeholders this week.",
+      "appIds": [
+        "76869538009648d5b282a4bb21c3d157"
+      ],
+      "status": "pending",
+      "createdAtMs": 1783724603369,
+      "updatedAtMs": 1783724603369
+    }
+  ]
+}

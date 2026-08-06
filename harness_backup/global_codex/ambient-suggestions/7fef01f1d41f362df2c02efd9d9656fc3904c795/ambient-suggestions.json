@@ -1,0 +1,76 @@
+{
+  "projectRoot": "/Users/greeme/Documents/3.Vibe_Coding/myBrain_Explore",
+  "generatedAtMs": 1778073656840,
+  "currentSuggestionIds": [
+    "4310dc98-6694-4d1e-975e-0d0d1a716dd5",
+    "7ca84bb4-faff-438c-abcf-95cc9c1d50eb",
+    "7704ff3c-3977-41ab-abf1-f66da8ea0370"
+  ],
+  "suggestions": [
+    {
+      "id": "0f943f97-b038-4366-9653-beae2729f3d2",
+      "title": "Restore the missing third reflection prompt",
+      "description": "Yesterday's project specs in the local folder and matching Google Drive folder define three Step 3 reflection prompts, but `myBrain.html` only collects two and only renders two answers on the result card. This is a concrete spec drift in the current MVP.",
+      "prompt": "Update `myBrain.html` so Step 3 matches the current spec: add the missing third reflection question about one small action this week, carry that answer through to Step 4, and keep the mobile layout balanced.",
+      "threadAction": {
+        "type": "new-thread"
+      },
+      "appIds": [],
+      "status": "pending",
+      "createdAtMs": 1777805460100,
+      "updatedAtMs": 1777805460100
+    },
+    {
+      "id": "acdde8c1-f1e7-4b4b-a7eb-1581e236cb2b",
+      "title": "Make image export work offline",
+      "description": "The current save flow pulls `html2canvas` from cdnjs and explicitly tells the user they need internet if that script is unavailable. That conflicts with the fresh mobile-first dev guide for this single-file prototype and leaves the main Step 4 action brittle.",
+      "prompt": "Make the Step 4 PNG export in `myBrain.html` work reliably without a network dependency, and keep the result-card download flow intact for the current single-file app.",
+      "threadAction": {
+        "type": "new-thread"
+      },
+      "appIds": [],
+      "status": "pending",
+      "createdAtMs": 1777805460100,
+      "updatedAtMs": 1777805460100
+    },
+    {
+      "id": "4310dc98-6694-4d1e-975e-0d0d1a716dd5",
+      "title": "Restore the full reflection screen",
+      "description": "The current `myBrain.html` jumps from bubble placement straight to Step 4, but the local spec files and matching Google Drive docs still define a separate Step 3 with a faded brain background and personalized coaching prompts. That is the biggest remaining spec gap after the May 3 visual pass.",
+      "prompt": "Add the missing Step 3 reflection screen to `myBrain.html`: route Step 2 to Step 3 first, show the just-made brain map faintly in the background, personalize the prompt with the largest bubble, collect the reflection answers, and carry them into Step 4.",
+      "threadAction": {
+        "type": "new-thread"
+      },
+      "appIds": [],
+      "status": "pending",
+      "createdAtMs": 1778073656840,
+      "updatedAtMs": 1778073656840
+    },
+    {
+      "id": "7ca84bb4-faff-438c-abcf-95cc9c1d50eb",
+      "title": "Move keyword entry back to step 1",
+      "description": "The first editable input currently appears on the screen labeled `Step 2 / 4`, because the intro replaced the actual brainstorming step from the screen definition. Splitting the splash from keyword capture would make the flow match the four-step spec and remove the current step-label confusion.",
+      "prompt": "Restructure `myBrain.html` so the flow matches the spec: keep the current intro as a brief splash/onboarding screen, move keyword collection into a real Step 1 brainstorming screen, and let Step 2 focus only on arranging and editing bubbles.",
+      "threadAction": {
+        "type": "new-thread"
+      },
+      "appIds": [],
+      "status": "pending",
+      "createdAtMs": 1778073656840,
+      "updatedAtMs": 1778073656840
+    },
+    {
+      "id": "7704ff3c-3977-41ab-abf1-f66da8ea0370",
+      "title": "Persist and restore unfinished brain maps",
+      "description": "This is a single-file local prototype, and the dev guide explicitly recommends `localStorage` for local-first use, but the current app loses everything on refresh or accidental close. A restore flow would remove the main data-loss risk for mobile use.",
+      "prompt": "Add local draft persistence to `myBrain.html` using `localStorage`: save keywords, bubble positions, sizes, colors, and any reflection answers as the user works, then offer to restore the unfinished brain map when the app is reopened.",
+      "threadAction": {
+        "type": "new-thread"
+      },
+      "appIds": [],
+      "status": "pending",
+      "createdAtMs": 1778073656840,
+      "updatedAtMs": 1778073656840
+    }
+  ]
+}

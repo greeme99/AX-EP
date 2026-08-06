@@ -1,0 +1,167 @@
+{
+  "projectRoot": "/Users/greeme/Documents/기업_경쟁력_분석",
+  "generatedAtMs": 1783431346196,
+  "currentSuggestionIds": [
+    "c49dadd5-6668-4952-9ed3-08262787213a",
+    "0108ebd2-126e-4215-b62e-af7ea641e89e",
+    "757b8d78-577f-4b4f-9f15-b147299cc57b"
+  ],
+  "suggestions": [
+    {
+      "id": "ce70482d-b4af-4797-ade7-d9e17b69ddc6",
+      "title": "Draft the May 26 이랜텍 교류회 competitiveness brief",
+      "description": "The May 22 W21 thread says the 3-company 교류회 is on May 26, 2026, and 이랜텍 leadership replied that this needs to become a model case. Codex can turn the old Notion analysis pattern plus the fresh W21 status into a tight brief you can use immediately.",
+      "prompt": "이 프로젝트에서 2026-05-26 이랜텍 AX 추진과제 교류회용 기업 경쟁력 분석 브리프를 만들어줘. Notion의 기존 '기업 경영정보 분석' 예시 구조를 참고하되, 2026-05-22 W21 주간보고와 메일 맥락을 반영해서 이랜텍의 사업 포트폴리오, 경쟁사 비교, 강점, 리스크, 그리고 AX 과제와 연결되는 시사점을 1~2페이지 분량의 실행형 문서로 정리해줘. 로컬 파일도 바로 만들고, 발표 전에 훑어볼 핵심 요약까지 포함해줘.",
+      "appIds": [
+        "2128aebfecb84f64a069897515042a44"
+      ],
+      "status": "pending",
+      "createdAtMs": 1779720344243,
+      "updatedAtMs": 1779720344243
+    },
+    {
+      "id": "6a15b02f-45df-45b7-a134-f9d32bbe98d4",
+      "title": "Turn today’s LME_DB into an 원자재 경쟁력 section",
+      "description": "The sourcing group's 원자재/광물 트렌드 task jumped from 0% to 60% in the May 22 W21 report, and `LME_DB` was viewed and updated today. Codex can turn that raw sheet into a margin and supply-risk section that feels much more concrete than a generic company overview.",
+      "prompt": "오늘 본 Google Sheets `LME_DB`를 기준으로 원자재/광물 가격 변동이 이랜텍 경쟁력에 미치는 영향을 분석하는 섹션을 이 프로젝트에 만들어줘. 구리, 니켈, 아연, 알루미늄 합금의 최근 추세와 변동성을 비교하고, 원가·마진·공급망 리스크 시사점, 그리고 소싱그룹의 '원자재/광물 시장 가격 변동 트렌드 분석' 과제에 바로 넣을 표와 그래프까지 준비해줘.",
+      "appIds": [
+        "5f3c8c41a1e54ad7a76272c89e2554fa"
+      ],
+      "status": "pending",
+      "createdAtMs": 1779720344243,
+      "updatedAtMs": 1779720344243
+    },
+    {
+      "id": "39e650cd-e59f-4791-ad5f-9295bc1eb1d3",
+      "title": "Wire the real DART and KOSIS research flow now",
+      "description": "Yesterday you requested an OpenDART key and received a KOSIS login email, but this repo still only uses DART plus keyword fallbacks and never calls the KOSIS proxy. Codex can finish the live research path and make competitor discovery usable with the keys you just set up.",
+      "prompt": "Finish the live DART/KOSIS integration in this project. Inspect the current Vite proxy and `src/main.tsx`, replace the keyword-only competitor research fallback with real KOSIS-backed industry evidence where possible, and leave the app with clear setup and failure states for the API keys I requested yesterday.",
+      "appIds": [
+        "gmail"
+      ],
+      "status": "pending",
+      "createdAtMs": 1779843929678,
+      "updatedAtMs": 1779843929678
+    },
+    {
+      "id": "45e019f1-967b-49ca-9bed-8b27a5cf75eb",
+      "title": "Turn the new 기업 경쟁력 분석 course case into a demo-ready app",
+      "description": "A new Notion planning item for `기업 경쟁력 분석` was added yesterday under your 미래경영자 과정 workspace, and this repo already has a sample dataset plus Markdown export. Codex can reshape the sample flow and report so you have a polished case demo instead of a generic prototype.",
+      "prompt": "Use the recent Notion `기업 경쟁력 분석` planning item as the brief for this repo. Make the app feel presentation-ready for that course case by tightening the Korean copy, upgrading the seeded sample scenario, and improving the exported one-page report so it reads like a real executive deliverable.",
+      "appIds": [
+        "notion"
+      ],
+      "status": "pending",
+      "createdAtMs": 1779843929678,
+      "updatedAtMs": 1779843929678
+    },
+    {
+      "id": "400247ba-e467-4a3e-90fd-0ccdbc95ff92",
+      "title": "실제 KOSIS 지표로 6축 점수를 다시 계산하기",
+      "description": "5월 26일 KOSIS 계정 메일을 받았고, 현재 앱은 KOSIS를 강조하지만 코드상 실제 KOSIS 호출은 없습니다. `/api/kosis/proxy`로 실데이터를 연결하고 점수 근거를 보여주면 지금 데모 신뢰도를 바로 높일 수 있습니다.",
+      "prompt": "현재 CCA 앱에서 KOSIS가 실제로 호출되지 않는 부분을 확인하고, `/api/kosis/proxy`를 써서 업종 지표를 실데이터로 반영하도록 구현해줘. 6축 점수와 경쟁사 선정 근거에 어떤 KOSIS 수치가 쓰였는지도 화면과 보고서에 함께 보여줘.",
+      "appIds": [
+        "mcp__codex_apps__gmail"
+      ],
+      "status": "pending",
+      "createdAtMs": 1780140248146,
+      "updatedAtMs": 1780140248146
+    },
+    {
+      "id": "839a71d2-b960-40aa-8e80-d1a796798c7e",
+      "title": "동양이엔피 보고용 AI 요약 버튼 붙이기",
+      "description": "5월 29일 동양이엔피에서 Ollama API 키를 공유했고, 이 저장소도 5월 27일 태양광 인버터 경쟁사 프로필을 이미 추가했습니다. 지금 입력된 분석값을 경영진용 한 페이지 요약으로 자동 초안화하면 다음 W22 공유에 바로 쓸 수 있습니다.",
+      "prompt": "동양이엔피에서 받은 Ollama API 키를 활용할 수 있게, 이 앱에 AI 요약 기능을 추가해줘. 현재 입력된 경쟁사, 6축 점수, SWOT, SCM 리스크, 실행과제를 바탕으로 경영진 1페이지 요약, TOWS 전략 초안, 발표용 한 문단 요약을 생성하고 내보내기에도 포함되게 해줘.",
+      "appIds": [
+        "mcp__codex_apps__gmail"
+      ],
+      "status": "pending",
+      "createdAtMs": 1780140248146,
+      "updatedAtMs": 1780140248146
+    },
+    {
+      "id": "4524f882-7219-401d-bf54-cf35d6a6ecc3",
+      "title": "6월 9일 SJI 방문용 시연 시나리오 만들기",
+      "description": "5월 29일 받은 SJI 방문 일정 메일과 최근 코드에 추가된 PBA·PCB 어셈블리 프로필이 정확히 맞물립니다. 시연용 프리셋과 인쇄용 샘플을 넣어두면 현장에서 바로 열어 설명할 수 있습니다.",
+      "prompt": "6월 9일 SJI 방문 시연용으로 이 앱에 PBA·PCB 어셈블리 프리셋을 추가해줘. 회사명, 경쟁사 후보, 6축 점수 예시, SWOT/TOWS, SCM 리스크, 실행 KPI까지 한 번에 채워지는 데모 시나리오와 인쇄용 보고서 샘플을 만들어줘.",
+      "appIds": [
+        "mcp__codex_apps__gmail"
+      ],
+      "status": "pending",
+      "createdAtMs": 1780140248146,
+      "updatedAtMs": 1780140248146
+    },
+    {
+      "id": "a228021a-894d-47ce-a43e-f083ea2bb64b",
+      "title": "Add an Elentec demo preset from the July 3 final AX report",
+      "description": "Your July 3 Gmail thread delivered the final 이랜텍 AX report, and this repo’s June 8-9 commits already added 이랜텍 battery/BMS and 전자담배 competitor logic. Codex can turn that material into a prefilled Elentec scenario so the app is immediately usable in the next client-facing walkthrough.",
+      "prompt": "Read my July 3 Gmail thread for \"이랜텍 AX 컨설팅_완료보고(최종) 공유 件\" and update this CCA project so it includes an Elentec preset/demo dataset, competitor rationale, and a report-ready sample flow based on that material.",
+      "appIds": [
+        "2128aebfecb84f64a069897515042a44"
+      ],
+      "status": "pending",
+      "createdAtMs": 1783213400140,
+      "updatedAtMs": 1783213400140
+    },
+    {
+      "id": "fcde04be-3ed5-406b-a9f9-cb14b2d38cbf",
+      "title": "Import the June 29 전북형 company spreadsheets into a batch screening flow",
+      "description": "You received 2025/2026 선정기업 XLSX files by email on June 29, but this app still works one company at a time. Codex can add spreadsheet intake plus shortlist output so you can screen those candidate firms inside CCA instead of manually copying rows around.",
+      "prompt": "Use the June 29 Gmail thread with the 25년/26년 전북형 선정기업 spreadsheets as the target workflow, then extend this CCA project with XLSX import and batch company screening so I can rank candidate companies from those files in the app.",
+      "appIds": [
+        "2128aebfecb84f64a069897515042a44"
+      ],
+      "status": "pending",
+      "createdAtMs": 1783213400140,
+      "updatedAtMs": 1783213400140
+    },
+    {
+      "id": "4439d7f3-daff-4333-81d1-069d481fb2f1",
+      "title": "Reskin the one-page report to match your 완료보고 template",
+      "description": "You emailed a 완료보고 Template on June 5 and forwarded the final 이랜텍 report on July 3. This repo already has print/export output, so Codex can reshape that report into the consulting format you are actively using instead of leaving it as a generic app print view.",
+      "prompt": "Use my June 5 Gmail message \"완료보고 Template\" and the July 3 final 이랜텍 완료보고 thread as references, then update this CCA project so its printable one-page report matches that consulting deliverable style and structure.",
+      "appIds": [
+        "2128aebfecb84f64a069897515042a44"
+      ],
+      "status": "pending",
+      "createdAtMs": 1783213400140,
+      "updatedAtMs": 1783213400140
+    },
+    {
+      "id": "c49dadd5-6668-4952-9ed3-08262787213a",
+      "title": "이랜텍 완료보고를 앱용 성공사례 데모로 바로 넣기",
+      "description": "오늘(2026-07-07) 이랜텍 경영층이 AX 완료보고에 직접 회신했고, 어제 과제발표 자료와 최종 완료보고도 연속으로 들어왔습니다. 이 프로젝트에 이랜텍 사례를 데모 데이터와 결과 화면으로 넣어두면, 후계자용 경쟁력 분석 앱이 바로 살아있는 레퍼런스를 갖게 됩니다.",
+      "prompt": "어제와 오늘 받은 이랜텍 AX 완료보고 메일과 첨부자료를 반영해서, 이 프로젝트에 이랜텍 사례를 넣어줘. 완료보고/과제발표 자료에서 핵심 과제, 성과 지표, 확산 과제, 조직별 적용 패턴을 추출해서 앱의 데모 회사 데이터와 결과 리포트 화면으로 구현해줘. 기존 구조를 먼저 파악하고, 가장 자연스러운 데이터 스키마와 UI까지 같이 맞춰줘.",
+      "appIds": [
+        "2128aebfecb84f64a069897515042a44"
+      ],
+      "status": "pending",
+      "createdAtMs": 1783431346196,
+      "updatedAtMs": 1783431346196
+    },
+    {
+      "id": "0108ebd2-126e-4215-b62e-af7ea641e89e",
+      "title": "이랜텍 과제관리 시트를 경쟁력 진단 입력 플로우로 바꾸기",
+      "description": "Drive에 있는 `AX 컨설팅_과제관리_이랜텍_20260331_컨설턴트 리뷰(초안).xlsx`에는 부서별 과제, 난이도, 규칙성, 예외, 기대효과가 이미 정리돼 있습니다. 이걸 앱의 진단 설문이나 자동 점수화 로직으로 연결하면 새 고객 입력 화면을 훨씬 현실적으로 만들 수 있습니다.",
+      "prompt": "Google Drive에 있는 이랜텍 과제관리 리뷰 시트를 기준으로, 이 프로젝트의 입력 플로우를 더 현실적으로 바꿔줘. 부서별 과제, 난이도, 규칙성, 예외, 기대효과 항목을 앱의 진단 질문/점수화 모델/우선순위 추천 로직으로 매핑해서 구현해줘. 사용자가 회사 현황을 넣으면 어떤 자동화 과제가 먼저 먹히는지 바로 보여주는 흐름까지 만들어줘.",
+      "appIds": [
+        "5f3c8c41a1e54ad7a76272c89e2554fa"
+      ],
+      "status": "pending",
+      "createdAtMs": 1783431346196,
+      "updatedAtMs": 1783431346196
+    },
+    {
+      "id": "757b8d78-577f-4b4f-9f15-b147299cc57b",
+      "title": "기존 경영분석 HTML을 후계자용 경쟁력 리포트 템플릿으로 흡수하기",
+      "description": "Drive에 최근 본 `이랜텍.html`과 `경영분석.html`은 사용자의 실제 산출물 스타일을 그대로 보여줍니다. 이 형식을 앱 출력물에 흡수하면, 후계자가 분석 결과를 바로 이사회용 보고서처럼 볼 수 있어서 지금 만들고 있는 앱의 설득력이 크게 올라갑니다.",
+      "prompt": "내가 최근 만들었던 이랜텍/경영분석 HTML 스타일을 참고해서, 이 프로젝트의 결과 화면을 경영진 보고서형 경쟁력 리포트로 업그레이드해줘. 회사 개요, 경쟁우위, 재무/사업 포트폴리오, 리스크, 전략 로드맵 같은 섹션을 가진 출력 템플릿을 만들고, 현재 앱 데이터에 연결해 실제로 렌더링되게 구현해줘.",
+      "appIds": [
+        "5f3c8c41a1e54ad7a76272c89e2554fa"
+      ],
+      "status": "pending",
+      "createdAtMs": 1783431346196,
+      "updatedAtMs": 1783431346196
+    }
+  ]
+}

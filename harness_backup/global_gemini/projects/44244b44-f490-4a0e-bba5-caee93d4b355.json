@@ -1,0 +1,16 @@
+{
+  "id": "44244b44-f490-4a0e-bba5-caee93d4b355",
+  "name": "AX_CT_DYEP",
+  "projectResources": {
+    "resources": [
+      {
+        "gitFolder": {
+          "folderUri": "file:///Users/greeme/Documents/3.Antigravity/AX_CT_DYEP",
+          "defaultBranch": "main",
+          "allowWrite": true
+        }
+      }
+    ]
+  },
+  "updatedAt": "2026-05-11T02:35:02.426951Z"
+}

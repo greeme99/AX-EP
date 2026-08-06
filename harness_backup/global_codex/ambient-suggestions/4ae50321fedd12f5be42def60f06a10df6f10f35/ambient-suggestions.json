@@ -1,0 +1,49 @@
+{
+  "projectRoot": "/Users/greeme/Documents/3.Vibe_Coding/Value_matrix",
+  "generatedAtMs": 1777906619073,
+  "currentSuggestionIds": [
+    "62297da9-2f95-4aae-8c84-e415ce1e483f",
+    "c1bd35a0-1c36-4e5c-b7a0-4f733b94faf6"
+  ],
+  "suggestions": [
+    {
+      "id": "e371537e-a3ec-4db1-b81a-a87efb31099c",
+      "title": "Replace old CiT value matrix attachment",
+      "description": "`가치매트릭스_v1.1.html` was updated today and now includes PDF export, but the CiT Drive folder and the Notion `감정코칭 분석 도구` page still point to the March `가치매트릭스.html`. That matters now because CiT’s Apr 24 email says they plan to use the value matrix and life-curve web apps.",
+      "prompt": "Update the CiT 감정코칭 분석 도구 materials to use the new `가치매트릭스_v1.1.html`. Compare it against the March `가치매트릭스.html`, then replace the outdated Drive/Notion attachment references and add a short note about the new PDF export.",
+      "threadAction": {
+        "type": "new-thread"
+      },
+      "appIds": [],
+      "status": "pending",
+      "createdAtMs": 1777819070760,
+      "updatedAtMs": 1777819070760
+    },
+    {
+      "id": "62297da9-2f95-4aae-8c84-e415ce1e483f",
+      "title": "Add client name to CiT exports",
+      "description": "CiT’s Apr 24 Gmail says they plan to use the value matrix web app, but the current HTML still saves every PDF and PNG as `Value_Matrix_Report_CiT_YYYY.MM.DD`. Adding participant/session fields to the report header and export filename would prevent same-day files from colliding once coaches start using it with real clients.",
+      "prompt": "In `/Users/greeme/Documents/3.Vibe_Coding/Value_matrix`, update `가치매트릭스_v1.2.html` so the user can enter participant name and session date before starting, show that metadata in the result report, and include it in the PDF/PNG export filenames instead of the current generic `Value_Matrix_Report_CiT_YYYY.MM.DD` pattern.",
+      "threadAction": {
+        "type": "new-thread"
+      },
+      "appIds": [],
+      "status": "pending",
+      "createdAtMs": 1777906619073,
+      "updatedAtMs": 1777906619073
+    },
+    {
+      "id": "c1bd35a0-1c36-4e5c-b7a0-4f733b94faf6",
+      "title": "Show version stamp in the report",
+      "description": "Drive already has two separate `가치매트릭스_v1.2.html` files plus older `v1.1` and March `가치매트릭스.html`, and the related Notion pages still surface the generic old filename. A visible version/build stamp inside the app and exported report would make the current handoff artifact unambiguous without relying on file locations.",
+      "prompt": "In `/Users/greeme/Documents/3.Vibe_Coding/Value_matrix`, add a clear version/build marker to `가치매트릭스_v1.2.html` that appears on the main screen, the result report, and exported PDF/PNG so shared copies can be identified as the latest CiT build at a glance.",
+      "threadAction": {
+        "type": "new-thread"
+      },
+      "appIds": [],
+      "status": "pending",
+      "createdAtMs": 1777906619073,
+      "updatedAtMs": 1777906619073
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+# 개발 자격증명·비밀은 저장소에 넣지 않는다.
+.env
+.env.*
+!.env.example
+*.local
+
+# 의존성·빌드 산출물
+node_modules/
+dist/
+build/
+.next/
+*.tsbuildinfo
+.pnpm-store/
+
+# 로그·임시
+*.log
+.DS_Store
+tmp/
+.ax-portal-logs/
+.server-logs/
+

@@ -1,0 +1,16 @@
+{
+  "id": "b8324a05-3682-41ee-b15e-d76946ebacf8",
+  "name": "AX_CT",
+  "projectResources": {
+    "resources": [
+      {
+        "gitFolder": {
+          "folderUri": "file:///Users/greeme/Documents/3.Antigravity/AX_CT",
+          "defaultBranch": "main",
+          "allowWrite": true
+        }
+      }
+    ]
+  },
+  "updatedAt": "2026-04-30T01:18:52.561289Z"
+}

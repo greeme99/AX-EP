@@ -1,0 +1,36 @@
+{
+  "id": "8b4f3f7c-9b60-47e8-b00c-78f283632d3d",
+  "name": "Harness",
+  "projectResources": {
+    "resources": [
+      {
+        "folderUri": "file:///Users/greeme/Antigravity/Harness"
+      }
+    ]
+  },
+  "permissionGrants": {
+    "permissionGrants": {
+      "allow": [
+        "command(find)",
+        "command(chmod +x init-agents.sh)",
+        "command(./init-agents.sh)",
+        "command(echo)",
+        "command(cat)",
+        "command(rm -rf test_project)",
+        "command(grep)",
+        "command(bash -n init-agents.sh)",
+        "command(ls)",
+        "unsandboxed(./init-agents.sh)",
+        "unsandboxed(cp)",
+        "unsandboxed(echo)"
+      ]
+    }
+  },
+  "settings": {
+    "fileAccessPolicy": "AGENT_SETTING_POLICY_ALLOW",
+    "internetPolicy": "AGENT_SETTING_POLICY_ASK",
+    "autoExecutionPolicy": "CASCADE_COMMANDS_AUTO_EXECUTION_OFF",
+    "artifactReviewMode": "ARTIFACT_REVIEW_MODE_ALWAYS"
+  },
+  "updatedAt": "2026-07-17T05:14:20.739914Z"
+}

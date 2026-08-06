@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "plugins": {
+    "harness@harness-marketplace": [
+      {
+        "scope": "project",
+        "installPath": "/Users/greeme/.claude/plugins/cache/harness-marketplace/harness/1.2.0",
+        "version": "1.2.0",
+        "installedAt": "2026-05-30T07:22:59.624Z",
+        "lastUpdated": "2026-05-30T07:22:59.624Z",
+        "gitCommitSha": "b8fb858ea9209d6b0d9000e551d3dedbbacb88aa",
+        "projectPath": "/Users/greeme"
+      }
+    ]
+  }
+}

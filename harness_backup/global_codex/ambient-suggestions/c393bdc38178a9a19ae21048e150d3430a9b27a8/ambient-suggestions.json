@@ -1,0 +1,202 @@
+{
+  "projectRoot": "/Users/greeme/Codex/SCM Portal",
+  "generatedAtMs": 1783725261612,
+  "currentSuggestionIds": [
+    "e4e0b08a-9183-45c5-9eff-28184f3feee0",
+    "e6897e5f-d430-42b1-aa0f-171c8a2c2e49"
+  ],
+  "suggestions": [
+    {
+      "id": "c11caa16-9bfa-4bd3-b3b4-f8ac7b739d8c",
+      "title": "Wire today’s inventory sheets into live KPI cards and alerts",
+      "description": "You viewed `재고자산평가` and `LME_DB` today, and this repo still has unchecked KPI, trend, and exception work. Codex can replace the mock inventory metrics with real sheet ingestion and flag stock-risk changes immediately.",
+      "prompt": "Build the SCM Portal so it reads from my recent `재고자산평가` and `LME_DB` sheets instead of dummy inventory data. Start with a simple adapter layer, then implement live inventory KPI cards, a KPI trend view, and an exception panel for stockout/overstock or raw-material price risk in this project.",
+      "appIds": [
+        "5f3c8c41a1e54ad7a76272c89e2554fa"
+      ],
+      "status": "pending",
+      "createdAtMs": 1782161706768,
+      "updatedAtMs": 1782161706768
+    },
+    {
+      "id": "63376d1e-ba19-48d9-90e6-663c6e62a640",
+      "title": "Build the AX 교류회 SCM demo from these docs into a runnable app",
+      "description": "Your Notion workspace has a recent `AX 추진과제 교류회` page from June 2, 2026 and related AI task-discovery notes, while this folder is still at the docs/checklist stage. Codex can turn the documented scope into an actual Streamlit MVP instead of another planning artifact.",
+      "prompt": "Turn this SCM Portal folder from design docs into a runnable Streamlit MVP that matches the documented AX/SCM use case. Create the app skeleton, pages, components, services, and mock data needed for the home dashboard, demand forecast chart, MPS view, KPI trend, and exception screen, following the docs already in this project.",
+      "appIds": [
+        "asdk_app_69c18c28f1188191bf5b8445c4ab0a2e"
+      ],
+      "status": "pending",
+      "createdAtMs": 1782161706768,
+      "updatedAtMs": 1782161706768
+    },
+    {
+      "id": "7162619c-8eb6-4fbe-bf52-8ad0c522aa1b",
+      "title": "Reframe the control tower for the renamed W25 S&OP deliverable",
+      "description": "김지민님이 2026-06-24에 보낸 W25 메일에서 과제명이 `글로벌S&OP대시보드 구축`으로 정리됐고, 이 repo의 `12_scm_control_tower.py`도 오늘 손본 흔적이 있습니다. 지금 화면 구조와 문구를 그 deliverable 기준으로 맞추면 바로 데모 가능한 상태까지 밀 수 있습니다.",
+      "prompt": "김지민님이 2026-06-24에 보낸 W25 변경 과제명 메일 기준으로 이 로컬 SCM Portal을 `글로벌S&OP대시보드 구축` 데모에 맞게 재정렬해줘. 현재 `12_scm_control_tower.py`와 관련 서비스 중심으로 홈/메뉴/카피/KPI 라벨을 정리하고, 임원 시연용 흐름으로 마무리해줘.",
+      "appIds": [
+        "2128aebfecb84f64a069897515042a44"
+      ],
+      "status": "pending",
+      "createdAtMs": 1782361460225,
+      "updatedAtMs": 1782361460225
+    },
+    {
+      "id": "62fb0cc3-2aa9-4888-bad6-0ca9864b479d",
+      "title": "Add LME and FX risk cards from today’s source sheets",
+      "description": "오늘 `LME_DB`와 `Exchange_DB`를 직접 열어봤고, 샘플 데이터에도 이미 `환율/원가 영향` 사유가 들어 있습니다. 따로 보던 시황 시트를 SCM Portal 구매 리스크로 흡수하면 원자재·환율 이슈를 한 화면에서 볼 수 있습니다.",
+      "prompt": "오늘 본 `LME_DB`와 `Exchange_DB` 시트를 SCM Portal에 연결할 수 있도록 설계하고 구현해줘. `환율/원가 영향`을 별도 구매 리스크로 읽어와서 관제 화면에 원자재·환율 경보 카드와 업로드 경로를 추가해줘.",
+      "appIds": [
+        "5f3c8c41a1e54ad7a76272c89e2554fa"
+      ],
+      "status": "pending",
+      "createdAtMs": 1782361460225,
+      "updatedAtMs": 1782361460225
+    },
+    {
+      "id": "e30bd9b0-190c-40c6-a150-474dd8d891ed",
+      "title": "Make the KPI page export a W25 weekly report",
+      "description": "W25 진척현황 메일이 어제 다시 왔는데, 현재 repo에는 KPI 화면은 있어도 경영층 공유용 주간 요약 export는 없습니다. Codex가 `KPI 추적` 페이지를 보고서 출력까지 연결하면 매주 상태 메일용 자료를 바로 뽑을 수 있습니다.",
+      "prompt": "어제 받은 W25 진척현황 메일 흐름에 맞춰 SCM Portal에서 주간 KPI 요약 CSV나 보고서를 바로 뽑게 해줘. `KPI 추적` 페이지에서 경영층 공유용 요약표와 다운로드를 만들고, 현재 업로드 스키마로 자동 계산되게 구현해줘.",
+      "appIds": [
+        "2128aebfecb84f64a069897515042a44"
+      ],
+      "status": "pending",
+      "createdAtMs": 1782361460225,
+      "updatedAtMs": 1782361460225
+    },
+    {
+      "id": "7a78902f-2f93-4779-97ed-5ce938d5f37b",
+      "title": "Turn SCM Portal into the GOC KPI automation demo",
+      "description": "The latest DYENP AX workbook still shows `SCM KPI 집계 자동화 생성` at 0.4, and this repo already has KPI cards, Excel loaders, and the `SCM 관제` page. Codex can retarget those screens to GOC’s KPI names and produce a review-ready demo instead of another spreadsheet mockup.",
+      "prompt": "SCM Portal을 동양이엔피 GOC팀의 `SCM KPI 집계 자동화 생성` 데모용으로 바꿔줘. 현재 repo의 KPI 카드, 관제 페이지, 업로드 로직을 기준으로 GOC용 지표/용어로 맞추고, 실제 시연 흐름이 되도록 필요한 코드와 샘플 데이터 구조까지 정리해서 구현해줘.",
+      "appIds": [
+        "5f3c8c41a1e54ad7a76272c89e2554fa"
+      ],
+      "status": "pending",
+      "createdAtMs": 1782909763788,
+      "updatedAtMs": 1782909763788
+    },
+    {
+      "id": "3309964f-8cc2-43ec-bf20-c5174feeff1a",
+      "title": "Convert the demand pages into 윤형근’s FCST planning sample",
+      "description": "W25 still lists `AI 수요패턴 분석을 통한 판매계획 최적화` in planning, while this repo already has demand uploads, scenario sliders, and MPS impact logic. Codex can turn the existing forecast pages into a concrete FCST-to-sales-plan sample the client can react to immediately.",
+      "prompt": "이 repo의 수요예측 분석, 시나리오 분석, 공급 영향 분석 화면을 윤형근 수석의 `AI 수요패턴 분석을 통한 판매계획 최적화` 샘플 데모로 바꿔줘. 고객 FCST, 실제 주문, 판매계획 반영 의사결정이 한 흐름으로 보이게 화면 문구와 계산 흐름을 정리하고 필요한 코드를 수정해줘.",
+      "appIds": [
+        "5f3c8c41a1e54ad7a76272c89e2554fa"
+      ],
+      "status": "pending",
+      "createdAtMs": 1782909763788,
+      "updatedAtMs": 1782909763788
+    },
+    {
+      "id": "212b0959-8403-4933-872f-29e0b1d40a1c",
+      "title": "Reuse the control tower page for the W25 task dashboard",
+      "description": "Kim Jimin’s June 24 update says the renamed-task list is still settling and the PLM HTML conversion is still a blocker. This app already has workbook ingestion plus issue/action tables, so Codex can repurpose it into a live W25 AX progress dashboard and bypass the broken PLM view.",
+      "prompt": "SCM Portal의 control tower 구조를 재사용해서 동양이엔피 W25 AX 과제 진척 대시보드를 만들어줘. 메일로 받은 W25/W18_25 엑셀 형식과 변경 과제명 이슈를 반영해서, 팀별 진척/지연/담당자/조치현황이 한 화면에서 보이도록 데이터 로더와 페이지를 설계하고 구현해줘.",
+      "appIds": [
+        "2128aebfecb84f64a069897515042a44"
+      ],
+      "status": "pending",
+      "createdAtMs": 1782909763788,
+      "updatedAtMs": 1782909763788
+    },
+    {
+      "id": "2c5a0cac-5313-415f-a0d3-104a4d058c0d",
+      "title": "W25 과제명 반영된 동양이엔피 AX 진척 대시보드 추가",
+      "description": "6월 24일 김지민 메일에 W25 진척현황, W18~W25 이력, 변경 과제명 리스트가 같이 왔고 같은 메일 체인에 HTML 변환 검증 이슈도 남아 있습니다. Codex가 그 첨부 스키마를 바로 읽는 업로드형 진척 대시보드를 이 프로젝트에 붙일 수 있습니다.",
+      "prompt": "동양이엔피 AX 과제 진척관리 W25 메일 기준으로 이 프로젝트에 새 Streamlit 페이지를 추가해줘. W25 파일과 변경 과제명 리스트를 업로드하면 renamed task, 완료/드롭 현황, 부서별 진척률, SCM 관련 과제(글로벌S&OP대시보드, KPI별 데이터 집계 및 레포트생성, 사업장별 자재과부족 점검 프로그램)를 바로 볼 수 있게 구현해줘. 기존 SCM Portal 스타일과 맞추고, 샘플 데이터가 없어도 동작하도록 mock loader와 테스트까지 같이 넣어줘.",
+      "appIds": [
+        "2128aebfecb84f64a069897515042a44"
+      ],
+      "status": "pending",
+      "createdAtMs": 1783203933847,
+      "updatedAtMs": 1783203933847
+    },
+    {
+      "id": "ef45ac59-7cb0-4021-a791-34167b0a466b",
+      "title": "AI buyer와 재고 optimizer 추천을 관제 화면에 붙이기",
+      "description": "7월 3일 Samsung에 보낸 AX 통합플랫폼 아키텍처 초안에는 부족자재 탐지, 구매추천, SLOB 알림, 재배치 추천이 명시돼 있는데 현재 SCM 관제 화면은 리스크 표시까지만 합니다. Codex가 이미 있는 v2 재고·PO·이슈 데이터를 써서 실행 추천 카드와 우선순위 로직을 바로 추가할 수 있습니다.",
+      "prompt": "어제 보낸 AX 통합플랫폼 아키텍처 초안의 AI Buyer와 Inventory Optimizer 내용을 지금 SCM Portal에 구현해줘. `12_scm_control_tower.py`와 `control_tower_service.py`를 확장해서 부족자재 보충 추천, 미확정 PO 추적, SLOB 알림, 재고 재배치 후보, 우선 조치 담당자까지 보이는 실행형 recommendation panel을 추가하고 테스트도 만들어줘.",
+      "appIds": [
+        "2128aebfecb84f64a069897515042a44"
+      ],
+      "status": "pending",
+      "createdAtMs": 1783203933847,
+      "updatedAtMs": 1783203933847
+    },
+    {
+      "id": "8041637d-2b62-4b6d-b101-095982dff816",
+      "title": "Samsung 공유용 SCM 실행 브리핑 내보내기 추가",
+      "description": "6월 26일, 6월 29일, 7월 3일에 AX 완료보고와 설계서를 `harry.kim@samsung.com`으로 계속 전달한 흐름이 보입니다. 현재 앱엔 외부 공유용 한 페이지 요약이나 내보내기 기능이 없어, Codex가 임원/고객 공유용 brief 화면과 markdown export를 만들어주면 바로 재사용할 수 있습니다.",
+      "prompt": "이 프로젝트에 Samsung 공유용 SCM 실행 브리핑 기능을 추가해줘. 현재 KPI, 리스크, 조치현황 데이터를 바탕으로 1페이지 요약 화면을 만들고, 같은 내용을 markdown으로 export해서 메일 본문 초안에 바로 붙일 수 있게 해줘. 경영진용 핵심 수치, open issue top 5, 이번 주 조치, 다음 의사결정 항목이 자동으로 정리되게 구현해줘.",
+      "appIds": [
+        "2128aebfecb84f64a069897515042a44"
+      ],
+      "status": "pending",
+      "createdAtMs": 1783203933847,
+      "updatedAtMs": 1783203933847
+    },
+    {
+      "id": "5effc212-423b-489c-9532-5feb285ecf11",
+      "title": "Wire your 재고자산평가 sheet into the inventory KPI dashboard",
+      "description": "You viewed the `재고자산평가` Google Sheet on July 6, but the app still reads inventory only from the static `SCM_Portal_v2_기능보완.xlsx` file. Codex can add a real import path and map that sheet into the existing 재고 KPI screen so yesterday’s numbers show up without manual rework.",
+      "prompt": "Connect the Google Sheet `재고자산평가` to this SCM Portal project's inventory KPI flow. Inspect the current inventory page and `v2_source` loader, design a minimal import adapter for that sheet's structure, and implement the code changes needed so the inventory dashboard can consume it instead of only the static v2 workbook. Keep the existing sample-data fallback.",
+      "appIds": [
+        "5f3c8c41a1e54ad7a76272c89e2554fa"
+      ],
+      "status": "pending",
+      "createdAtMs": 1783431400230,
+      "updatedAtMs": 1783431400230
+    },
+    {
+      "id": "535d3cf8-2ab0-4d46-9811-168f9301b73b",
+      "title": "Add a strategy master import for the W25 AX task rename",
+      "description": "A human email from 김지민 on June 24 included W25 AX progress files and called out project name changes plus PLM schedule-format issues. The local 전략과제 page still says there is no master sheet and auto-derives everything, so Codex can close that gap directly.",
+      "prompt": "Implement a strategy master import path for this SCM Portal project so the 전략과제 현황 page can read a real task master instead of only auto-generated portfolio rows. Use the current page and service code as the base, and design the import to handle renamed AX tasks and explicit schedule/owner fields like the W25 progress attachments described in recent mail.",
+      "appIds": [
+        "2128aebfecb84f64a069897515042a44"
+      ],
+      "status": "pending",
+      "createdAtMs": 1783431400230,
+      "updatedAtMs": 1783431400230
+    },
+    {
+      "id": "21462daa-e8ef-426b-9c5a-2e5bd4b683e8",
+      "title": "Scaffold the ERP interface adapter from your July 3 spec bundle",
+      "description": "On July 3 you sent yourself updated ERP docs including UI, interface, ERD, and development spec files. This repo’s docs repeatedly mark ERP integration as the next step, but the code still has only workbook-based loaders, so Codex can turn those fresh specs into concrete adapter and contract scaffolding now.",
+      "prompt": "Use this SCM Portal codebase to scaffold the next-stage ERP integration layer from the July 3 ERP spec bundle I emailed myself. Review the current data-loading and service boundaries, then add a pragmatic adapter/contract structure for ERP-backed demand, order, shipment, and purchase data while preserving the current Streamlit app behavior and sample fallbacks.",
+      "appIds": [
+        "2128aebfecb84f64a069897515042a44"
+      ],
+      "status": "pending",
+      "createdAtMs": 1783431400230,
+      "updatedAtMs": 1783431400230
+    },
+    {
+      "id": "e4e0b08a-9183-45c5-9eff-28184f3feee0",
+      "title": "Finish the AX-SCM Streamlit launch path before the July 8 setup goes stale",
+      "description": "You committed deployment scaffolding and authorized Streamlit on July 8, but the repo shows no follow-up PRs or workflow runs for that launch path. Codex can verify the repo against Streamlit Community Cloud, fix blockers in-code, and leave you with the exact final click path.",
+      "prompt": "In /Users/greeme/Codex/SCM Portal, finish the Streamlit Community Cloud launch path for greeme99/AX-SCM. Verify the current config against this repo, fix any deployment blockers or missing safeguards, and summarize the exact remaining steps I need to do in Streamlit Cloud.",
+      "appIds": [
+        "76869538009648d5b282a4bb21c3d157"
+      ],
+      "status": "pending",
+      "createdAtMs": 1783725261612,
+      "updatedAtMs": 1783725261612
+    },
+    {
+      "id": "e6897e5f-d430-42b1-aa0f-171c8a2c2e49",
+      "title": "Let me upload the real AX workbook instead of the bundled v2 sample",
+      "description": "The SCM control tower still depends on a hardcoded sample workbook, while your recent AX task and planning files in Drive are the live source you were reviewing on July 9. Codex can add a proper workbook upload flow, sheet validation, and fallback behavior so this portal runs on current project data without manual file swapping.",
+      "prompt": "In this SCM Portal project, replace the hardcoded v2 workbook dependency with a user-friendly upload flow for the real AX workbook. Keep the existing sample fallback, validate the expected sheets, and wire the control tower pages to the uploaded workbook so I can use current AX data directly.",
+      "appIds": [
+        "5f3c8c41a1e54ad7a76272c89e2554fa"
+      ],
+      "status": "pending",
+      "createdAtMs": 1783725261612,
+      "updatedAtMs": 1783725261612
+    }
+  ]
+}

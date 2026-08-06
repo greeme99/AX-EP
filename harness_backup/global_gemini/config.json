@@ -1,0 +1,12 @@
+{
+  "userSettings": {
+    "globalPermissionGrants": {
+      "allow": [
+        "command(npx -y create-next-app@latest --help 2\u003e\u00261)"
+      ]
+    },
+    "remoteControlHostname": "gimmungyuui-macbookair-local-turbo-vapor",
+    "themeMode": "THEME_MODE_LIGHT",
+    "useAiCredits": true
+  }
+}

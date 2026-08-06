@@ -1,0 +1,169 @@
+{
+  "projectRoot": "/Users/greeme/Documents/3.Vibe_Coding/Life_Curve",
+  "generatedAtMs": 1778733349835,
+  "currentSuggestionIds": [
+    "0e10896c-8cb7-4cb0-b72e-5af3d6027b70",
+    "96e8b4e2-fffc-46a1-8c9f-2be2e70e3e3d",
+    "2d895411-0ebe-42e2-9a15-bb91426a70e9"
+  ],
+  "suggestions": [
+    {
+      "id": "4f8dcf72-5f8f-44dd-a6a3-ec532b64d170",
+      "title": "코칭 GPS 13용 생애곡선 질문 넣기",
+      "description": "어제/오늘 본 `코칭GPS13.pdf`에는 생애그래프가 핵심 모듈로 들어가 있는데, 로컬 `생애곡선_v1.1.html`은 아직 범용 입력과 의미/가치 카드 중심입니다. 오늘 새 `Life_Curve` Drive 폴더에 최신 파일을 올린 흐름이라, 세션 진행 질문을 앱과 리포트에 붙이면 바로 실사용성이 올라갑니다.",
+      "prompt": "코칭 GPS 13의 생애그래프 진행 질문을 `생애곡선_v1.1.html`에 녹여 주세요. 도움말과 출력 리포트에 바로 쓸 수 있는 질문 문구와 세션 흐름을 넣고, 현재 UI에 자연스럽게 맞게 정리해 주세요.",
+      "appIds": [],
+      "status": "pending",
+      "createdAtMs": 1777816994424,
+      "updatedAtMs": 1777816994424
+    },
+    {
+      "id": "74b7b50f-ac3b-4765-826b-870a4a8b18d6",
+      "title": "CiT 배포용 오프라인 빌드 만들기",
+      "description": "CiT 매니저가 2026년 4월 23일 메일에서 가치매트릭스와 생애곡선 웹앱을 실사용하겠다고 답했고, 오늘 `Life_Curve` Drive 폴더도 새로 만들어졌습니다. 현재 HTML은 Tailwind, Chart.js, Lucide, html2canvas, jsPDF를 모두 CDN에 의존하므로 외부 현장 사용 전에 오프라인 배포본을 만드는 게 바로 도움이 됩니다.",
+      "prompt": "CiT에 넘길 수 있게 `생애곡선_v1.1.html`을 오프라인 배포용으로 정리해 주세요. 외부 CDN 의존성을 줄이거나 대체하고, 인터넷이 불안정한 환경에서도 열리고 PDF 저장까지 되도록 패키징 방향과 필요한 코드 변경을 진행해 주세요.",
+      "appIds": [],
+      "status": "pending",
+      "createdAtMs": 1777816994424,
+      "updatedAtMs": 1777816994424
+    },
+    {
+      "id": "866177e6-7a80-4105-8cc9-8fe2097c2df4",
+      "title": "코칭일지용 리포트 헤더 추가",
+      "description": "2026년 4월 30일 블리스코칭 메일에 멘티 코칭일지와 동의서가 함께 왔고, 매 회기 기록을 남기라고 되어 있습니다. 그런데 현재 PDF/PNG 내보내기는 날짜만 파일명에 붙고 멘티명, 회기, 코치명 같은 세션 메타데이터가 없어 기록물로 바로 쓰기 어렵습니다.",
+      "prompt": "멘티 코칭일지에 바로 붙일 수 있게 `생애곡선_v1.1.html`의 리포트에 세션 메타데이터를 추가해 주세요. 멘티명, 회기, 코치명, 진행일 같은 필드를 넣고 PDF/PNG 출력물 상단과 파일명에도 반영되게 해 주세요.",
+      "appIds": [],
+      "status": "pending",
+      "createdAtMs": 1777816994424,
+      "updatedAtMs": 1777816994424
+    },
+    {
+      "id": "bde8a082-c1cc-434f-a5ae-53bd7429fb7c",
+      "title": "리포트에 GROW 실행계획 추가",
+      "description": "5월 5일에 본 멘토 가이드와 4월 30일 블리스코칭 메일 모두 첫 회기 목표 설정과 회기별 기록을 바로 남기라고 맞춰져 있는데, 현재 `생애곡선_v1.2.html` 출력물은 그래프와 의미/가치 메모까지만 담습니다. 세션 직후 바로 남길 `Goal/Reality/Options/Will`과 다음 행동 한 줄을 PDF/PNG에 붙이면 이번 달 첫 코칭에 바로 쓸 수 있습니다.",
+      "prompt": "`생애곡선_v1.2.html`에 세션 마무리용 GROW 실행계획 블록을 추가해 주세요. Goal, Reality, Options, Will, 다음 회기 전 한 걸음 입력란을 UI에 넣고, PDF/PNG 리포트에도 같은 순서로 출력되게 정리해 주세요.",
+      "appIds": [],
+      "status": "pending",
+      "createdAtMs": 1778168967163,
+      "updatedAtMs": 1778168967163
+    },
+    {
+      "id": "4e8e6f34-b094-460c-90c8-db8495d57fef",
+      "title": "공유용 익명 리포트 모드 만들기",
+      "description": "5월 5일 멘토 가이드에는 멘티 사례와 개인정보를 외부에 공유하지 말라는 주의가 있고, 현재 앱은 입력한 의미·가치 텍스트를 그대로 내보내며 파일명도 `CiT_생애곡선...`으로 고정됩니다. 실사용 전에 상세 서술을 가리거나 일반화해서 저장하는 공유용 내보내기 모드가 있으면 현장 부담을 크게 줄일 수 있습니다.",
+      "prompt": "`생애곡선_v1.2.html`에 공유용 익명 리포트 모드를 만들어 주세요. 토글을 켜면 의미/가치 상세 텍스트는 마스킹하거나 숨기고, 파일명도 기관명 없는 일반형으로 저장되게 해서 PDF/PNG 모두에 적용해 주세요.",
+      "appIds": [],
+      "status": "pending",
+      "createdAtMs": 1778168967163,
+      "updatedAtMs": 1778168967163
+    },
+    {
+      "id": "6a13b4c2-914d-4309-8df3-a6b7e768c7ef",
+      "title": "Match the PDF report to the mentoring journal from Bliss Coaching",
+      "description": "On April 30 you got a coaching packet that requires a shared session log, and this app already exports PDFs. Codex can reshape the Life Curve cards and report so one export matches the required 회차, 주제, 새롭게 알게 된 것, 실천할 것 flow instead of forcing manual rewrite.",
+      "prompt": "Analyze this local Life Curve project and upgrade it for the KB국민은행·초록우산 mentoring workflow. Use the current PDF report feature as a base, then redesign the Peak/Valley note cards and exported PDF so they map cleanly to the mentoring journal fields from the Bliss Coaching email: 회차, 주제, 새롭게 알게 된 것, 실천할 것, 멘티 이름, 코치 이름, 코칭을 통해 얻고 싶은 것. Keep it as a single-file HTML app unless a small helper file is clearly worth it.",
+      "appIds": [
+        "2128aebfecb84f64a069897515042a44"
+      ],
+      "status": "pending",
+      "createdAtMs": 1778255683807,
+      "updatedAtMs": 1778255683807
+    },
+    {
+      "id": "d036f607-ea85-4ba1-8283-df701cdd53a5",
+      "title": "Turn yesterday’s deep coaching guide into built-in Peak and Valley prompts",
+      "description": "You viewed two new coaching guides on May 8 about 뇌구조 마음카드 심화 코칭, but `생애곡선_v1.3.html` still leaves the coach with blank meaning/value boxes. Codex can turn those fresh prompts into inline question chips, coach notes, or a lightweight coach mode that also carries into the PDF.",
+      "prompt": "Inspect this Life Curve HTML app and add a coach mode based on the deep coaching guide docs I viewed on May 8. The current Peak/Valley cards only have free-text 의미 and 가치 fields; I want Codex to add structured prompt chips, optional guided questions, and better helper text so a coach can lead a session directly inside the app and preserve the answers in the exported report.",
+      "appIds": [
+        "5f3c8c41a1e54ad7a76272c89e2554fa"
+      ],
+      "status": "pending",
+      "createdAtMs": 1778255683807,
+      "updatedAtMs": 1778255683807
+    },
+    {
+      "id": "27c540ad-a318-49be-9090-97b266450a6b",
+      "title": "Add a confidentiality and consent flow before first-session notes are captured",
+      "description": "The April 30 program email explicitly asked for first-session consent handling and strict confidentiality, while the current app immediately collects sensitive reflection text. Codex can add a lightweight consent checklist, privacy notice, and one-click session reset so you can use the tool with mentees more safely.",
+      "prompt": "Review this local Life Curve project from a real coaching-session workflow perspective and add a privacy-safe first-session flow. I want a simple consent/confidentiality checklist before note capture, clearer wording around sensitive data, and an easy reset/clear-session action so the app is safer to use with mentees in the KB국민은행·초록우산 coaching program.",
+      "appIds": [
+        "2128aebfecb84f64a069897515042a44"
+      ],
+      "status": "pending",
+      "createdAtMs": 1778255683807,
+      "updatedAtMs": 1778255683807
+    },
+    {
+      "id": "44b9de8b-f09a-4d3f-b33d-8d498e74b4fb",
+      "title": "Prevent PDF reports from clipping first coaching session notes",
+      "description": "The May 5 mentor guide says first sessions run May 11 to 23, and this app’s current `downloadPDF()` still squeezes one tall canvas onto one A4 page. Codex can make the report paginate cleanly before those session records start piling up.",
+      "prompt": "이 프로젝트의 `생애곡선_v1.3.html`에서 PDF 리포트가 내용이 길어져도 잘리지 않게 고쳐줘. 지금은 `downloadPDF()`가 전체 화면을 한 장 이미지로 넣어서 A4 한 페이지를 넘으면 아래 내용이 잘릴 가능성이 크다. 현재 디자인은 최대한 유지하면서 다중 페이지 PDF로 나누고, 그래프와 분석 카드가 자연스럽게 이어지게 수정해줘.",
+      "appIds": [
+        "google-drive"
+      ],
+      "status": "pending",
+      "createdAtMs": 1778369427260,
+      "updatedAtMs": 1778369427260
+    },
+    {
+      "id": "9a70e87e-6d61-48ad-9b34-374845b6c52c",
+      "title": "Autosave 생애곡선 notes for the May to August coaching cycle",
+      "description": "Your Notion coaching page for 선종욱 already has sessions scheduled from May 10 to August 23, but this local HTML app has no save or restore path. Codex can add browser autosave plus manual export and import so one refresh does not wipe a mentee’s history.",
+      "prompt": "이 프로젝트의 `생애곡선_v1.3.html`에 저장 기능을 넣어줘. 초록우산 코칭처럼 여러 회기에 걸쳐 같은 사람 데이터를 이어 써야 해서, 새로고침이나 브라우저 종료 후에도 복원되게 `localStorage` 자동저장과 수동 JSON 내보내기/불러오기를 추가해줘. 현재 입력 구조와 PDF/이미지 다운로드 흐름은 유지해줘.",
+      "appIds": [
+        "notion"
+      ],
+      "status": "pending",
+      "createdAtMs": 1778369427260,
+      "updatedAtMs": 1778369427260
+    },
+    {
+      "id": "7761fe85-b226-4e2c-9993-b3de4d96cb86",
+      "title": "Turn 코칭 GPS 13 인생그래프 into session-ready coaching prompts",
+      "description": "The guidebook shared on April 30 and the May 5 mentor guide both point to `코칭 GPS 13` and explicitly call out `03. 인생그래프`, but the app still gives only generic meaning and value placeholders. Codex can embed short coach-facing prompts so the tool is usable in a real first session without extra materials.",
+      "prompt": "이 프로젝트의 `생애곡선_v1.3.html`를 코칭 세션용으로 보강해줘. `코칭 GPS 13`의 인생그래프 맥락에 맞게 Peak/Valley 카드마다 짧은 코칭 질문 프롬프트를 넣고, 필요하면 접기/펼치기 형태로 보여줘. 멘티를 압박하지 않는 톤으로 질문을 구성하고, PDF 리포트에도 질문이 아닌 최종 기록만 깔끔하게 남도록 처리해줘.",
+      "appIds": [
+        "gmail"
+      ],
+      "status": "pending",
+      "createdAtMs": 1778369427260,
+      "updatedAtMs": 1778369427260
+    },
+    {
+      "id": "0e10896c-8cb7-4cb0-b72e-5af3d6027b70",
+      "title": "Replace the stale March build still linked in Drive and Notion",
+      "description": "Your shared folder and Notion page still point at `생애곡선.html` from March 15, while `생애곡선_v1.3.html` was updated and tested on May 10. Have Codex sync the delivery copy to v1.3 so people stop opening the older build.",
+      "prompt": "Find every shared reference to the old `생애곡선.html` in my Drive/Notion workflow, compare it with this local `생애곡선_v1.3.html`, and prepare the project so the latest v1.3 is the version I can safely publish and share everywhere.",
+      "appIds": [
+        "google-drive"
+      ],
+      "status": "pending",
+      "createdAtMs": 1778733349835,
+      "updatedAtMs": 1778733349835
+    },
+    {
+      "id": "96e8b4e2-fffc-46a1-8c9f-2be2e70e3e3d",
+      "title": "Make the life curve HTML safe to send as a downloaded coaching file",
+      "description": "You sent another coaching HTML tool by email on May 10, which suggests this app will likely be shared the same way. This file still depends on remote CDNs, so Codex should make it robust when someone opens the downloaded HTML on a phone or offline network.",
+      "prompt": "Harden this `생애곡선_v1.3.html` for real-world delivery as a standalone file: remove fragile CDN dependencies where needed, keep PDF/image export working, and make sure a coaching client can open the downloaded file reliably in a browser without setup.",
+      "appIds": [
+        "gmail"
+      ],
+      "status": "pending",
+      "createdAtMs": 1778733349835,
+      "updatedAtMs": 1778733349835
+    },
+    {
+      "id": "2d895411-0ebe-42e2-9a15-bb91426a70e9",
+      "title": "Turn the new life curve report into a coach-ready interpretation guide",
+      "description": "Right after sending `마음카드.html`, you created `mindcard_coaching_guide_2026_05_10.md` in Drive, but there is no matching guide yet for the life curve flow you updated and exported on May 10. Codex can build that missing companion artifact directly from this project.",
+      "prompt": "Create a coach-ready interpretation guide workflow for this life curve app, modeled on the style of my recent `mindcard_coaching_guide_2026_05_10.md`, so each exported 생애곡선 report can quickly become coaching notes, opening questions, and follow-up prompts.",
+      "appIds": [
+        "google-drive"
+      ],
+      "status": "pending",
+      "createdAtMs": 1778733349835,
+      "updatedAtMs": 1778733349835
+    }
+  ]
+}

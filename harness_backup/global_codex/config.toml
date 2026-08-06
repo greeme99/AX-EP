@@ -1,0 +1,186 @@
+model = "gpt-5.6-terra"
+model_reasoning_effort = "high"
+notify = ["/Users/greeme/.codex/computer-use/Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient", "turn-ended"]
+service_tier = "default"
+
+[plugins."google-calendar@openai-curated"]
+enabled = true
+
+[plugins."gmail@openai-curated"]
+enabled = true
+
+[plugins."teams@openai-curated"]
+enabled = true
+
+[plugins."outlook-email@openai-curated"]
+enabled = true
+
+[plugins."canva@openai-curated"]
+enabled = true
+
+[plugins."github@openai-curated"]
+enabled = true
+
+[plugins."google-drive@openai-curated"]
+enabled = true
+
+[plugins."computer-use@openai-bundled"]
+enabled = true
+
+[plugins."documents@openai-primary-runtime"]
+enabled = true
+
+[plugins."spreadsheets@openai-primary-runtime"]
+enabled = true
+
+[plugins."presentations@openai-primary-runtime"]
+enabled = true
+
+[plugins."pdf@openai-primary-runtime"]
+enabled = true
+
+[plugins."template-creator@openai-primary-runtime"]
+enabled = true
+
+[plugins."sites@openai-bundled"]
+enabled = true
+
+[plugins."visualize@openai-bundled"]
+enabled = true
+
+[plugins."browser@openai-bundled"]
+enabled = true
+
+[plugins."chrome@openai-bundled"]
+enabled = true
+
+
+[projects."/Users/greeme/Documents/3.Antigravity/VLM-동작분석"]
+trust_level = "trusted"
+
+[projects."/Users/greeme/Documents/3.Vibe_Coding/myBrain_Explore"]
+trust_level = "trusted"
+
+
+[projects."/Users/greeme/Documents/3.Vibe_Coding/Life_Curve"]
+trust_level = "trusted"
+
+[projects."/Users/greeme/Documents/3.Vibe_Coding/Value_matrix"]
+trust_level = "trusted"
+
+[projects."/Users/greeme/Documents/4.WfA/업무챗봇/1.로컬PC_RAG_챗봇"]
+trust_level = "trusted"
+
+
+
+[projects."/Users/greeme/Documents/3.Antigravity/AX_CT_DYEP"]
+trust_level = "trusted"
+
+[projects."/Users/greeme/Documents/3.Vibe_Coding/Life_Wheel"]
+trust_level = "trusted"
+
+[projects."/Users/greeme/Documents/5. AX-Demo/PCB layout Optimizer"]
+trust_level = "trusted"
+
+[projects."/Users/greeme/Documents/3.Antigravity/LME_비철금속시세"]
+trust_level = "trusted"
+
+
+[projects."/Users/greeme/Codex/SCM Portal"]
+trust_level = "trusted"
+
+
+[projects."/Users/greeme/Codex/wine-belt-cinema-blog"]
+trust_level = "trusted"
+
+
+[projects."/Users/greeme/Antigravity/R&D Portal"]
+trust_level = "trusted"
+
+[projects."/Users/greeme/Documents/5. AX-Demo/VLM-AOI"]
+trust_level = "trusted"
+
+[projects."/Users/greeme/Documents/Codex/2026-07-09/database-tv-ess-ai-ax-pmo"]
+trust_level = "trusted"
+
+[projects."/Users/greeme/Claude/Projects/Standard-ERP"]
+trust_level = "trusted"
+
+[projects."/Users/greeme/Documents/Codex/2026-07-11/new-chat"]
+trust_level = "trusted"
+
+[projects."/Users/greeme/Documents/Codex/2026-07-18/new-chat"]
+trust_level = "trusted"
+
+[projects."/Users/greeme/Claude/workspace"]
+trust_level = "trusted"
+
+[projects."/Users/greeme/Documents/Codex/2026-07-24/install-this-skill"]
+trust_level = "trusted"
+
+[projects."/Users/greeme/Documents/Codex/2026-07-24/install-this-skill-2"]
+trust_level = "trusted"
+
+[projects."/Users/greeme/Documents/Codex/2026-07-25/install-this-skill"]
+trust_level = "trusted"
+
+[projects."/Users/greeme/Documents/Codex/2026-07-25/new-chat"]
+trust_level = "trusted"
+
+[marketplaces.openai-bundled]
+last_updated = "2026-08-01T11:33:11Z"
+source_type = "local"
+source = "/Users/greeme/.codex/.tmp/bundled-marketplaces/openai-bundled"
+
+[marketplaces.openai-primary-runtime]
+last_updated = "2026-08-06T03:51:54Z"
+source_type = "local"
+source = "/Users/greeme/.cache/codex-runtimes/codex-primary-runtime/plugins/openai-primary-runtime"
+
+[desktop]
+followUpQueueMode = "queue"
+dock-icon-preference = "codex-system"
+conversationDetailMode = "STEPS_COMMANDS"
+
+[desktop.open-in-target-preferences]
+global = "vscode"
+
+[desktop.open-in-target-preferences.perPath]
+"/Users/greeme/Documents/업무챗봇" = "vscode"
+"/Users/greeme/Documents/4.WfA/업무챗봇/1.로컬PC_RAG_챗봇" = "vscode"
+"/Users/greeme/Codex/SCM Portal" = "vscode"
+
+[features]
+js_repl = false
+
+[mcp_servers.node_repl]
+args = []
+command = "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node_repl"
+startup_timeout_sec = 120
+
+[mcp_servers.node_repl.env]
+NODE_REPL_NATIVE_PIPE_CONNECT_TIMEOUT_MS = "1000"
+NODE_REPL_NODE_MODULE_DIRS = "/Applications/ChatGPT.app/Contents/Resources/cua_node/lib/node_modules"
+NODE_REPL_NODE_PATH = "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node"
+NODE_REPL_TRUSTED_CODE_PATHS = "/Users/greeme/.codex"
+CODEX_HOME = "/Users/greeme/.codex"
+NODE_REPL_TRUSTED_BROWSER_CLIENT_SHA256S = "028a14b6eaa6d98dac2aae00764345ab9f244801ed8493d42b9af3be5575006e,f204d340535055781952b10ed396de20b842f00a19e430852f7e121ad1ce91f6"
+BROWSER_USE_AVAILABLE_BACKENDS = "chrome,iab"
+NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = "Control the in-app browser in conjunction with the Browser Plugin."
+NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = "Control the Chrome browser in conjunction with the Chrome Plugin. Prefer this method of controlling Chrome over alternatives (such as Computer Use) unless the user explicitly mentions an alternative."
+NODE_REPL_INSTRUCTIONS_USE_CASE_COMPUTER_USE = "Control desktop apps on macOS through Computer Use."
+BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
+BROWSER_USE_CODEX_APP_VERSION = "26.727.51351"
+SKY_CUA_SERVICE_PATH = "/Users/greeme/.codex/computer-use/Codex Computer Use.app"
+CODEX_CLI_PATH = "/Applications/ChatGPT.app/Contents/Resources/codex"
+
+[mcp_servers.computer-use]
+command = "./Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient"
+args = ["mcp"]
+cwd = "."
+enabled = false
+
+[shell_environment_policy.set]
+BROWSER_USE_AVAILABLE_BACKENDS = "chrome,iab"
+NODE_REPL_TRUSTED_BROWSER_CLIENT_SHA256S = "028a14b6eaa6d98dac2aae00764345ab9f244801ed8493d42b9af3be5575006e,f204d340535055781952b10ed396de20b842f00a19e430852f7e121ad1ce91f6"
+NODE_REPL_TRUSTED_CODE_PATHS = "/Users/greeme/.codex"

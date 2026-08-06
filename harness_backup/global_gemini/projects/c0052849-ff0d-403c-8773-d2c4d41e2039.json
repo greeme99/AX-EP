@@ -1,0 +1,21 @@
+{
+  "id": "c0052849-ff0d-403c-8773-d2c4d41e2039",
+  "name": "LME_비철금속시세",
+  "projectResources": {
+    "resources": [
+      {
+        "gitFolder": {
+          "folderUri": "file:///Users/greeme/Documents/3.Antigravity/LME_%E1%84%87%E1%85%B5%E1%84%8E%E1%85%A5%E1%86%AF%E1%84%80%E1%85%B3%E1%86%B7%E1%84%89%E1%85%A9%E1%86%A8%E1%84%89%E1%85%B5%E1%84%89%E1%85%A6",
+          "defaultBranch": "main"
+        }
+      }
+    ]
+  },
+  "settings": {
+    "fileAccessPolicy": "AGENT_SETTING_POLICY_ASK",
+    "internetPolicy": "AGENT_SETTING_POLICY_ASK",
+    "autoExecutionPolicy": "CASCADE_COMMANDS_AUTO_EXECUTION_OFF",
+    "artifactReviewMode": "ARTIFACT_REVIEW_MODE_ALWAYS"
+  },
+  "updatedAt": "2026-05-25T12:38:28.276049Z"
+}
