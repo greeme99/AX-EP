@@ -1,73 +1,112 @@
-# Multi-Agent Workspace
+# Enterprise Digital Platform (AX-Portal) & Multi-Agent Workspace
 
-Planner → Executor → Evaluator 3-Agent 워크플로우를 여러 프로젝트/도메인에 재사용하기 위한 구조.
+본 프로젝트는 전자제조기업의 전체 가치 사슬을 통합하는 **AX-Portal (Enterprise Digital Operating System)** 플랫폼 및 **Claude / Codex Multi-Agent 하네스 시스템**입니다.
 
-## 구조
+---
+
+## 1. 프로젝트 개요 및 도메인 구성
+
+본 플랫폼은 전자제조기업의 11개 핵심 업무 도메인을 End-to-End로 통합하여 실시간 운영 및 AI 기반 의사결정을 지원합니다.
+
+### 11개 핵심 서비스 모듈
+- **AX-Platform**: 공통 프론트엔드/백엔드 공유 패키지, 인증 및 공통 서비스 하반
+- **AX-CRM**: 고객 관계 관리 및 영업 파이프라인
+- **AX-PLM**: 제품 수명주기 관리 (독립 Core Domain)
+- **AX-R&D**: 연구개발 및 기술 자산 관리
+- **AX-PP_MRP**: 수요 예측, S&OP, MPS, MRP 통합 생산 계획
+- **AX-SCM**: 구매 및 공급망 관리
+- **AX-ERP**: 모듈별 업무 백본 및 통합 재무/자산 관리
+- **AX-MES**: 제조 실행 시스템 및 실시간 공정 제어
+- **AX-QMS**: 품질 관리 및 분석
+- **AX-WMS**: 창고 및 물류 관리
+- **AX-EIS**: 경영진 의사결정 지원 BI 시스템
+
+---
+
+## 2. Multi-Agent & Codex 하네스 구조
+
+Planner → Executor → Evaluator 3-Agent 워크플로우와 Codex TF 가버넌스 지침이 상호 보완적으로 작동하도록 설계되어 있습니다.
+
 ```
 workspace/
-├── CLAUDE.md                    전역 코딩 규칙 (LLM 실수 방지 10조)
-├── init-agents.sh               프로젝트/도메인 초기화 스크립트
-├── .agent-templates/            공통 자산 (직접 편집 금지)
-│   ├── planner.md               공통 Planner 로직
-│   ├── executor.md              공통 Executor 로직
-│   ├── evaluator.md             공통 Evaluator 로직
-│   ├── project-CLAUDE.md.tpl    프로젝트 CLAUDE.md 템플릿
-│   ├── agent-CLAUDE.md.tpl      Agent 스텁 템플릿
-│   └── domain-context.md.tpl    도메인 정의 템플릿
-└── <project>/                   스크립트로 생성됨
-    ├── CLAUDE.md                프로젝트 스택 규칙 (편집 O)
-    ├── agents/{planner,executor,evaluator}/CLAUDE.md
+├── CLAUDE.md                    전역 코딩 규칙 및 지침
+├── AGENTS.md                    Codex/LLM 코딩 실수 방지 10조 및 TF 규칙
+├── HARNESS.md                   하네스 연동 및 가버넌스 가이드
+├── HANDOFF_CONTEXT.md           이어서 개발하기 컨텍스트 및 모듈 가이드
+├── SESSION_HANDOFF.md           세션 핸드오프 정보 및 이행 기록
+├── restore_env.sh               타 PC 전역/프로젝트 환경 복원 스크립트
+├── start-all-servers.sh         전체 서비스 모듈 통합 실행 스크립트
+├── init-agents.sh               Claude Agent 구조 초기화 스크립트
+├── init-codex.sh                Codex Project 지침 초기화 스크립트
+├── harness_backup/              Claude/Codex/Gemini 전역 및 프로젝트 설정 백업
+├── .agent-templates/            Claude Agent 공통 템플릿
+├── .codex-templates/            Codex Agent 공통 템플릿
+├── codex-support/               Codex 틱/검수 헬퍼 가드 스크립트
+├── Project_document/            아키텍처 설계서, ADR, 도메인 사양서
+└── <AX-Module>/                 각 업무 도메인별 개별 시스템 모듈
+    ├── CLAUDE.md                모듈별 스택 및 지침
+    ├── AGENTS.md                모듈별 Codex 규칙
     └── domains/<domain>/
-        ├── context.md           도메인 범위/제외 (편집 O)
-        ├── task-plan.md         Planner 산출물
-        ├── checklist.md         진행 상황
-        └── context-notes.md     결정 로그
+        ├── context.md           도메인 범위 정의
+        ├── task-plan.md         태스크 계획
+        ├── checklist.md         진행 상황 체크리스트
+        └── context-notes.md     작성 결정 로그
 ```
 
-## 초기화
+---
+
+## 3. 최근 핸드오프 패키징 작업 내용 요약
+
+다른 PC에서도 동일한 에이전트 지침과 하네스 설정 환경에서 연속적으로 개발할 수 있도록 다음 백업 및 컨텍스트 구성을 완료했습니다.
+
+1. **Claude/Codex/Gemini 전역 및 프로젝트 설정 집계 (`harness_backup/`)**
+   - Claude Global (`~/.claude/` 지침, agents, hooks, skills, plugins)
+   - Codex Global (`~/.codex/` config.toml, rules, skills, ambient-suggestions, memories)
+   - Gemini Global (`~/.gemini/config/` skills, mcp_config.json)
+   - Workspace 레벨 지침 및 하네스 템플릿 일체
+
+2. **자동 환경 복원 스크립트 구현 (`restore_env.sh`)**
+   - 백업된 지침을 새 PC의 사용자 홈 디렉터리로 복사/동기화하는 자동화 스크립트 제공
+
+3. **이어서 개발하기 가이드 문서 보강**
+   - `HANDOFF_CONTEXT.md` 및 `SESSION_HANDOFF.md` 작성을 통한 E2E 모듈 상태 공유
+
+4. **아카이브 압축 및 GitHub 저장소 동기화**
+   - 전체 핸드오프 아카이브 패키지 `AX-Portal_Handoff.zip` (151MB) 생성
+   - GitHub 원격 저장소 (`https://github.com/greeme99/AX-Portal.git`) 푸시 완료
+
+---
+
+## 4. 다른 PC에서 이어받아 개발하는 방법 (Quick Start)
+
+새로운 PC에서 프로젝트를 다운로드하고 개발 환경 및 하네스 지침을 복원하는 단계입니다.
+
+### 1단계. GitHub Repository Clone
 ```bash
-# 프로젝트만
-./init-agents.sh my-app
-
-# 프로젝트 + 첫 도메인
-./init-agents.sh my-app task-mgmt
-
-# 기존 프로젝트에 도메인 추가
-./init-agents.sh my-app reporting
+git clone https://github.com/greeme99/AX-Portal.git
+cd AX-Portal
 ```
 
-## 워크플로우
-1. **초기화.** `./init-agents.sh <project> <domain>` 실행.
-2. **스택 규칙 작성.** `<project>/CLAUDE.md` 편집 (Next.js/Django/FastAPI 등).
-3. **도메인 정의.** `<project>/domains/<domain>/context.md`의 [포함]/[제외]/폴더 배치 채우기.
-4. **Planner 세션.** Claude Desktop에서 `<project>/agents/planner/` 폴더 열기.
-   - Claude가 자동으로 워크스페이스 → 프로젝트 → planner CLAUDE.md 병합.
-   - 대상 도메인 확인 후 `domains/<도메인>/context.md` 로드.
-   - `task-plan.md` 작성.
-5. **Executor 세션.** `<project>/agents/executor/` 폴더 열기.
-   - `task-plan.md` 기반 구현.
-6. **Evaluator 세션.** `<project>/agents/evaluator/` 폴더 열기.
-   - JSON 검수 결과 반환.
-
-## Claude Desktop 자동 병합 원리
-Claude Desktop은 현재 작업 폴더에서 상위로 CLAUDE.md를 찾아 병합. 예를 들어 `workspace/my-app/agents/planner/`에서 작업하면.
+### 2단계. 복원 스크립트 실행 (원클릭 환경 복구)
+아래 명령어를 실행하면 `harness_backup` 폴더의 지침 및 전역 설정이 새 PC의 `~/.claude`, `~/.codex`, `~/.gemini/config` 경로로 자동 설정됩니다.
+```bash
+chmod +x restore_env.sh
+./restore_env.sh
 ```
-workspace/CLAUDE.md               ← 전역 코딩 규칙
-+ workspace/my-app/CLAUDE.md      ← 프로젝트 스택 규칙
-+ workspace/my-app/agents/planner/CLAUDE.md   ← Planner 지침
+
+### 3단계. 서비스 서버 구동 및 개발 재개
+```bash
+./start-all-servers.sh
 ```
-세 계층이 자동 활성.
 
-## 능동 동작 지점
-- **도메인 확인.** Agent CLAUDE.md가 세션 시작 시 사용자에게 대상 도메인을 묻도록 지시. 여러 도메인 병렬 진행 시에도 오작동 방지.
-- **컨텍스트 자동 로드.** 도메인 확인 후 `domains/<도메인>/context.md`를 반드시 읽도록 강제.
-- **누락 시 중단.** context.md가 없으면 작업 중단하고 초기화 요청.
+### 4단계. Agent & Codex 세션 시작
+- **Claude 세션**: 작업하려는 모듈 디렉터리(예: `AX-WMS`)에서 Claude를 실행하면 상위 `CLAUDE.md`와 계층별 지침이 자동 병합됩니다.
+- **Codex 세션**: 모듈 내부의 `AGENTS.md` 및 `.codex-templates` 기준선을 바탕으로 개발 작업을 이어받아 수행합니다.
 
-## 확장 방식
-- **새 도메인.** `./init-agents.sh <project> <new-domain>` → 자동 등록.
-- **새 프로젝트.** `./init-agents.sh <new-project>` → 뼈대만 생성 후 도메인 추가.
-- **스택 변경.** `<project>/CLAUDE.md`만 수정. Agent 지침은 무영향.
-- **Agent 로직 개선.** `.agent-templates/*.md` 편집 → 모든 프로젝트에 자동 반영 (참조 방식이므로).
+---
 
-## 편집 금지 파일
-`.agent-templates/` 하위 파일은 공통 자산. 프로젝트별 커스터마이징이 필요하면 해당 프로젝트의 `agents/<agent>/CLAUDE.md`에 오버라이드 항목 추가.
+## 5. 핵심 개발 및 수용 원칙
+
+- **Business First**: 기술보다 비즈니스 프로세스와 아키텍처를 우선합니다.
+- **최소 클릭 최대 효율**: 불필요한 단계를 배제하고 최적화된 하위 단위 태스크로 수행합니다.
+- **단순성 및 외과적 변경**: 과설계를 금지하며 요청된 범위 내에서 최소한의 코드 변경을 유지합니다.
