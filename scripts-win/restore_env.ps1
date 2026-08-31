@@ -104,6 +104,45 @@ Restore-Harness -Label 'Gemini' `
                 -Dst (Join-Path $env:USERPROFILE '.gemini\config')
 
 Write-Host ''
+Write-Host '[3.5/4] macOS 경로 교정' -ForegroundColor White
+
+# 하네스 백업은 macOS 에서 만들어져 설정 파일에 /Users/<mac사용자>/... 경로가 박혀 있다.
+# 복원 시점에 현재 Windows 사용자 프로필 경로로 바꿔준다.
+# (예: known_marketplaces.json 의 installLocation)
+$homeWin = $env:USERPROFILE
+$targets = @(
+    (Join-Path $homeWin '.claude\plugins\known_marketplaces.json'),
+    (Join-Path $homeWin '.claude\plugins\installed_plugins.json')
+)
+$fixed = 0
+foreach ($t in $targets) {
+    if (-not (Test-Path -LiteralPath $t)) { continue }
+    $raw = Get-Content -LiteralPath $t -Raw -Encoding UTF8
+    if ($raw -notmatch '/Users/') { continue }
+    if ($PSCmdlet.ShouldProcess($t, 'macOS 경로 -> Windows 경로 치환')) {
+        # installLocation 값 '하나만' 통째로 치환한다.
+        # 전체 '/' 치환은 절대 하지 않는다 — repo URL 까지 망가진다.
+        # JSON 문자열이므로 역슬래시는 이스케이프(\\)해서 넣는다.
+        $winEsc = $homeWin -replace '\\', '\\\\'
+        $new = [regex]::Replace(
+            $raw,
+            '("installLocation"\s*:\s*")/Users/[^/"]+/\.claude([^"]*)(")',
+            {
+                param($m)
+                $tail = $m.Groups[2].Value -replace '/', '\\\\'
+                $m.Groups[1].Value + $winEsc + '\\\\.claude' + $tail + $m.Groups[3].Value
+            }
+        )
+        [System.IO.File]::WriteAllText($t, $new, (New-Object System.Text.UTF8Encoding($false)))
+        Write-Host ('  [교정] ' + (Split-Path -Leaf $t)) -ForegroundColor Green
+        $fixed++
+    } else {
+        Write-Host ('  [DRY ] ' + (Split-Path -Leaf $t) + ' 에 macOS 경로 존재') -ForegroundColor DarkGray
+    }
+}
+if ($fixed -eq 0) { Write-Host '  [ OK ] 교정 대상 없음' -ForegroundColor DarkGray }
+
+Write-Host ''
 Write-Host '[4/4] 프로젝트 환경 점검' -ForegroundColor White
 
 # Windows 에서는 chmod +x 가 불필요하다. 대신 툴체인과 다음 단계를 안내한다.

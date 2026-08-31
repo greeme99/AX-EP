@@ -408,3 +408,47 @@ README 구조 트리에 `(macOS/Linux/WSL 용 — 보존)` 으로 명시했다.
 
 - `AX-Portal-clonetest` (검증용 clone) 삭제
 - `_pre-rewrite-backup.bundle` (776MB)은 **보존** — 사용자 확인 후 삭제 예정
+
+### 8-5. 고아 gitlink 2건 추가 발견 및 등록
+
+신규 clone 후 `git submodule status` 에서 오류가 났다.
+
+```
+fatal: no submodule mapping found in .gitmodules for path
+       'harness_backup/global_claude/plugins/marketplaces/harness-marketplace'
+```
+
+`harness_backup` **내부에도** gitlink 만 있고 정의가 없는 항목이 2건 더 있었다.
+둘 다 사용자 자산이 아니라 Claude/Codex 가 설치한 서드파티 저장소다.
+
+| 경로 | 원격 | 크기 |
+|---|---|---|
+| `harness_backup/global_claude/plugins/marketplaces/harness-marketplace` | `revfactory/harness` | 19 MB |
+| `harness_backup/global_codex/vendor_imports/skills` | `openai/skills` | 7.5 MB |
+
+`.gitmodules` 에 정식 등록했다(총 14개). 삭제 대신 등록을 택한 이유는,
+`restore_env.ps1` 이 `.claude` 를 복원할 때 마켓플레이스까지 온전히 갖춰지는 편이
+새 PC 에서 바로 쓸 수 있기 때문이다.
+
+### 8-6. macOS 절대경로 자동 교정
+
+`harness_backup/global_claude/plugins/known_marketplaces.json` 의 `installLocation` 이
+`/Users/greeme/.claude/...` 로 박혀 있었다. macOS 에서 만든 백업이라 당연한 결과지만,
+Windows 에 그대로 복원하면 잘못된 경로가 남는다.
+
+`restore_env.ps1` 에 **복원 시점 자동 교정** 단계를 추가했다.
+
+- `"installLocation"` 값 **하나만** 정규식으로 잡아 현재 `%USERPROFILE%` 경로로 치환
+- 경로 구분자도 `\` 로 통일하고, JSON 이스케이프(`\\`)를 유지
+- **전체 `/` 치환은 하지 않는다** — repo URL(`https://github.com/...`)까지 망가진다
+
+검증 결과:
+
+```
+"installLocation": "C:\\Users\\0208m\\.claude\\plugins\\marketplaces\\harness-marketplace"
+"url": "https://github.com/revfactory/harness.git"    <- URL 보존
+JSON 유효: True
+```
+
+> 이 교정은 **복원 대상 파일에만** 적용된다. 저장소 안의 백업 원본은 그대로 두므로
+> macOS 로 복귀해도 문제가 없다.
