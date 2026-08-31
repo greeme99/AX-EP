@@ -242,39 +242,45 @@ macOS 에서 작업 후 커밋되지 않은 변경분을 모듈별로 커밋했�
 조치: Pages 비활성화 → Private 전환 → `AX-RnD-legacy-scaffold` 로 개명(이력 보존) →
 새 `AX-PLM`(Private) 생성 후 로컬 이력 push. **강제 푸시는 하지 않았다.**
 
-### 6-4. AX-MES — 수동 병합 필요 (미완)
+### 6-4. AX-MES 병합 (완료)
 
-AX-MES 는 원격에 로컬에 없는 커밋 3건이 있어 **아직 push 하지 못했다.**
+AX-MES 는 원격에 로컬에 없는 커밋 3건이 있어 분기 상태였다. 분석 결과:
+
+| 충돌 | 건수 | 실체 | 채택 |
+|---|---|---|---|
+| `.claude/**`, `CLAUDE.local.md.example` | 15 | **내용 차이 0줄 — 실행비트(filemode)만 상이** | 원격 |
+| `mes-portal/src/lib/auth.ts` | 1 | import 경로 **1줄만** 상이 (로직 78줄은 양쪽 동일) | 원격 |
+| `mes-portal/package.json` | 1 | `@ax/auth`·`@ax/design-system` 의존성 2줄 | 원격 |
+| `mes-portal/tailwind.config.ts` | 1 | design-system preset 폴백 로직 | 원격 |
+
+**로컬 고유 작업은 없었다.** SSO 가드(127줄), PLM 연동 모듈(107줄), 대시보드(256줄),
+DB 마이그레이션 등 macOS 작업분은 이미 원격에 동일하게 push 되어 있었다.
+`git diff main origin/main` 기준 차이는 26개 파일뿐이며, PDF 하나를 제외하면 원격이 상위집합이다.
+
+세 소스 충돌은 사실상 **하나의 설계 결정**이었다 — AX-MES 를 AX-Platform 에 결합할지(로컬),
+단독 배포 가능하게 할지(원격). 원격안을 채택했다. Vercel 빌드 실패를 실제로 해결했고,
+`preset` 이 존재하면 그대로 사용하므로 Design System SSOT 원칙도 유지된다.
+
+> 병합 커밋: `18d8dfe` (부모 `9371b5b` + `8c87b5e`) → main `d0ebeab`
+
+#### Windows clone 불가 문제 (병합 중 발견)
+
+`origin/main` 은 **Windows 에서 clone 자체가 불가능한 상태였다.**
 
 ```
-원격에만 있음 (3):
-  8c87b5e fix(mes-portal): Vercel 데모 배포 빌드 실패 및 메뉴 404 해결
-  5f04e43 fix: add safe try-catch fallback for optional @ax/design-system module
-  00c2956 feat: AX-MES 개발 진척 사항 업데이트 (PLM 연동 모듈, 대시보드 UI, SSO 및 인증 가드 개선)
-로컬에만 있음 (1):
-  9371b5b chore: macOS 작업분 커밋 및 Windows 이행 정리
+error: invalid path 'MES 화면(UI:UX)정의서.pdf'
+fatal: unable to checkout working tree
 ```
 
-병합을 시도했으나 **충돌 18건**이 발생해 `git merge --abort` 로 원상 복구했다.
-어느 쪽 구현이 옳은지는 사람이 판단해야 한다.
+파일명의 콜론(`:`)은 Windows 금지 문자다. 이 파일 하나 때문에 작업트리 전체가
+체크아웃에 실패해, 모든 파일이 삭제 상태로 보였다.
+`MES 화면(UI_UX)정의서.pdf` 를 정본으로 유지하고 콜론 버전은 추적 해제했다.
+`.gitignore` 에 재발 방지 주의사항을 명시했다.
 
-| 충돌 유형 | 파일 |
-|---|---|
-| **실제 소스 (판단 필요)** | `mes-portal/src/lib/auth.ts`, `mes-portal/package.json`, `mes-portal/tailwind.config.ts` |
-| 하네스 설정 (양쪽 동시 추가) | `.claude/**` 14건, `CLAUDE.local.md.example` |
+아울러 원격에 추적되던 `api-ai/__pycache__/main.cpython-312.pyc` 를 추적 해제하고
+`__pycache__/`, `*.py[cod]`, `.venv/` 를 무시 목록에 추가했다.
 
-**양쪽 작업 모두 안전하게 보존되어 있다** — 로컬은 커밋 완료, 원격은 GitHub 에 존재. 유실 위험은 없다.
-
-재개 방법:
-
-```powershell
-cd AX-MES
-git merge origin/main        # 충돌 재현
-# 소스 3건을 판단해 해결한 뒤
-git add -A; git commit; git push origin main
-```
-
-> 하네스 설정 14건은 대개 원격(최신) 쪽을 택하면 된다: `git checkout --theirs .claude/`
+**검증**: 병합 후 AX-MES 단독 clone 및 AX-Portal 전체 clone 모두 정상 (12/12).
 
 ### 6-5. 부모 저장소에서 제거된 항목
 
@@ -340,14 +346,13 @@ powershell -ExecutionPolicy Bypass -File scripts-win\verify-clone.ps1
 | `.gitmodules` | 12개 등록 완료 |
 | 신규 clone 재현성 | **12/12 통과** |
 | 서버 기동 | 10/10 HTTP 200 |
-| AX-MES main 병합 | **미완 — 6-4 참고** |
+| AX-MES main 병합 | **완료** (6-4) |
 
 ### 남은 작업
 
-1. **AX-MES 병합** (6-4) — 소스 3건 충돌 판단 필요
-2. **Google API 키 재발급 권장** — 이력에서는 제거했으나, 해당 키가 여러 PC 에 복사된
+1. **Google API 키 재발급 권장** — 이력에서는 제거했으나, 해당 키가 여러 PC 에 복사된
    파일에 평문으로 존재했으므로 재발급이 안전하다
-3. **`AX-Platform/platform/infra/keycloak/seed-temp-credentials.sh`** — 임시 계정 비밀번호가
+2. **`AX-Platform/platform/infra/keycloak/seed-temp-credentials.sh`** — 임시 계정 비밀번호가
    하드코딩되어 있다. Private 저장소이나 운영 전환 전 환경변수로 분리 권장
-4. `LongPathsEnabled=1` (4-1)
-5. `_pre-rewrite-backup.bundle` 삭제 (검증 완료 후)
+3. `LongPathsEnabled=1` (4-1)
+4. `_pre-rewrite-backup.bundle` 삭제 (검증 완료 후)
