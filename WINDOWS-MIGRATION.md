@@ -282,3 +282,72 @@ git add -A; git commit; git push origin main
 - `harness_backup/global_codex/computer-use/Codex Computer Use.app/**` — macOS 전용 앱 번들.
   코드서명(`_CodeSignature`)과 260자 초과 경로 때문에 Windows 복사 과정에서 이미 유실되었다.
   **사용자 작업물이 아니라 재설치 가능한 프로그램**이며, macOS 원본 PC 에는 그대로 남아 있다.
+
+### 6-6. 부모 저장소 이력 정리 (2회 rewrite)
+
+부모 저장소 `greeme99/AX-Portal` 은 **원격이 비어 있었다**(한 번도 push 성공한 적 없음).
+원인과 조치는 다음과 같다.
+
+**(1) 자격증명 노출** — `harness_backup/global_claude/projects/` 에 타 프로젝트
+(thesis-guide-app, AX-CT-DYEP, Design-Master)의 Claude 대화 로그 9개(6.5MB)가 추적되고 있었고,
+그중 하나에 대화 중 붙여넣은 **실제 Google API 키(AIzaSy…)** 가 포함되어 있었다.
+전체 커밋 3개 모두에 존재해 단순 삭제로는 해결되지 않았다.
+
+**(2) GitHub 100MB 파일 제한** — 아래 3개가 push 를 거부당하고 있었다.
+
+| 파일 | 크기 |
+|---|---|
+| `AX-Portal_Handoff.zip` | 584 MB |
+| `harness_backup/global_codex/plugins/.plugin-appserver/codex` | 258 MB |
+| `harness_backup/global_codex/packages/standalone/current/bin/codex` | 248 MB |
+
+**조치**: `git filter-repo` 로 아래 경로를 전체 이력에서 제거했다.
+한 번도 push 된 적이 없어 **다른 사람에게 영향이 없는 시점**에 정리했다.
+
+- `harness_backup/global_claude/projects/` (타 프로젝트 대화로그 + API 키)
+- `AX-Portal_Handoff.zip` (이행 완료로 역할 종료)
+- `harness_backup/global_codex/packages/`, `plugins/.plugin-appserver/`, `computer-use/`
+  (macOS aarch64 전용 Codex 바이너리 — Windows 에서 무용, 재설치 가능)
+
+**보존된 항목**: 하네스의 실제 가치인 설정은 그대로 유지된다 —
+`global_codex/config.toml`, `rules/`, `skills/`(58개), `global_claude/`, `global_gemini/`.
+
+> 사전 백업: `_pre-rewrite-backup.bundle` (813MB, gitignore 처리).
+> 정리 결과에 문제가 없다고 판단되면 삭제해도 된다.
+> 복원이 필요하면 `git clone _pre-rewrite-backup.bundle 복원폴더` 로 이전 이력을 꺼낼 수 있다.
+
+### 6-7. 재현성 검증 (통과)
+
+`scripts-win\verify-clone.ps1` — 임시 폴더에 실제로 clone 하여 12개 서브모듈이
+모두 채워지는지 확인한다. **12/12 통과.**
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts-win\verify-clone.ps1
+```
+
+> 최초 검증에서 AX-MES 가 실패했다. 부모의 gitlink 가 로컬에만 있는 커밋(9371b5b)을
+> 가리켰기 때문이다. 해당 커밋을 원격 브랜치 `windows-migration-wip` 로 push 해
+> 해결했다 — 6-4 의 병합이 끝나면 main 으로 정리하면 된다.
+
+---
+
+## 7. 최종 상태
+
+| 항목 | 상태 |
+|---|---|
+| 12개 모듈 원격 저장소 | 전부 **Private** 확보 |
+| 미커밋 작업 | 전부 커밋 완료 (유실 위험 해소) |
+| `.gitmodules` | 12개 등록 완료 |
+| 신규 clone 재현성 | **12/12 통과** |
+| 서버 기동 | 10/10 HTTP 200 |
+| AX-MES main 병합 | **미완 — 6-4 참고** |
+
+### 남은 작업
+
+1. **AX-MES 병합** (6-4) — 소스 3건 충돌 판단 필요
+2. **Google API 키 재발급 권장** — 이력에서는 제거했으나, 해당 키가 여러 PC 에 복사된
+   파일에 평문으로 존재했으므로 재발급이 안전하다
+3. **`AX-Platform/platform/infra/keycloak/seed-temp-credentials.sh`** — 임시 계정 비밀번호가
+   하드코딩되어 있다. Private 저장소이나 운영 전환 전 환경변수로 분리 권장
+4. `LongPathsEnabled=1` (4-1)
+5. `_pre-rewrite-backup.bundle` 삭제 (검증 완료 후)
