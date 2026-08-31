@@ -356,3 +356,55 @@ powershell -ExecutionPolicy Bypass -File scripts-win\verify-clone.ps1
    하드코딩되어 있다. Private 저장소이나 운영 전환 전 환경변수로 분리 권장
 3. `LongPathsEnabled=1` (4-1)
 4. `_pre-rewrite-backup.bundle` 삭제 (검증 완료 후)
+
+---
+
+## 8. Windows 정본화 (2026-08-31 3차)
+
+macOS 절차만 안내하던 문서를 Windows 기준으로 전환하고, 누락되어 있던
+Windows 스크립트를 보완했다.
+
+### 8-1. 신규 작성 스크립트
+
+| 스크립트 | 내용 |
+|---|---|
+| `scripts-win/restore_env.ps1` | **하네스 복원 — 최대 공백이었다.** `.sh` 만 있어 신규 Windows PC 에서는 `~/.claude`·`~/.codex`·`~/.gemini` 복원이 아예 불가능했다 |
+| `scripts-win/init-agents.ps1` | Claude Agent 구조 초기화 (`init-agents.sh` 이식) |
+| `scripts-win/init-codex.ps1` | Codex 프로젝트 지침 초기화 (`init-codex.sh` 이식) |
+
+**`restore_env.ps1` 은 원본 `.sh` 보다 안전장치를 추가했다.**
+원본은 `cp -R` 로 기존 전역 설정을 그대로 덮어썼다. Windows 판은:
+
+- 기존 설정이 있으면 **덮어쓰기 전에 자동 백업** (`.claude.bak-yyyyMMdd-HHmmss`)
+- `-WhatIf` 미리보기 지원
+- `-NoBackup` 으로 백업 생략 가능
+- macOS 전용 Codex 바이너리는 저장소에서 제외되었으므로 복원 대상이 아님을 명시
+  (Codex CLI 본체는 각 PC 에서 재설치)
+
+검증(`-WhatIf`): Claude 495 / Codex 985 / Gemini 145 파일 복원 대상 확인.
+**실제 복원은 실행하지 않았다** — 현재 PC 의 전역 설정이 정상 동작 중이므로 덮어쓸 이유가 없다.
+
+`init-codex.ps1` 검증: 기존 `AGENTS.md` 는 덮어쓰지 않고 `[유지]` 처리,
+경로 조작 인자(`../evil`)는 차단 확인.
+
+### 8-2. 문서 정본 전환
+
+| 문서 | 변경 |
+|---|---|
+| `HANDOFF_CONTEXT.md` §3 | **§3-A Windows(정본)** / §3-B macOS·Linux·WSL / §3-C 복원 검증 으로 재구성. `--recurse-submodules` 필수 표기, Python 3.12 요구사항, LongPathsEnabled 안내 추가 |
+| `README.md` | 구조 트리에 `scripts-win/` 10종 반영, Quick Start 를 Windows 우선으로 재작성 |
+| `checklist.md` | 1차(macOS 패키징) / 2차(Windows 이행) / 잔여 조치로 재구성 |
+
+### 8-3. `.sh` 스크립트 처리 — 보존
+
+`.sh` 4종(`restore_env` / `start-all-servers` / `init-agents` / `init-codex`)은 **삭제하지 않았다.**
+WSL·Docker·CI(GitHub Actions 리눅스 러너)에서 계속 쓸모가 있고, 삭제해도 얻는 이득이 없다.
+README 구조 트리에 `(macOS/Linux/WSL 용 — 보존)` 으로 명시했다.
+
+> 단, `start-all-servers.sh` 는 워크스페이스 경로가 하드코딩(`WS=/Users/greeme/...`)되어 있어
+> 사용 전 수정이 필요하다. Windows 판(`start-all-servers.ps1`)은 스크립트 위치 기준으로 자동 산출한다.
+
+### 8-4. 정리 완료
+
+- `AX-Portal-clonetest` (검증용 clone) 삭제
+- `_pre-rewrite-backup.bundle` (776MB)은 **보존** — 사용자 확인 후 삭제 예정

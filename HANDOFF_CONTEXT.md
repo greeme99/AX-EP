@@ -42,27 +42,89 @@
 
 ## 3. 다른 PC에서 이어서 개발하기 (복원 절차)
 
-다른 PC 환경에서 프로젝트를 가져와 개발 환경과 하네스를 즉시 재구성하는 절차입니다.
+> **2026-08-31 기준 정본은 Windows 입니다.** macOS/Linux 절차는 §3-B 참고.
 
-### 1단계. Repository Clone
-```bash
-git clone https://github.com/greeme99/AX-Portal.git
+### 3-A. Windows (정본)
+
+#### 1단계. Repository Clone
+
+서브모듈 12개가 함께 받아지도록 `--recurse-submodules` 를 반드시 붙입니다.
+
+```powershell
+git clone --recurse-submodules https://github.com/greeme99/AX-Portal.git
 cd AX-Portal
 ```
 
-### 2단계. 복원 스크립트 실행
-아래 명령어를 실행하면 `harness_backup` 폴더에 패키징된 전역 설정이 새 PC의 `~/.claude`, `~/.codex`, `~/.gemini/config` 경로로 자동 복원됩니다.
-```bash
-chmod +x restore_env.sh
-./restore_env.sh
+> 이미 `--recurse-submodules` 없이 clone 했다면: `git submodule update --init --recursive`
+
+#### 2단계. 하네스 복원
+
+`harness_backup` 의 전역 설정을 `%USERPROFILE%\.claude`, `.codex`, `.gemini\config` 로 복원합니다.
+기존 설정이 있으면 자동 백업(`*.bak-<타임스탬프>`)한 뒤 덮어씁니다.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts-win\restore_env.ps1 -WhatIf   # 미리보기
+powershell -ExecutionPolicy Bypass -File scripts-win\restore_env.ps1
 ```
 
-### 3단계. (선택사항) 압축 파일 활용
-만약 Git repository를 직접 Clone하지 않고 압축 파일로 전달받은 경우 `AX-Portal_Handoff.zip` 파일의 압축을 해제한 후 동일하게 `./restore_env.sh`를 실행하면 됩니다.
+#### 3단계. 의존성 설치
 
-### 4단계. 전체 서비스 서버 구동
+툴체인 점검 → Node 워크스페이스 7종 설치 → Prisma Client 생성 → Python 가상환경 생성까지 일괄 수행합니다.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts-win\setup-windows.ps1
+```
+
+> **사전 요구**: Node 20+ , Git , **Python 3.12** (`py -3.12`).
+> Python 3.13+ 은 `psycopg2-binary` 등 휠이 없어 실패합니다. `winget install Python.Python.3.12`
+
+#### 4단계. 환경 검증
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts-win\verify-windows.ps1
+```
+
+#### 5단계. 전체 서비스 구동
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts-win\start-all-servers.ps1
+powershell -ExecutionPolicy Bypass -File scripts-win\healthcheck.ps1      # 상태 확인
+powershell -ExecutionPolicy Bypass -File scripts-win\stop-all-servers.ps1 # 중지
+```
+
+일부만 띄우려면: `... start-all-servers.ps1 -Only MES,PLM -NoBrowser`
+
+#### Windows 사전 설정 (권장)
+
+pnpm 은 경로가 길어 260자 제한에 걸리기 쉽습니다. **관리자 PowerShell** 에서 1회 실행 후 재부팅:
+
+```powershell
+New-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem" -Name LongPathsEnabled -Value 1 -PropertyType DWORD -Force
+```
+
+---
+
+### 3-B. macOS / Linux / WSL
+
+기존 `.sh` 스크립트를 그대로 사용합니다. (WSL·Docker·CI 용으로 계속 유지합니다)
+
 ```bash
+git clone --recurse-submodules https://github.com/greeme99/AX-Portal.git
+cd AX-Portal
+chmod +x restore_env.sh && ./restore_env.sh
 ./start-all-servers.sh
+```
+
+> `start-all-servers.sh` 는 워크스페이스 경로가 하드코딩되어 있으므로 사용 전 `WS=` 변수를 자신의 경로로 수정해야 합니다.
+
+---
+
+### 3-C. 복원이 제대로 됐는지 확인
+
+임시 폴더에 실제로 clone 해서 서브모듈 12개가 모두 채워지는지 검증합니다.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts-win\verify-clone.ps1
 ```
 
 ---
