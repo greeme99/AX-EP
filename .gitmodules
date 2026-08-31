@@ -1,0 +1,76 @@
+# ============================================================
+# AX-Portal 서브모듈 정의
+# 2026-08-31 생성.
+#
+# 배경: 12개 모듈이 부모 저장소에 gitlink(160000)로 기록되어 있었으나
+#       .gitmodules 가 없어 신규 clone 시 빈 폴더가 되는 상태였다.
+#       각 모듈의 원격 저장소를 확정하고 정식 서브모듈로 등록한다.
+#
+# 주의: 폴더명 'AX-R&D' 의 '&' 는 GitHub 저장소명에 쓸 수 없어
+#       원격 저장소명은 'AX-RnD' 로 매핑했다.
+#
+# 신규 PC 에서 받을 때:
+#   git clone https://github.com/greeme99/AX-Portal.git
+#   cd AX-Portal
+#   git submodule update --init --recursive
+# ============================================================
+
+[submodule "AX-Platform"]
+	path = AX-Platform
+	url = https://github.com/greeme99/AX-Platform.git
+	branch = main
+
+[submodule "AX-CRM"]
+	path = AX-CRM
+	url = https://github.com/greeme99/AX-CRM.git
+	branch = main
+
+[submodule "AX-PLM"]
+	path = AX-PLM
+	url = https://github.com/greeme99/AX-PLM.git
+	branch = main
+
+[submodule "AX-R&D"]
+	path = AX-R&D
+	url = https://github.com/greeme99/AX-RnD.git
+	branch = main
+
+[submodule "AX-PP_MRP"]
+	path = AX-PP_MRP
+	url = https://github.com/greeme99/AX-PP_MRP.git
+	branch = main
+
+[submodule "AX-SCM"]
+	path = AX-SCM
+	url = https://github.com/greeme99/AX-SCM.git
+	branch = main
+
+[submodule "AX-ERP"]
+	path = AX-ERP
+	url = https://github.com/greeme99/AX-ERP.git
+	branch = main
+
+[submodule "AX-MES"]
+	path = AX-MES
+	url = https://github.com/greeme99/AX-MES.git
+	branch = main
+
+[submodule "AX-QMS"]
+	path = AX-QMS
+	url = https://github.com/greeme99/AX-QMS.git
+	branch = main
+
+[submodule "AX-WMS"]
+	path = AX-WMS
+	url = https://github.com/greeme99/AX-WMS.git
+	branch = main
+
+[submodule "AX-EIS"]
+	path = AX-EIS
+	url = https://github.com/greeme99/AX-EIS.git
+	branch = main
+
+[submodule "Project_document"]
+	path = Project_document
+	url = https://github.com/greeme99/Project_document.git
+	branch = main

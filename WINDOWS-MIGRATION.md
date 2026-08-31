@@ -1,0 +1,284 @@
+# AX-Portal — macOS → Windows 이행 기록
+
+> 작성일: 2026-08-31 | 대상 PC: `laptop-mk` (Windows x64)
+> 이전 환경: macOS (Apple Silicon, `/Users/greeme/Claude/workspace`)
+> 현재 경로: `C:\Users\0208m\Downloads\Workspace\AX-Portal`
+
+---
+
+## Summary
+
+폴더 복사만으로는 이행이 완료되지 않는다. **Git 메타데이터·플랫폼 종속 바이너리·경로 하드코딩** 3가지가 모두 macOS 상태로 남아 있었다.
+본 문서는 발견된 이슈와 조치, 그리고 남은 수동 작업을 기록한다.
+
+---
+
+## 1. 발견된 이슈 (진단 결과)
+
+| # | 구분 | 증상 | 근본 원인 | 심각도 |
+|---|---|---|---|---|
+| 1 | Git | `git status` 에 약 200개 파일이 전부 `M`(수정됨)으로 표시 | `.git/config` 의 `core.filemode=true` 가 macOS에서 그대로 복사됨. Windows는 실행 비트(755)를 보존하지 못해 전부 `100755 → 100644` 모드 변경으로 인식 | **높음** |
+| 2 | Git | `LF will be replaced by CRLF` 경고 다발 | 시스템 전역 `core.autocrlf=true` (Git for Windows 기본값) + `.gitattributes` 부재 | **높음** |
+| 3 | Node | 전 모듈 실행 불가 | `node_modules` 가 **darwin-arm64** 네이티브 바이너리로 채워짐<br>`@tailwindcss/oxide-darwin-arm64`, `lightningcss-darwin-arm64`, `@esbuild/darwin-arm64`, `@img/sharp-darwin-arm64`, `libquery_engine-darwin-arm64.dylib.node` | **치명적** |
+| 4 | Python | `.venv` 실행 불가 | `pyvenv.cfg` 가 `/Users/greeme/.pyenv/versions/3.12.3` 을 가리킴. `bin/` 구조(Windows는 `Scripts/`) | **치명적** |
+| 5 | 스크립트 | `start-all-servers.sh` 동작 불가 | `WS="/Users/greeme/Claude/workspace"` 하드코딩, `lsof`, `nohup &`, `open -a "Google Chrome"`, `source .venv/bin/activate` 전부 macOS 전용 | **높음** |
+| 6 | 파일시스템 | `__MACOSX/` 삭제 불가 | Windows 260자 경로 제한(MAX_PATH). `LongPathsEnabled=0` | 중간 |
+| 7 | 파일시스템 | `.DS_Store` 340여 개 잔존 | macOS 압축/복사 잔재 | 낮음 |
+| 8 | Git | 12개 모듈이 **고아 서브모듈** | 부모 저장소는 gitlink(160000)로 기록하나 `.gitmodules` 파일이 없음 → 신규 clone 시 빈 폴더가 됨 | **높음** |
+| 9 | Git | 7개 모듈이 원격 저장소 없음 | AX-CRM, AX-PLM, AX-PP_MRP, AX-Platform, AX-QMS, AX-WMS, Project_document → **이 PC에만 존재** | **높음** |
+| 10 | Git | `AX-R&D` 의 origin 이 `AX-ERP.git` 을 가리킴 | 원격 설정 오류 | 중간 |
+
+---
+
+## 2. 조치 내역 (완료)
+
+### 2-1. Git 저장소 설정 교정
+
+```bash
+git config core.filemode false          # 실행비트 오탐 제거 (핵심)
+git config --unset core.precomposeunicode   # macOS 전용 NFD 정규화 설정 제거
+git config core.autocrlf false          # .gitattributes 로 개행을 통제하므로 비활성
+git config core.longpaths true          # 260자 초과 경로 지원
+git config core.quotepath false         # 한글 파일명 정상 표시
+git config --global --add safe.directory C:/Users/0208m/Downloads/Workspace/AX-Portal
+```
+
+**효과**: `git status` 변경 파일 약 200건 → 실제 변경분만 표시.
+
+### 2-2. `.gitattributes` 신규 생성
+
+저장소에는 항상 LF, 작업 트리에서만 플랫폼별 개행을 허용하는 정책.
+
+- `*.sh`, `Dockerfile`, `*.yml`, `.env*` → **LF 고정** (Docker/Linux 실행 보장)
+- `*.ps1`, `*.bat`, `*.cmd` → **CRLF 고정** (Windows 네이티브 실행 보장)
+- 바이너리(`*.dylib`, `*.node`, `*.pptx` 등) → 변환 금지
+
+> macOS PC로 다시 돌아가더라도 이 파일 덕분에 개행 충돌이 재발하지 않는다.
+
+### 2-3. `.gitignore` 보강
+
+`.venv/`, `__pycache__/`, `.turbo/` 등 플랫폼 종속 산출물과
+macOS 잔재(`.DS_Store`, `__MACOSX/`, `._*`) + Windows 잔재(`Thumbs.db`, `Desktop.ini`) 동시 차단.
+
+### 2-4. macOS 산출물 제거
+
+`.DS_Store` **340여 개** 삭제, `__MACOSX/` 삭제(robocopy 기법으로 MAX_PATH 우회),
+`node_modules`/`.venv`/`.next`/`__pycache__` **55개 트리** 삭제 — 실패 0건.
+
+### 2-5. Node 런타임 재구성
+
+전 워크스페이스를 Windows 네이티브 바이너리로 재설치.
+
+| 워크스페이스 | 패키지 매니저 | 결과 |
+|---|---|---|
+| AX-Platform/platform (17 projects) | pnpm 9.0.0 | 정상 |
+| AX-SCM (3 projects) | pnpm 11.7.0 | 정상 |
+| AX-R&D (4 projects) | pnpm 11.7.0 | 정상 (1회 재시도) |
+| AX-MES/mes-portal | npm | 정상 |
+| AX-MES/api | npm | 정상 |
+| AX-PP_MRP | npm | 정상 |
+| AX-ERP/prototype/frontend | npm | 정상 |
+
+**교체 확인된 네이티브 바이너리**
+
+| 이전 (macOS) | 이후 (Windows) |
+|---|---|
+| `@tailwindcss/oxide-darwin-arm64` | `@tailwindcss/oxide-win32-x64-msvc` |
+| `lightningcss-darwin-arm64` | `lightningcss-win32-x64-msvc` |
+| `libquery_engine-darwin-arm64.dylib.node` | `query_engine-windows.dll.node` |
+| `@img/sharp-darwin-arm64` | `@img/sharp-win32-x64` |
+
+### 2-6. 이행 중 발견·수정한 부수 이슈
+
+| 이슈 | 조치 |
+|---|---|
+| Corepack 이 `packageManager` 핀 다운로드 시 대화형 확인을 띄워 비대화형 설치 실패 | `COREPACK_ENABLE_DOWNLOAD_PROMPT=0` 환경변수 설정 (`setup-windows.ps1` 내장) |
+| `pnpm-workspace.yaml` 의 `allowBuilds` 값이 `"set this to true or false"` **플레이스홀더**로 방치 → pnpm 11 이 sharp·esbuild·prisma 빌드 스크립트를 전부 무시 | AX-SCM / AX-Platform 의 `allowBuilds` 를 실제 boolean 으로 확정 (`.bak` 백업 보관) |
+| `npx prisma generate` 가 전역 prisma 8.x-rc 를 끌어와 `CLI.UNKNOWN_COMMAND` | 워크스페이스 로컬 바이너리(`pnpm exec` / `npm exec`)로 변경 |
+| pnpm 심볼릭 링크 생성 중 `ERR_PNPM_EBUSY` | 재시도로 해소. 반복 시 실시간 검사 예외 등록 또는 `--node-linker=hoisted` 권장 |
+
+### 2-7. Windows 전용 스크립트 신규 작성 (`scripts-win/`)
+
+| 스크립트 | 용도 |
+|---|---|
+| `purge-mac-artifacts.ps1` | macOS 산출물 일괄 제거 (`-WhatIf` 미리보기 지원) |
+| `setup-windows.ps1` | 툴체인 점검 → Node 의존성 설치 → Prisma 재생성 → Python venv 재생성 |
+| `start-all-servers.ps1` | 전체 서버 기동 (`-Only MES,PLM`, `-NoBrowser` 옵션) |
+| `stop-all-servers.ps1` | 지정 포트 점유 프로세스만 선별 종료 |
+| `verify-windows.ps1` | 이행 검증 (darwin 잔재·네이티브 바이너리·Git 설정) |
+
+> 기존 `.sh` 스크립트는 **삭제하지 않았다**. macOS PC로 복귀하거나 WSL/Docker 에서 계속 사용할 수 있다.
+
+---
+
+## 3. 검증 결과 (2026-08-31)
+
+| 항목 | 결과 |
+|---|---|
+| darwin 네이티브 잔재 | 없음 (harness_backup 의 macOS 백업은 의도된 것으로 제외) |
+| `.DS_Store` / `__MACOSX` | 없음 |
+| Windows 네이티브 바이너리 | 정상 (oxide / lightningcss / prisma engine) |
+| Node 워크스페이스 7종 | 전부 설치 완료 |
+| Python venv 2종 | 전부 재생성 완료 (cp312-win_amd64 휠) |
+| Git 설정 | filemode=false, autocrlf=false, longpaths=true, .gitattributes 존재 |
+| **서버 기동** | **10/10 포트 LISTEN 확인** |
+
+기동 확인: MES 3000, PLM 3001, WMS 3002, CRM 3003, QMS 3004, PP/MRP 3006, R&D 3007, SCM 3009, EIS 3010, ERP 8000
+
+> 최초 실행에서 R&D(3007)만 실패했다. 원인은 `pnpm run dev -- -p 3007` 의 `--` 구분자 —
+> pnpm 은 npm 과 달리 `--` 가 필요 없고, 붙이면 Next.js 가 뒤 인자를 프로젝트 디렉터리로 오인한다. 제거 후 정상.
+
+---
+
+## 4. 남은 수동 작업 (사용자 확인 필요)
+
+### 4-1. [권장] Windows 긴 경로 지원 활성화
+
+pnpm 은 `node_modules/.pnpm/<pkg>@<ver>/node_modules/...` 구조라 260자를 쉽게 넘는다.
+현재 `LongPathsEnabled=0`. 이번 설치는 통과했으나 의존성이 늘면 실패할 수 있다.
+
+**관리자 PowerShell** 에서 실행 후 재부팅:
+
+```powershell
+New-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem" -Name LongPathsEnabled -Value 1 -PropertyType DWORD -Force
+```
+
+### 4-2. [중요] 고아 서브모듈 및 원격 저장소 정비
+
+12개 모듈이 gitlink 로 기록되어 있으나 `.gitmodules` 가 없다.
+이 PC 에서는 폴더가 있어 개발에 지장이 없지만, **신규 clone 시 빈 폴더가 된다.**
+
+| 모듈 | origin |
+|---|---|
+| AX-EIS | `github.com/greeme99/AX-EIS.git` |
+| AX-ERP | `github.com/greeme99/AX-ERP.git` |
+| AX-MES | `github.com/greeme99/AX-MES.git` |
+| AX-SCM | `github.com/greeme99/AX-SCM.git` |
+| **AX-R&D** | `github.com/greeme99/AX-ERP.git` ← **잘못된 원격** |
+| AX-CRM / AX-PLM / AX-PP_MRP / AX-Platform / AX-QMS / AX-WMS / Project_document | **원격 없음 — 이 PC 에만 존재** |
+
+**조치 필요**
+1. `AX-R&D` 의 origin 교정
+2. 원격 없는 7개 모듈의 GitHub 저장소 생성 후 push (**현재 백업본 없음 — 디스크 장애 시 유실**)
+3. 확정 후 `.gitmodules` 생성 및 커밋
+
+### 4-3. [선택] 실시간 검사 예외 등록
+
+`ERR_PNPM_EBUSY` 재발 시 Windows 보안 실시간 검사에서
+`C:\Users\0208m\Downloads\Workspace\AX-Portal` 을 예외 등록하면 설치 속도도 개선된다.
+
+### 4-4. [참고] 리소스
+
+10개 동시 기동은 노트북 부하가 크다. 필요한 모듈만 선택 기동을 권장한다.
+
+---
+
+## 5. 이제부터의 작업 절차 (Windows)
+
+```powershell
+# 서버 기동 / 상태확인 / 중지
+powershell -ExecutionPolicy Bypass -File scripts-win\start-all-servers.ps1
+powershell -ExecutionPolicy Bypass -File scripts-win\healthcheck.ps1
+powershell -ExecutionPolicy Bypass -File scripts-win\stop-all-servers.ps1
+
+# 일부만 기동
+powershell -ExecutionPolicy Bypass -File scripts-win\start-all-servers.ps1 -Only MES,PLM -NoBrowser
+
+# 환경이 깨졌을 때: 초기화 후 재구성
+powershell -ExecutionPolicy Bypass -File scripts-win\purge-mac-artifacts.ps1 -WhatIf
+powershell -ExecutionPolicy Bypass -File scripts-win\purge-mac-artifacts.ps1
+powershell -ExecutionPolicy Bypass -File scripts-win\setup-windows.ps1
+powershell -ExecutionPolicy Bypass -File scripts-win\verify-windows.ps1
+```
+
+> PowerShell 콘솔에 한글이 깨져 보이면 `chcp 65001` 실행 후 재시도한다.
+> 스크립트 파일은 UTF-8 BOM 으로 저장되어 있어 내용 자체는 정상이다.
+
+---
+
+## 6. Git 저장소 정비 (2026-08-31, 2차 작업)
+
+### 6-1. 서브모듈 원격 저장소 확정
+
+12개 모듈 전부를 **Private** 저장소로 확정하고 `.gitmodules` 를 신규 작성했다.
+
+| 모듈 | 원격 저장소 | 이번 작업 |
+|---|---|---|
+| AX-CRM | `greeme99/AX-CRM` | 신규 생성 + push |
+| AX-PLM | `greeme99/AX-PLM` | 신규 생성 + push (아래 6-3 참고) |
+| AX-PP_MRP | `greeme99/AX-PP_MRP` | 신규 생성 + push |
+| AX-Platform | `greeme99/AX-Platform` | 신규 생성 + push |
+| AX-QMS | `greeme99/AX-QMS` | 신규 생성 + push |
+| AX-WMS | `greeme99/AX-WMS` | 신규 생성 + push |
+| Project_document | `greeme99/Project_document` | 신규 생성 + push |
+| AX-R&D | `greeme99/AX-RnD` | **origin 교정** + 신규 생성 + push |
+| AX-EIS | `greeme99/AX-EIS` | 기존 저장소에 push |
+| AX-ERP | `greeme99/AX-ERP` | 기존 저장소에 push |
+| AX-SCM | `greeme99/AX-SCM` | 기존 저장소에 push |
+| AX-MES | `greeme99/AX-MES` | **보류 — 6-4 참고** |
+
+> 폴더명 `AX-R&D` 의 `&` 는 GitHub 저장소명에 쓸 수 없어 원격명은 `AX-RnD` 로 매핑했다.
+> `AX-R&D` 의 origin 이 `AX-ERP.git` 을 가리키고 있었다 — 그대로 push 했다면 R&D 코드가 ERP 저장소를 오염시킬 뻔했다.
+
+### 6-2. 미커밋 작업 커밋
+
+macOS 에서 작업 후 커밋되지 않은 변경분을 모듈별로 커밋했다 (AX-SCM 66, AX-Platform 41, AX-MES 54, AX-R&D 40, AX-EIS 29, AX-ERP 3782, AX-PP_MRP 3, AX-CRM 6, Project_document 1 파일).
+
+**AX-ERP 의 3,782건 중 3,694건은 macOS `.venv` 삭제분이다.** AX-ERP 의 `.gitignore` 에
+`.DS_Store` 한 줄만 있어 가상환경 전체가 저장소에 커밋되어 있었다. `.gitignore` 를 보강해
+플랫폼 종속 산출물의 추적을 끊었다 (신규 파일 3,286건 → 33건).
+
+> `prototype/app/erp.db` 는 이미 추적 중이라 `.gitignore` 규칙의 영향을 받지 않는다.
+> 추적을 끊으려면 `git rm --cached prototype/app/erp.db` 를 별도로 실행해야 한다.
+
+### 6-3. 구 AX-PLM 저장소 처리
+
+`greeme99/AX-PLM` 이 이미 존재했고 다음 문제가 있었다.
+
+- **Public** 상태로 GitHub Pages(`greeme99.github.io/AX-PLM`) 공개 배포 중 — 내부 개발문서·참조문서·과제리스트(xlsx)가 노출
+- 내용물이 PLM 이 아니라 **R&D 포털 스캐폴드** (저장소명 오배정)
+- 로컬 AX-PLM(22커밋)과 **공통 조상이 전혀 없음**
+
+조치: Pages 비활성화 → Private 전환 → `AX-RnD-legacy-scaffold` 로 개명(이력 보존) →
+새 `AX-PLM`(Private) 생성 후 로컬 이력 push. **강제 푸시는 하지 않았다.**
+
+### 6-4. AX-MES — 수동 병합 필요 (미완)
+
+AX-MES 는 원격에 로컬에 없는 커밋 3건이 있어 **아직 push 하지 못했다.**
+
+```
+원격에만 있음 (3):
+  8c87b5e fix(mes-portal): Vercel 데모 배포 빌드 실패 및 메뉴 404 해결
+  5f04e43 fix: add safe try-catch fallback for optional @ax/design-system module
+  00c2956 feat: AX-MES 개발 진척 사항 업데이트 (PLM 연동 모듈, 대시보드 UI, SSO 및 인증 가드 개선)
+로컬에만 있음 (1):
+  9371b5b chore: macOS 작업분 커밋 및 Windows 이행 정리
+```
+
+병합을 시도했으나 **충돌 18건**이 발생해 `git merge --abort` 로 원상 복구했다.
+어느 쪽 구현이 옳은지는 사람이 판단해야 한다.
+
+| 충돌 유형 | 파일 |
+|---|---|
+| **실제 소스 (판단 필요)** | `mes-portal/src/lib/auth.ts`, `mes-portal/package.json`, `mes-portal/tailwind.config.ts` |
+| 하네스 설정 (양쪽 동시 추가) | `.claude/**` 14건, `CLAUDE.local.md.example` |
+
+**양쪽 작업 모두 안전하게 보존되어 있다** — 로컬은 커밋 완료, 원격은 GitHub 에 존재. 유실 위험은 없다.
+
+재개 방법:
+
+```powershell
+cd AX-MES
+git merge origin/main        # 충돌 재현
+# 소스 3건을 판단해 해결한 뒤
+git add -A; git commit; git push origin main
+```
+
+> 하네스 설정 14건은 대개 원격(최신) 쪽을 택하면 된다: `git checkout --theirs .claude/`
+
+### 6-5. 부모 저장소에서 제거된 항목
+
+- `AX-Portal_Handoff.zip` — 이행용 아카이브, 역할 종료 (`*.zip` gitignore 처리)
+- `harness_backup/global_codex/computer-use/Codex Computer Use.app/**` — macOS 전용 앱 번들.
+  코드서명(`_CodeSignature`)과 260자 초과 경로 때문에 Windows 복사 과정에서 이미 유실되었다.
+  **사용자 작업물이 아니라 재설치 가능한 프로그램**이며, macOS 원본 PC 에는 그대로 남아 있다.

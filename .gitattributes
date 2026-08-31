@@ -1,0 +1,50 @@
+# ============================================================
+# AX-Portal 크로스플랫폼 개행 정책 (macOS / Windows 혼용 대응)
+# 2026-08-31 Windows 이행 시 추가
+# ------------------------------------------------------------
+# 원칙: 저장소(repo) 안에는 항상 LF로 저장한다.
+#       작업 트리(working tree)에서만 플랫폼별 개행을 허용한다.
+# ============================================================
+
+# 기본: Git이 텍스트/바이너리를 자동 판별하고, repo에는 LF로 정규화
+* text=auto eol=lf
+
+# --- 반드시 LF 유지 (Linux/macOS 실행 및 Docker 빌드용) ---
+*.sh        text eol=lf
+*.bash      text eol=lf
+Dockerfile  text eol=lf
+*.dockerfile text eol=lf
+.env*       text eol=lf
+*.yml       text eol=lf
+*.yaml      text eol=lf
+
+# --- 반드시 CRLF 유지 (Windows 네이티브 실행용) ---
+*.ps1       text eol=crlf
+*.psm1      text eol=crlf
+*.bat       text eol=crlf
+*.cmd       text eol=crlf
+
+# --- 바이너리: 개행 변환 및 diff 금지 ---
+*.png       binary
+*.jpg       binary
+*.jpeg      binary
+*.gif       binary
+*.ico       binary
+*.pdf       binary
+*.zip       binary
+*.gz        binary
+*.woff      binary
+*.woff2     binary
+*.ttf       binary
+*.otf       binary
+*.dylib     binary
+*.so        binary
+*.dll       binary
+*.node      binary
+*.pptx      binary
+*.xlsx      binary
+*.docx      binary
+
+# --- 락파일: 충돌 시 diff 노이즈 최소화 ---
+package-lock.json   -diff linguist-generated
+pnpm-lock.yaml      -diff linguist-generated
