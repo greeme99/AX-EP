@@ -1,145 +1,240 @@
-<svg viewBox="0 0 1220 900" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="d1t d1d" font-family="var(--font-sans, sans-serif)" style="">
-<title id="d1t" style="fill:rgb(0, 0, 0);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto">AX Enterprise Portal E2E 연계 구성도</title>
-<desc id="d1d" style="fill:rgb(0, 0, 0);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto">Enterprise Portal과 SSO 아래 9개 업무 시스템이 CloudEvents 이벤트 백본, MDM 마스터, API 게이트웨이, Postgres를 통해 Design-to-Serve E2E 프로세스로 연결된 구조도.</desc>
+<svg viewBox="0 0 1220 850" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="d1t d1d" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<title id="d1t">AX Enterprise Portal (AX-EP) E2E 연계 구성도</title>
+<desc id="d1d">Enterprise Portal(:3010)과 Keycloak SSO(:8081) 아래 11개 기간 업무 시스템(HRP 포함), System Management 2대 관제탑(AX-IMP, AX-AMP), AX-EIS 경영정보관제가 CloudEvents 이벤트 백본, MDM 마스터, API 게이트웨이, PostgreSQL을 통해 E2E 프로세스로 연결된 통합 아키텍처 다이어그램.</desc>
 
 <defs>
-  <marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="var(--text-accent,#534AB7)"/></marker>
-  <marker id="ahs" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="var(--border-strong,#7f77dd)"/></marker>
-<mask id="imagine-text-gaps-yq9905" maskUnits="userSpaceOnUse"><rect x="0" y="0" width="1220" height="900" fill="white"/><rect x="26" y="21.417390823364258" width="159.55807495117188" height="17.606210708618164" fill="black" rx="2"/><rect x="425.6088562011719" y="54.39379119873047" width="198.7822265625" height="21.385713577270508" fill="black" rx="2"/><rect x="470.7621154785156" y="78.17329406738281" width="108.4757308959961" height="16.85031032562256" fill="black" rx="2"/><rect x="786.1085205078125" y="55.90559005737305" width="87.78295135498047" height="19.11801242828369" fill="black" rx="2"/><rect x="780.4747314453125" y="78.17329406738281" width="99.05059051513672" height="16.85031032562256" fill="black" rx="2"/><rect x="531" y="120.17329406738281" width="220.57342529296875" height="16.85031032562256" fill="black" rx="2"/><rect x="26" y="169.41738891601562" width="128.5307159423828" height="17.606210708618164" fill="black" rx="2"/><rect x="91.91747283935547" y="184.41738891601562" width="56.165042877197266" height="17.606210708618164" fill="black" rx="2"/><rect x="308.9508972167969" y="184.41738891601562" width="42.09820556640625" height="17.606210708618164" fill="black" rx="2"/><rect x="505.5022888183594" y="184.41738891601562" width="108.99540710449219" height="17.606210708618164" fill="black" rx="2"/><rect x="757.4057006835938" y="184.41738891601562" width="65.18860626220703" height="17.606210708618164" fill="black" rx="2"/><rect x="928.6142578125" y="184.41738891601562" width="42.771427154541016" height="17.606210708618164" fill="black" rx="2"/><rect x="1085.3072509765625" y="184.41738891601562" width="49.38555908203125" height="17.606210708618164" fill="black" rx="2"/><rect x="26" y="237.41737365722656" width="154.42031860351562" height="17.606210708618164" fill="black" rx="2"/><rect x="75.56111145019531" y="283.90557861328125" width="36.87776565551758" height="19.11801242828369" fill="black" rx="2"/><rect x="58.080909729003906" y="304.17327880859375" width="71.83816909790039" height="16.85031032562256" fill="black" rx="2"/><rect x="77.46858215332031" y="320.1733093261719" width="33.06282997131348" height="16.85031032562256" fill="black" rx="2"/><rect x="221.5611114501953" y="283.90557861328125" width="36.87776565551758" height="19.11801242828369" fill="black" rx="2"/><rect x="209.27182006835938" y="304.17327880859375" width="61.45634841918945" height="16.85031032562256" fill="black" rx="2"/><rect x="223.4685821533203" y="320.1733093261719" width="33.06282997131348" height="16.85031032562256" fill="black" rx="2"/><rect x="354.5690612792969" y="283.90557861328125" width="62.86185073852539" height="19.11801242828369" fill="black" rx="2"/><rect x="358.0001220703125" y="304.17327880859375" width="55.999691009521484" height="16.85031032562256" fill="black" rx="2"/><rect x="369.46856689453125" y="320.1733093261719" width="33.06282997131348" height="16.85031032562256" fill="black" rx="2"/><rect x="513.9154052734375" y="283.90557861328125" width="36.16910934448242" height="19.11801242828369" fill="black" rx="2"/><rect x="493.65966796875" y="304.17327880859375" width="76.68065643310547" height="16.85031032562256" fill="black" rx="2"/><rect x="515.4685668945312" y="320.1733093261719" width="33.06282997131348" height="16.85031032562256" fill="black" rx="2"/><rect x="659.2008666992188" y="283.90557861328125" width="37.59823417663574" height="19.11801242828369" fill="black" rx="2"/><rect x="645.1517333984375" y="304.17327880859375" width="65.69647598266602" height="16.85031032562256" fill="black" rx="2"/><rect x="661.4685668945312" y="320.1733093261719" width="33.06282997131348" height="16.85031032562256" fill="black" rx="2"/><rect x="803.7540283203125" y="283.90557861328125" width="40.49191665649414" height="19.11801242828369" fill="black" rx="2"/><rect x="791.1517333984375" y="304.17327880859375" width="65.69647598266602" height="16.85031032562256" fill="black" rx="2"/><rect x="807.4685668945312" y="320.1733093261719" width="33.06282997131348" height="16.85031032562256" fill="black" rx="2"/><rect x="953.0020141601562" y="283.90557861328125" width="33.99589538574219" height="19.11801242828369" fill="black" rx="2"/><rect x="930.28369140625" y="304.17327880859375" width="79.43260955810547" height="16.85031032562256" fill="black" rx="2"/><rect x="953.4685668945312" y="320.1733093261719" width="33.06282997131348" height="16.85031032562256" fill="black" rx="2"/><rect x="1096.4803466796875" y="283.90557861328125" width="39.03916931152344" height="19.11801242828369" fill="black" rx="2"/><rect x="1083.1517333984375" y="304.17327880859375" width="65.69647598266602" height="16.85031032562256" fill="black" rx="2"/><rect x="1099.468505859375" y="320.1733093261719" width="33.06282997131348" height="16.85031032562256" fill="black" rx="2"/><rect x="1081.1439208984375" y="370.90557861328125" width="69.71220016479492" height="19.117989540100098" fill="black" rx="2"/><rect x="1074.5770263671875" y="392.17327880859375" width="82.8459701538086" height="16.85031032562256" fill="black" rx="2"/><rect x="253.2620849609375" y="220.92918395996094" width="93.47582244873047" height="15.338509559631348" fill="black" rx="2"/><rect x="273.9175720214844" y="238.92918395996094" width="80.16488647460938" height="15.338509559631348" fill="black" rx="2"/><rect x="418.309326171875" y="238.92918395996094" width="87.38137817382812" height="15.338509559631348" fill="black" rx="2"/><rect x="566.6203002929688" y="238.92918395996094" width="78.75938415527344" height="15.338509559631348" fill="black" rx="2"/><rect x="842.427490234375" y="374.92919921875" width="105.1450424194336" height="15.338532447814941" fill="black" rx="2"/><rect x="458.4000549316406" y="380.9291687011719" width="143.1999053955078" height="15.338509559631348" fill="black" rx="2"/><rect x="1010.6988525390625" y="286.92919921875" width="26.60224151611328" height="15.338509559631348" fill="black" rx="2"/><rect x="26" y="457.4173889160156" width="159.65255737304688" height="17.606210708618164" fill="black" rx="2"/><rect x="98.6027603149414" y="509.9056091308594" width="132.79447174072266" height="19.11801242828369" fill="black" rx="2"/><rect x="89.8331298828125" y="532.1732788085938" width="150.33372497558594" height="16.85031032562256" fill="black" rx="2"/><rect x="400.7740478515625" y="505.9055480957031" width="138.45191955566406" height="19.11801242828369" fill="black" rx="2"/><rect x="381.26824951171875" y="526.1732788085938" width="177.46347045898438" height="16.85031032562256" fill="black" rx="2"/><rect x="453.46856689453125" y="543.1732788085938" width="33.06282997131348" height="16.85031032562256" fill="black" rx="2"/><rect x="702.1636962890625" y="509.9056091308594" width="125.67247009277344" height="19.11801242828369" fill="black" rx="2"/><rect x="702.116455078125" y="532.1732788085938" width="125.76695251464844" height="16.85031032562256" fill="black" rx="2"/><rect x="988.6065673828125" y="509.9056091308594" width="112.7867202758789" height="19.11801242828369" fill="black" rx="2"/><rect x="994.2699584960938" y="532.1732788085938" width="101.46002197265625" height="16.85031032562256" fill="black" rx="2"/><rect x="236" y="452.17327880859375" width="162.5462646484375" height="16.85031032562256" fill="black" rx="2"/><rect x="636" y="440.92919921875" width="188.9673309326172" height="15.338509559631348" fill="black" rx="2"/><rect x="-4" y="-12.582609176635742" width="33.417158126831055" height="17.606210708618164" fill="black" rx="2"/><rect x="38" y="10.17329216003418" width="213.35693359375" height="16.85031032562256" fill="black" rx="2"/><rect x="397.9999694824219" y="10.17329216003418" width="226.07733154296875" height="16.85031032562256" fill="black" rx="2"/><rect x="794" y="10.17329216003418" width="147.1920166015625" height="16.85031032562256" fill="black" rx="2"/></mask></defs>
+  <marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#184f95"/></marker>
+  <marker id="ahs" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#7f77dd"/></marker>
+  <marker id="ah-imp" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#7c3aed"/></marker>
+  <marker id="ah-amp" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#059669"/></marker>
+  <marker id="ah-hrp" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#0284c7"/></marker>
+</defs>
 
+<rect x="0" y="0" width="1220" height="850" fill="#ffffff"/>
 
-<text x="30" y="34" style="fill:rgb(137, 135, 129);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:12px;font-weight:700;text-anchor:start;dominant-baseline:auto">EXPERIENCE · 단일 진입</text>
-<rect x="360" y="44" width="330" height="60" rx="8" style="fill:rgb(255, 255, 255);stroke:rgb(24, 79, 149);color:rgb(11, 11, 11);stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<text x="525" y="70" text-anchor="middle" style="fill:rgb(11, 11, 11);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:15px;font-weight:700;text-anchor:middle;dominant-baseline:auto">Enterprise Portal · All-in-One</text>
-<text x="525" y="90" text-anchor="middle" style="fill:rgb(82, 81, 78);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:ui-monospace, monospace;font-size:11px;font-weight:400;text-anchor:middle;dominant-baseline:auto">:3010  카드 내비 · KPI</text>
-<rect x="720" y="44" width="220" height="60" rx="8" style="fill:rgb(255, 255, 255);stroke:rgb(24, 79, 149);color:rgb(11, 11, 11);stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<text x="830" y="70" text-anchor="middle" style="fill:rgb(11, 11, 11);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:auto">Keycloak SSO</text>
-<text x="830" y="90" text-anchor="middle" style="fill:rgb(82, 81, 78);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:ui-monospace, monospace;font-size:11px;font-weight:400;text-anchor:middle;dominant-baseline:auto">:8081  OIDC · PKCE</text>
-<path d="M690,74 L718,74" marker-end="url(#ahs)" style="fill:none;stroke:color(srgb 0.0431373 0.0431373 0.0431373 / 0.2);color:rgb(11, 11, 11);stroke-width:1.4px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<path d="M525,104 L525,150" marker-end="url(#ahs)" style="fill:none;stroke:color(srgb 0.0431373 0.0431373 0.0431373 / 0.2);color:rgb(11, 11, 11);stroke-width:1.4px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<text x="535" y="132" style="fill:rgb(82, 81, 78);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:11px;font-weight:400;text-anchor:start;dominant-baseline:auto">1회 로그인 → 무입력 진입 (openid+azp 검증)</text>
+<!-- 1. EXPERIENCE · 단일 진입 & 통합 인증 -->
+<text x="30" y="28" fill="#898781" font-size="12" font-weight="700">EXPERIENCE · 단일 진입 &amp; 통합 인증</text>
+<rect x="330" y="38" width="360" height="56" rx="8" fill="#ffffff" stroke="#184f95" stroke-width="1.8"/>
+<text x="510" y="62" text-anchor="middle" fill="#0b0b0b" font-size="14.5" font-weight="700">AX-EP · Enterprise Portal All-in-One</text>
+<text x="510" y="80" text-anchor="middle" fill="#52514e" font-family="ui-monospace, Consolas, monospace" font-size="10.5">:3010  통합 카드 내비 · KPI · 관리/연계</text>
 
+<rect x="720" y="38" width="220" height="56" rx="8" fill="#ffffff" stroke="#184f95" stroke-width="1.8"/>
+<text x="830" y="62" text-anchor="middle" fill="#0b0b0b" font-size="13" font-weight="700">Keycloak SSO</text>
+<text x="830" y="80" text-anchor="middle" fill="#52514e" font-family="ui-monospace, Consolas, monospace" font-size="10.5">:8081  OIDC · PKCE (ax-enterprise)</text>
 
-<text x="30" y="182" style="fill:rgb(137, 135, 129);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:12px;font-weight:700;text-anchor:start;dominant-baseline:auto">E2E 프로세스 스파인</text>
-<path d="M40,205 L1180,205" marker-end="url(#ah)" style="fill:none;stroke:rgb(24, 79, 149);color:rgb(11, 11, 11);stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<g text-anchor="middle" style="fill:rgb(0, 0, 0);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:middle;dominant-baseline:auto">
-  <text x="120" y="197" style="fill:rgb(24, 79, 149);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:12px;font-weight:700;text-anchor:middle;dominant-baseline:auto">DESIGN</text>
-  <text x="330" y="197" style="fill:rgb(24, 79, 149);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:12px;font-weight:700;text-anchor:middle;dominant-baseline:auto">PLAN</text>
-  <text x="560" y="197" style="fill:rgb(24, 79, 149);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:12px;font-weight:700;text-anchor:middle;dominant-baseline:auto">SOURCE · MAKE</text>
-  <text x="790" y="197" style="fill:rgb(24, 79, 149);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:12px;font-weight:700;text-anchor:middle;dominant-baseline:auto">DELIVER</text>
-  <text x="950" y="197" style="fill:rgb(24, 79, 149);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:12px;font-weight:700;text-anchor:middle;dominant-baseline:auto">CASH</text>
-  <text x="1110" y="197" style="fill:rgb(24, 79, 149);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:12px;font-weight:700;text-anchor:middle;dominant-baseline:auto">SERVE</text>
+<path d="M690,66 L718,66" marker-end="url(#ahs)" fill="none" stroke="rgba(11,11,11,0.25)" stroke-width="1.4"/>
+<path d="M510,94 L510,118" marker-end="url(#ahs)" fill="none" stroke="rgba(11,11,11,0.25)" stroke-width="1.4"/>
+<text x="520" y="112" fill="#52514e" font-size="10.5">1회 로그인 → 13개 Web 무입력 진입 (openid + azp + ax-claims 검증)</text>
+
+<!-- 2. E2E PROCESS SPINE -->
+<text x="30" y="138" fill="#898781" font-size="12" font-weight="700">E2E PROCESS SPINE · 엔터프라이즈 업무 가치사슬</text>
+<path d="M30,156 L1190,156" marker-end="url(#ah)" fill="none" stroke="#184f95" stroke-width="2.2"/>
+<g text-anchor="middle" fill="#184f95" font-size="11" font-weight="700">
+  <text x="117" y="150">DESIGN</text>
+  <text x="325" y="150">PLAN</text>
+  <text x="522" y="150">MAKE</text>
+  <text x="719" y="150">QUALITY</text>
+  <text x="916" y="150">DELIVER &amp; HR</text>
+  <text x="1102" y="150">CASH · SERVE · EIS</text>
 </g>
 
+<!-- 3. BUSINESS SYSTEMS (11개 기간 업무 시스템) -->
+<text x="30" y="184" fill="#898781" font-size="12" font-weight="700">BUSINESS SYSTEMS · 11개 기간 업무 시스템</text>
 
-<text x="30" y="250" style="fill:rgb(137, 135, 129);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:12px;font-weight:700;text-anchor:start;dominant-baseline:auto">BUSINESS SYSTEMS · 9</text>
+<!-- Row 1: R&D, PLM, SCM, PP/MRP, MES, QMS (6 Cards, w=175, gap=22) -->
+<g>
+  <!-- 1. R&D Hub -->
+  <rect x="30" y="196" width="175" height="66" rx="8" fill="#fcfcfb" stroke="rgba(11,11,11,0.2)" stroke-width="1.5"/>
+  <text x="117" y="218" text-anchor="middle" fill="#0b0b0b" font-size="12.5" font-weight="700">R&amp;D Hub</text>
+  <text x="117" y="235" text-anchor="middle" fill="#52514e" font-size="10">연구개발·프로젝트</text>
+  <text x="117" y="250" text-anchor="middle" fill="#52514e" font-family="ui-monospace, Consolas, monospace" font-size="10">:3007 / api :4080</text>
 
-<g style="fill:rgb(0, 0, 0);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto">
-  <rect x="30" y="268" width="128" height="74" rx="8" style="fill:rgb(252, 252, 251);stroke:color(srgb 0.0431373 0.0431373 0.0431373 / 0.2);color:rgb(11, 11, 11);stroke-width:1.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-  <text x="94" y="298" text-anchor="middle" style="fill:rgb(11, 11, 11);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:auto">PLM</text>
-  <text x="94" y="316" text-anchor="middle" font-size="10" style="fill:rgb(82, 81, 78);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:11px;font-weight:400;text-anchor:middle;dominant-baseline:auto">설계·Revision</text>
-  <text x="94" y="332" text-anchor="middle" style="fill:rgb(82, 81, 78);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:ui-monospace, monospace;font-size:11px;font-weight:400;text-anchor:middle;dominant-baseline:auto">:4040</text>
+  <!-- 2. PLM -->
+  <rect x="227" y="196" width="175" height="66" rx="8" fill="#fcfcfb" stroke="rgba(11,11,11,0.2)" stroke-width="1.5"/>
+  <text x="314" y="218" text-anchor="middle" fill="#0b0b0b" font-size="12.5" font-weight="700">PLM</text>
+  <text x="314" y="235" text-anchor="middle" fill="#52514e" font-size="10">설계·Revision·EBOM</text>
+  <text x="314" y="250" text-anchor="middle" fill="#52514e" font-family="ui-monospace, Consolas, monospace" font-size="10">:3001 / api :4040</text>
 
-  <rect x="176" y="268" width="128" height="74" rx="8" style="fill:rgb(252, 252, 251);stroke:color(srgb 0.0431373 0.0431373 0.0431373 / 0.2);color:rgb(11, 11, 11);stroke-width:1.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-  <text x="240" y="298" text-anchor="middle" style="fill:rgb(11, 11, 11);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:auto">SCM</text>
-  <text x="240" y="316" text-anchor="middle" font-size="10" style="fill:rgb(82, 81, 78);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:11px;font-weight:400;text-anchor:middle;dominant-baseline:auto">S&amp;OP·수급</text>
-  <text x="240" y="332" text-anchor="middle" style="fill:rgb(82, 81, 78);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:ui-monospace, monospace;font-size:11px;font-weight:400;text-anchor:middle;dominant-baseline:auto">:4090</text>
+  <!-- 3. SCM -->
+  <rect x="424" y="196" width="175" height="66" rx="8" fill="#fcfcfb" stroke="rgba(11,11,11,0.2)" stroke-width="1.5"/>
+  <text x="511" y="218" text-anchor="middle" fill="#0b0b0b" font-size="12.5" font-weight="700">SCM</text>
+  <text x="511" y="235" text-anchor="middle" fill="#52514e" font-size="10">S&amp;OP·수급·조달</text>
+  <text x="511" y="250" text-anchor="middle" fill="#52514e" font-family="ui-monospace, Consolas, monospace" font-size="10">:3009 / api :4090</text>
 
-  <rect x="322" y="268" width="128" height="74" rx="8" style="fill:rgb(252, 252, 251);stroke:color(srgb 0.0431373 0.0431373 0.0431373 / 0.2);color:rgb(11, 11, 11);stroke-width:1.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-  <text x="386" y="298" text-anchor="middle" style="fill:rgb(11, 11, 11);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:auto">PP / MRP</text>
-  <text x="386" y="316" text-anchor="middle" font-size="10" style="fill:rgb(82, 81, 78);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:11px;font-weight:400;text-anchor:middle;dominant-baseline:auto">MPS·MRP</text>
-  <text x="386" y="332" text-anchor="middle" style="fill:rgb(82, 81, 78);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:ui-monospace, monospace;font-size:11px;font-weight:400;text-anchor:middle;dominant-baseline:auto">:3006</text>
+  <!-- 4. PP/MRP -->
+  <rect x="621" y="196" width="175" height="66" rx="8" fill="#fcfcfb" stroke="rgba(11,11,11,0.2)" stroke-width="1.5"/>
+  <text x="708" y="218" text-anchor="middle" fill="#0b0b0b" font-size="12.5" font-weight="700">PP / MRP</text>
+  <text x="708" y="235" text-anchor="middle" fill="#52514e" font-size="10">생산계획·MPS·소요량</text>
+  <text x="708" y="250" text-anchor="middle" fill="#52514e" font-family="ui-monospace, Consolas, monospace" font-size="10">:3006</text>
 
-  <rect x="468" y="268" width="128" height="74" rx="8" style="fill:rgb(252, 252, 251);stroke:color(srgb 0.0431373 0.0431373 0.0431373 / 0.2);color:rgb(11, 11, 11);stroke-width:1.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-  <text x="532" y="298" text-anchor="middle" style="fill:rgb(11, 11, 11);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:auto">MES</text>
-  <text x="532" y="316" text-anchor="middle" font-size="10" style="fill:rgb(82, 81, 78);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:11px;font-weight:400;text-anchor:middle;dominant-baseline:auto">작업지시·실적</text>
-  <text x="532" y="332" text-anchor="middle" style="fill:rgb(82, 81, 78);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:ui-monospace, monospace;font-size:11px;font-weight:400;text-anchor:middle;dominant-baseline:auto">:4000</text>
+  <!-- 5. MES -->
+  <rect x="818" y="196" width="175" height="66" rx="8" fill="#fcfcfb" stroke="rgba(11,11,11,0.2)" stroke-width="1.5"/>
+  <text x="905" y="218" text-anchor="middle" fill="#0b0b0b" font-size="12.5" font-weight="700">MES</text>
+  <text x="905" y="235" text-anchor="middle" fill="#52514e" font-size="10">제조실행·지시·실적</text>
+  <text x="905" y="250" text-anchor="middle" fill="#52514e" font-family="ui-monospace, Consolas, monospace" font-size="10">:3000 / api :4000</text>
 
-  <rect x="614" y="268" width="128" height="74" rx="8" style="fill:rgb(252, 252, 251);stroke:color(srgb 0.0431373 0.0431373 0.0431373 / 0.2);color:rgb(11, 11, 11);stroke-width:1.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-  <text x="678" y="298" text-anchor="middle" style="fill:rgb(11, 11, 11);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:auto">QMS</text>
-  <text x="678" y="316" text-anchor="middle" font-size="10" style="fill:rgb(82, 81, 78);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:11px;font-weight:400;text-anchor:middle;dominant-baseline:auto">검사·부적합</text>
-  <text x="678" y="332" text-anchor="middle" style="fill:rgb(82, 81, 78);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:ui-monospace, monospace;font-size:11px;font-weight:400;text-anchor:middle;dominant-baseline:auto">:4070</text>
-
-  <rect x="760" y="268" width="128" height="74" rx="8" style="fill:rgb(252, 252, 251);stroke:color(srgb 0.0431373 0.0431373 0.0431373 / 0.2);color:rgb(11, 11, 11);stroke-width:1.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-  <text x="824" y="298" text-anchor="middle" style="fill:rgb(11, 11, 11);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:auto">WMS</text>
-  <text x="824" y="316" text-anchor="middle" font-size="10" style="fill:rgb(82, 81, 78);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:11px;font-weight:400;text-anchor:middle;dominant-baseline:auto">입출고·재고</text>
-  <text x="824" y="332" text-anchor="middle" style="fill:rgb(82, 81, 78);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:ui-monospace, monospace;font-size:11px;font-weight:400;text-anchor:middle;dominant-baseline:auto">:4030</text>
-
-  <rect x="906" y="268" width="128" height="74" rx="8" style="fill:rgb(252, 252, 251);stroke:color(srgb 0.0431373 0.0431373 0.0431373 / 0.2);color:rgb(11, 11, 11);stroke-width:1.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-  <text x="970" y="298" text-anchor="middle" style="fill:rgb(11, 11, 11);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:auto">ERP</text>
-  <text x="970" y="316" text-anchor="middle" font-size="10" style="fill:rgb(82, 81, 78);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:11px;font-weight:400;text-anchor:middle;dominant-baseline:auto">수주·원장·송장</text>
-  <text x="970" y="332" text-anchor="middle" style="fill:rgb(82, 81, 78);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:ui-monospace, monospace;font-size:11px;font-weight:400;text-anchor:middle;dominant-baseline:auto">:4020</text>
-
-  <rect x="1052" y="268" width="128" height="74" rx="8" style="fill:rgb(252, 252, 251);stroke:color(srgb 0.0431373 0.0431373 0.0431373 / 0.2);color:rgb(11, 11, 11);stroke-width:1.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-  <text x="1116" y="298" text-anchor="middle" style="fill:rgb(11, 11, 11);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:auto">CRM</text>
-  <text x="1116" y="316" text-anchor="middle" font-size="10" style="fill:rgb(82, 81, 78);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:11px;font-weight:400;text-anchor:middle;dominant-baseline:auto">고객·서비스</text>
-  <text x="1116" y="332" text-anchor="middle" style="fill:rgb(82, 81, 78);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:ui-monospace, monospace;font-size:11px;font-weight:400;text-anchor:middle;dominant-baseline:auto">:4060</text>
+  <!-- 6. QMS -->
+  <rect x="1015" y="196" width="175" height="66" rx="8" fill="#fcfcfb" stroke="rgba(11,11,11,0.2)" stroke-width="1.5"/>
+  <text x="1102" y="218" text-anchor="middle" fill="#0b0b0b" font-size="12.5" font-weight="700">QMS</text>
+  <text x="1102" y="235" text-anchor="middle" fill="#52514e" font-size="10">품질관리·검사·부적합</text>
+  <text x="1102" y="250" text-anchor="middle" fill="#52514e" font-family="ui-monospace, Consolas, monospace" font-size="10">:3004 / api :4070</text>
 </g>
 
-<rect x="1052" y="360" width="128" height="60" rx="8" style="fill:rgb(252, 252, 251);stroke:color(srgb 0.0431373 0.0431373 0.0431373 / 0.2);color:rgb(11, 11, 11);stroke-width:1.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<text x="1116" y="385" text-anchor="middle" style="fill:rgb(11, 11, 11);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:auto">R&amp;D PLM</text>
-<text x="1116" y="404" text-anchor="middle" style="fill:rgb(82, 81, 78);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:ui-monospace, monospace;font-size:11px;font-weight:400;text-anchor:middle;dominant-baseline:auto">:3007 / api :4080</text>
+<!-- Row 2: WMS, AX-HRP, ERP, CRM, AX-EIS (5 Cards, w=214, gap=22) -->
+<g>
+  <!-- 7. WMS -->
+  <rect x="30" y="272" width="214" height="68" rx="8" fill="#fcfcfb" stroke="rgba(11,11,11,0.2)" stroke-width="1.5"/>
+  <text x="137" y="294" text-anchor="middle" fill="#0b0b0b" font-size="12.5" font-weight="700">WMS</text>
+  <text x="137" y="311" text-anchor="middle" fill="#52514e" font-size="10">창고관리·입출고·실시간 재고</text>
+  <text x="137" y="327" text-anchor="middle" fill="#52514e" font-family="ui-monospace, Consolas, monospace" font-size="10">:3002 / api :4030</text>
 
+  <!-- 8. AX-HRP (WMS 뒤쪽 배치, Codex Rust 모듈) -->
+  <rect x="266" y="272" width="214" height="68" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.6"/>
+  <text x="350" y="294" text-anchor="middle" fill="#0284c7" font-size="12.5" font-weight="700">AX-HRP</text>
+  <rect x="395" y="282" width="70" height="15" rx="3" fill="#0284c7"/>
+  <text x="430" y="293" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="700">RUST · 4110</text>
+  <text x="373" y="311" text-anchor="middle" fill="#52514e" font-size="10">인사기록·조직·급여·근태</text>
+  <text x="373" y="327" text-anchor="middle" fill="#0284c7" font-family="ui-monospace, Consolas, monospace" font-size="10">web ./hrp.html / api :4110</text>
 
+  <!-- 9. ERP -->
+  <rect x="502" y="272" width="214" height="68" rx="8" fill="#fcfcfb" stroke="rgba(11,11,11,0.2)" stroke-width="1.5"/>
+  <text x="609" y="294" text-anchor="middle" fill="#0b0b0b" font-size="12.5" font-weight="700">ERP</text>
+  <text x="609" y="311" text-anchor="middle" fill="#52514e" font-size="10">수주·영업·회계원장·송장</text>
+  <text x="609" y="327" text-anchor="middle" fill="#52514e" font-family="ui-monospace, Consolas, monospace" font-size="10">:5183 / api :4020, :8000</text>
 
-<path d="M110,268 C160,235 470,235 520,268" marker-end="url(#ah)" mask="url(#imagine-text-gaps-yq9905)" style="fill:none;stroke:rgb(24, 79, 149);color:rgb(11, 11, 11);stroke-width:1.4px;stroke-dasharray:5px, 4px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<text x="300" y="232" text-anchor="middle" style="fill:rgb(24, 79, 149);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:ui-monospace, monospace;font-size:10px;font-weight:400;text-anchor:middle;dominant-baseline:auto">plm.revision.released</text>
+  <!-- 10. CRM -->
+  <rect x="738" y="272" width="214" height="68" rx="8" fill="#fcfcfb" stroke="rgba(11,11,11,0.2)" stroke-width="1.5"/>
+  <text x="845" y="294" text-anchor="middle" fill="#0b0b0b" font-size="12.5" font-weight="700">CRM</text>
+  <text x="845" y="311" text-anchor="middle" fill="#52514e" font-size="10">고객·영업파이프라인·CS</text>
+  <text x="845" y="327" text-anchor="middle" fill="#52514e" font-family="ui-monospace, Consolas, monospace" font-size="10">:3003 / api :4060</text>
 
-<path d="M256,268 C285,250 355,250 372,268" marker-end="url(#ah)" style="fill:none;stroke:rgb(24, 79, 149);color:rgb(11, 11, 11);stroke-width:1.4px;stroke-dasharray:5px, 4px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<text x="314" y="250" text-anchor="middle" style="fill:rgb(24, 79, 149);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:ui-monospace, monospace;font-size:10px;font-weight:400;text-anchor:middle;dominant-baseline:auto">scm.sop.approved</text>
+  <!-- 11. AX-EIS -->
+  <rect x="974" y="272" width="216" height="68" rx="8" fill="#f8fafc" stroke="#184f95" stroke-width="1.6"/>
+  <text x="1082" y="294" text-anchor="middle" fill="#184f95" font-size="12.5" font-weight="700">AX-EIS · 경영정보관제</text>
+  <text x="1082" y="311" text-anchor="middle" fill="#52514e" font-size="10">전사 KPI 실시간 집계·이상탐지</text>
+  <text x="1082" y="327" text-anchor="middle" fill="#184f95" font-family="ui-monospace, Consolas, monospace" font-size="10">:3008 / api :4100</text>
+</g>
 
-<path d="M402,268 C440,250 500,250 520,268" marker-end="url(#ah)" style="fill:none;stroke:rgb(24, 79, 149);color:rgb(11, 11, 11);stroke-width:1.4px;stroke-dasharray:5px, 4px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<text x="462" y="250" text-anchor="middle" style="fill:rgb(24, 79, 149);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:ui-monospace, monospace;font-size:10px;font-weight:400;text-anchor:middle;dominant-baseline:auto">ppmrp.mps.updated</text>
+<!-- HRP -> AMP HR Sync Connector (Row 2와 System Management 사이) -->
+<path d="M373,340 L373,356 L720,356 L720,382" marker-end="url(#ah-amp)" fill="none" stroke="#059669" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="546" y="352" text-anchor="middle" fill="#059669" font-size="10" font-weight="700">HR 조직·사원 실시간 동기화 (AX-HRP → AX-AMP)</text>
 
-<path d="M548,268 C585,252 645,252 664,268" marker-end="url(#ah)" style="fill:none;stroke:rgb(24, 79, 149);color:rgb(11, 11, 11);stroke-width:1.4px;stroke-dasharray:5px, 4px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<text x="606" y="250" text-anchor="middle" style="fill:rgb(24, 79, 149);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:ui-monospace, monospace;font-size:10px;font-weight:400;text-anchor:middle;dominant-baseline:auto">mes.result→검사</text>
+<!-- 4. SYSTEM MANAGEMENT (IT 인프라 및 사용자 지원 시스템) -->
+<text x="30" y="372" fill="#898781" font-size="12" font-weight="700">SYSTEM MANAGEMENT · IT 인프라 및 사용자 지원 시스템 (Mother Control Tower)</text>
+<text x="506" y="372" fill="#52514e" font-size="10.5">전산팀(MIS) 및 일반 운영 관리자(Admin) 권한별 지원 및 통제 관제탑</text>
 
-<path d="M950,342 C900,372 860,372 838,342" marker-end="url(#ah)" style="fill:none;stroke:rgb(24, 79, 149);color:rgb(11, 11, 11);stroke-width:1.4px;stroke-dasharray:5px, 4px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<text x="895" y="386" text-anchor="middle" style="fill:rgb(24, 79, 149);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:ui-monospace, monospace;font-size:10px;font-weight:400;text-anchor:middle;dominant-baseline:auto">erp.shipment.instruction</text>
+<g>
+  <!-- AX-IMP -->
+  <rect x="30" y="382" width="570" height="74" rx="8" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.6"/>
+  <rect x="42" y="392" width="44" height="44" rx="6" fill="#f3e8ff"/>
+  <text x="64" y="421" text-anchor="middle" fill="#7c3aed" font-size="19">🛡️</text>
+  <text x="100" y="408" fill="#7c3aed" font-size="13" font-weight="700">AX-IMP · IT 인프라 관리 관제탑</text>
+  <rect x="325" y="396" width="94" height="16" rx="3" fill="#7c3aed"/>
+  <text x="372" y="407" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="700">전산팀(MIS) 전용</text>
+  <rect x="426" y="396" width="58" height="16" rx="3" fill="#581c87"/>
+  <text x="455" y="407" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="700">RUST · 4120</text>
+  <text x="100" y="427" fill="#52514e" font-size="10.5">IT 인프라 안정성, SSO 프로토콜, I/F 파이프라인 관제, 단위 시스템 메타/Health Check 및 보안 감사 추적</text>
+  <text x="100" y="444" fill="#7c3aed" font-family="ui-monospace, Consolas, monospace" font-size="10">web: ./imp.html  |  api: :4120  |  health polling &amp; audit logging</text>
 
-<path d="M812,342 C760,376 300,376 250,342" marker-end="url(#ah)" style="fill:none;stroke:rgb(24, 79, 149);color:rgb(11, 11, 11);stroke-width:1.4px;stroke-dasharray:5px, 4px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<text x="530" y="392" text-anchor="middle" style="fill:rgb(24, 79, 149);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:ui-monospace, monospace;font-size:10px;font-weight:400;text-anchor:middle;dominant-baseline:auto">wms.stock.adjusted → ERP·SCM</text>
+  <!-- AX-AMP -->
+  <rect x="620" y="382" width="570" height="74" rx="8" fill="#f0fdf4" stroke="#059669" stroke-width="1.6"/>
+  <rect x="632" y="392" width="44" height="44" rx="6" fill="#d1fae5"/>
+  <text x="654" y="421" text-anchor="middle" fill="#059669" font-size="19">⚙️</text>
+  <text x="690" y="408" fill="#059669" font-size="13" font-weight="700">AX-AMP · 업무 운영 관리 포털</text>
+  <rect x="900" y="396" width="104" height="16" rx="3" fill="#059669"/>
+  <text x="952" y="407" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="700">일반 운영 관리자(Admin)</text>
+  <rect x="1010" y="396" width="58" height="16" rx="3" fill="#064e3b"/>
+  <text x="1039" y="407" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="700">RUST · 4130</text>
+  <text x="690" y="427" fill="#52514e" font-size="10.5">조직/사용자 HR 동기화, RBAC 권한 매핑, 통합 결재선/위임 관리, 포탈 콘텐츠·공지 및 라이선스 활용 분석</text>
+  <text x="690" y="444" fill="#059669" font-family="ui-monospace, Consolas, monospace" font-size="10">web: ./amp.html  |  api: :4130  |  HR sync &amp; delegation workflow</text>
+</g>
 
-<path d="M998,305 C1030,305 1030,305 1050,305" marker-end="url(#ah)" mask="url(#imagine-text-gaps-yq9905)" style="fill:none;stroke:rgb(24, 79, 149);color:rgb(11, 11, 11);stroke-width:1.4px;stroke-dasharray:5px, 4px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<text x="1024" y="298" text-anchor="middle" style="fill:rgb(24, 79, 149);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:ui-monospace, monospace;font-size:10px;font-weight:400;text-anchor:middle;dominant-baseline:auto">cust.</text>
+<!-- Health Check Monitoring Line (System Management와 Platform 사이) -->
+<path d="M315,456 L315,472 L609,472 L609,504" marker-end="url(#ah-imp)" fill="none" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="462" y="468" text-anchor="middle" fill="#7c3aed" font-size="9.5" font-weight="700">전 시스템 실시간 Health Check &amp; I/F 관제</text>
 
+<!-- 5. PLATFORM BACKBONE & INFRASTRUCTURE (플랫폼 공통 백본) -->
+<text x="30" y="492" fill="#898781" font-size="12" font-weight="700">PLATFORM SERVICES &amp; INFRASTRUCTURE · 플랫폼 공통 백본</text>
+<line x1="30" y1="498" x2="1190" y2="498" stroke="rgba(11,11,11,0.12)" stroke-width="1"/>
 
-<text x="30" y="470" style="fill:rgb(137, 135, 129);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:12px;font-weight:700;text-anchor:start;dominant-baseline:auto">PLATFORM BACKBONE</text>
-<line x1="30" y1="480" x2="1180" y2="480" stroke="var(--border,#cecbf6)" stroke-width="1" style="fill:rgb(0, 0, 0);stroke:color(srgb 0.0431373 0.0431373 0.0431373 / 0.1);color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<rect x="30" y="496" width="270" height="70" rx="8" style="fill:rgb(255, 255, 255);stroke:color(srgb 0.0431373 0.0431373 0.0431373 / 0.2);color:rgb(11, 11, 11);stroke-width:1.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<text x="165" y="524" text-anchor="middle" style="fill:rgb(11, 11, 11);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:auto">MDM · 마스터 데이터</text>
-<text x="165" y="544" text-anchor="middle" style="fill:rgb(82, 81, 78);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:ui-monospace, monospace;font-size:11px;font-weight:400;text-anchor:middle;dominant-baseline:auto">:4010  품목·거래처·BOM (SoR)</text>
+<g>
+  <!-- 1. MDM -->
+  <rect x="30" y="504" width="214" height="70" rx="8" fill="#ffffff" stroke="rgba(11,11,11,0.2)" stroke-width="1.5"/>
+  <text x="137" y="527" text-anchor="middle" fill="#0b0b0b" font-size="12.5" font-weight="700">MDM · 마스터 데이터</text>
+  <text x="137" y="545" text-anchor="middle" fill="#52514e" font-family="ui-monospace, Consolas, monospace" font-size="10.5">:4010  품목·거래처·BOM (SoR)</text>
+  <text x="137" y="561" text-anchor="middle" fill="#898781" font-size="9.5">기준정보 통합 배포 (Fan-out)</text>
 
-<rect x="320" y="496" width="300" height="70" rx="8" style="fill:rgb(255, 255, 255);stroke:color(srgb 0.0431373 0.0431373 0.0431373 / 0.2);color:rgb(11, 11, 11);stroke-width:1.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<text x="470" y="520" text-anchor="middle" style="fill:rgb(11, 11, 11);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:auto">Event Archive · Outbox</text>
-<text x="470" y="538" text-anchor="middle" font-size="10" style="fill:rgb(82, 81, 78);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:11px;font-weight:400;text-anchor:middle;dominant-baseline:auto">CloudEvents 카탈로그 · 비동기 백본</text>
-<text x="470" y="555" text-anchor="middle" style="fill:rgb(82, 81, 78);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:ui-monospace, monospace;font-size:11px;font-weight:400;text-anchor:middle;dominant-baseline:auto">:4050</text>
+  <!-- 2. Event Archive / Outbox -->
+  <rect x="266" y="504" width="214" height="70" rx="8" fill="#ffffff" stroke="rgba(11,11,11,0.2)" stroke-width="1.5"/>
+  <text x="373" y="525" text-anchor="middle" fill="#0b0b0b" font-size="12.5" font-weight="700">Event Archive · Outbox</text>
+  <text x="373" y="542" text-anchor="middle" fill="#52514e" font-size="10">CloudEvents 카탈로그 · 비동기 백본</text>
+  <text x="373" y="558" text-anchor="middle" fill="#52514e" font-family="ui-monospace, Consolas, monospace" font-size="10.5">:4050  멱등성 · 재시도 큐</text>
 
-<rect x="640" y="496" width="250" height="70" rx="8" style="fill:rgb(255, 255, 255);stroke:color(srgb 0.0431373 0.0431373 0.0431373 / 0.2);color:rgb(11, 11, 11);stroke-width:1.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<text x="765" y="524" text-anchor="middle" style="fill:rgb(11, 11, 11);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:auto">API Gateway (nginx)</text>
-<text x="765" y="544" text-anchor="middle" style="fill:rgb(82, 81, 78);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:ui-monospace, monospace;font-size:11px;font-weight:400;text-anchor:middle;dominant-baseline:auto">/api/v1/&lt;domain&gt;/ 라우팅</text>
+  <!-- 3. API Gateway -->
+  <rect x="502" y="504" width="214" height="70" rx="8" fill="#ffffff" stroke="rgba(11,11,11,0.2)" stroke-width="1.5"/>
+  <text x="609" y="527" text-anchor="middle" fill="#0b0b0b" font-size="12.5" font-weight="700">API Gateway (nginx)</text>
+  <text x="609" y="545" text-anchor="middle" fill="#52514e" font-family="ui-monospace, Consolas, monospace" font-size="10.5">:8080  /api/v1/&lt;domain&gt;/</text>
+  <text x="609" y="561" text-anchor="middle" fill="#898781" font-size="9.5">JWT 검증 · SSL 종단 · 라우팅</text>
 
-<rect x="910" y="496" width="270" height="70" rx="8" style="fill:rgb(255, 255, 255);stroke:color(srgb 0.0431373 0.0431373 0.0431373 / 0.2);color:rgb(11, 11, 11);stroke-width:1.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<text x="1045" y="524" text-anchor="middle" style="fill:rgb(11, 11, 11);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:auto">PostgreSQL (정본)</text>
-<text x="1045" y="544" text-anchor="middle" style="fill:rgb(82, 81, 78);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:ui-monospace, monospace;font-size:11px;font-weight:400;text-anchor:middle;dominant-baseline:auto">:5432  스키마별 SoR</text>
+  <!-- 4. PostgreSQL -->
+  <rect x="738" y="504" width="214" height="70" rx="8" fill="#ffffff" stroke="rgba(11,11,11,0.2)" stroke-width="1.5"/>
+  <text x="845" y="527" text-anchor="middle" fill="#0b0b0b" font-size="12.5" font-weight="700">PostgreSQL (정본 DB)</text>
+  <text x="845" y="545" text-anchor="middle" fill="#52514e" font-family="ui-monospace, Consolas, monospace" font-size="10.5">:15432  도메인 스키마별 SoR</text>
+  <text x="845" y="561" text-anchor="middle" fill="#898781" font-size="9.5">mdm/erp/wms/plm/crm/qms/eis</text>
 
+  <!-- 5. Keycloak IAM -->
+  <rect x="974" y="504" width="216" height="70" rx="8" fill="#ffffff" stroke="#184f95" stroke-width="1.6"/>
+  <text x="1082" y="525" text-anchor="middle" fill="#0b0b0b" font-size="12.5" font-weight="700">Keycloak IAM (중앙인증)</text>
+  <text x="1082" y="542" text-anchor="middle" fill="#52514e" font-size="10">OIDC · PKCE · SSO 통합 세션</text>
+  <text x="1082" y="558" text-anchor="middle" fill="#52514e" font-family="ui-monospace, Consolas, monospace" font-size="10.5">:8081  ax-enterprise realm</text>
+</g>
 
-<path d="M165,496 L165,470 M165,470 L532,470 L532,342" marker-end="url(#ahs)" mask="url(#imagine-text-gaps-yq9905)" style="fill:none;stroke:color(srgb 0.0431373 0.0431373 0.0431373 / 0.2);color:rgb(11, 11, 11);stroke-width:1.4px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<text x="240" y="464" style="fill:rgb(82, 81, 78);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:11px;font-weight:400;text-anchor:start;dominant-baseline:auto">masters fan-out (item/partner/bom)</text>
-<path d="M470,496 L470,438 L532,438 L532,342" mask="url(#imagine-text-gaps-yq9905)" style="fill:none;stroke:rgb(24, 79, 149);color:rgb(11, 11, 11);stroke-width:1.4px;stroke-dasharray:5px, 4px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<path d="M470,496 C470,440 386,440 386,342" style="fill:none;stroke:rgb(24, 79, 149);color:rgb(11, 11, 11);stroke-width:1.4px;stroke-dasharray:5px, 4px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<path d="M470,496 C470,430 970,430 970,342" mask="url(#imagine-text-gaps-yq9905)" style="fill:none;stroke:rgb(24, 79, 149);color:rgb(11, 11, 11);stroke-width:1.4px;stroke-dasharray:5px, 4px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<text x="640" y="452" style="fill:rgb(24, 79, 149);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:ui-monospace, monospace;font-size:10px;font-weight:400;text-anchor:start;dominant-baseline:auto">async publish/subscribe (Outbox → Archive)</text>
-<path d="M765,496 L765,150 M525,150 L765,150" marker-end="url(#ahs)" mask="url(#imagine-text-gaps-yq9905)" style="fill:none;stroke:color(srgb 0.0431373 0.0431373 0.0431373 / 0.2);color:rgb(11, 11, 11);stroke-width:1.4px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<!-- MDM Fan-out (좌측 외곽 세로 버스: x=14) -->
+<path d="M80,508 L80,476 L14,476 L14,228 L30,228" marker-end="url(#ahs)" fill="none" stroke="rgba(11,11,11,0.25)" stroke-width="1.4"/>
+<text x="24" y="260" fill="#52514e" font-size="9.5">MDM 기준정보 배포 (품목/BOM/거래처 → 전 도메인)</text>
 
+<!-- CloudEvents Outbox -> Archive -> EIS (우측 외곽 전용 통로: x=1204) -->
+<path d="M373,574 L373,594 L1204,594 L1204,306 L1190,306" marker-end="url(#ah)" fill="none" stroke="#184f95" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="788" y="590" text-anchor="middle" fill="#184f95" font-family="ui-monospace, Consolas, monospace" font-size="10">CloudEvents 비동기 이벤트 스트림 (Outbox → Archive :4050 → EIS :3008 실시간 KPI 집계)</text>
 
-<g transform="translate(30,600)" style="fill:rgb(0, 0, 0);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto">
-  <text x="0" y="0" style="fill:rgb(137, 135, 129);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:12px;font-weight:700;text-anchor:start;dominant-baseline:auto">범례</text>
-  <line x1="0" y1="18" x2="34" y2="18" marker-end="url(#ahs)" style="fill:none;stroke:color(srgb 0.0431373 0.0431373 0.0431373 / 0.2);color:rgb(11, 11, 11);stroke-width:1.4px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-  <text x="42" y="22" style="fill:rgb(82, 81, 78);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:11px;font-weight:400;text-anchor:start;dominant-baseline:auto">동기 REST / SSO — Gateway·Keycloak 경유</text>
-  <line x1="360" y1="18" x2="394" y2="18" marker-end="url(#ah)" style="fill:none;stroke:rgb(24, 79, 149);color:rgb(11, 11, 11);stroke-width:1.4px;stroke-dasharray:5px, 4px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-  <text x="402" y="22" style="fill:rgb(82, 81, 78);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:11px;font-weight:400;text-anchor:start;dominant-baseline:auto">비동기 CloudEvents — Outbox → Archive 구독</text>
-  <rect x="770" y="8" width="20" height="16" rx="3" style="fill:rgb(255, 255, 255);stroke:color(srgb 0.0431373 0.0431373 0.0431373 / 0.2);color:rgb(11, 11, 11);stroke-width:1.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-  <text x="798" y="22" style="fill:rgb(82, 81, 78);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, sans-serif;font-size:11px;font-weight:400;text-anchor:start;dominant-baseline:auto">플랫폼 백본 (전 시스템 공유)</text>
+<!-- 6. CODEX RUST COOPERATION & TECH STACK BADGES -->
+<rect x="30" y="612" width="1160" height="84" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="46" y="633" fill="#0f172a" font-size="12" font-weight="700">ANTIGRAVITY &amp; CODEX 협업 아키텍처 (RUST 고성능 기반 3대 핵심 모듈 개발 체계)</text>
+
+<!-- Antigravity Role -->
+<rect x="46" y="643" width="240" height="42" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+<text x="56" y="660" fill="#1e40af" font-size="10.5" font-weight="700">ANTIGRAVITY (설계·검증 Lead)</text>
+<text x="56" y="675" fill="#1e3a8a" font-size="9.5">E2E 아키텍처, I/F·API 규격, 관통테스트 가이드</text>
+
+<!-- Codex Role -->
+<rect x="300" y="643" width="270" height="42" rx="6" fill="#fff7ed" stroke="#fdba74" stroke-width="1"/>
+<text x="310" y="660" fill="#c2410c" font-size="10.5" font-weight="700">CODEX (Rust 개발 Lead)</text>
+<text x="310" y="675" fill="#9a3412" font-size="9.5">AX-IMP(:4120), AX-AMP(:4130), AX-HRP(:4110) 구현</text>
+
+<!-- Rust Modules Feature -->
+<rect x="584" y="643" width="592" height="42" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="596" y="660" fill="#334155" font-size="10.5" font-weight="700">100% 호환성 보장 원칙</text>
+<text x="596" y="675" fill="#64748b" font-size="9.5">OpenAPI v3 JSON 계약 준수 · CloudEvents 표준 규격 · JWT(Keycloak) 검증 · Docker &amp; REST 연동 완전 호환</text>
+
+<!-- 7. LEGEND (범례) -->
+<g transform="translate(30, 720)">
+  <text x="0" y="0" fill="#898781" font-size="12" font-weight="700">범례</text>
+
+  <!-- REST/SSO -->
+  <line x1="0" y1="18" x2="34" y2="18" marker-end="url(#ahs)" fill="none" stroke="rgba(11,11,11,0.25)" stroke-width="1.4"/>
+  <text x="42" y="22" fill="#52514e" font-size="10.5">동기 REST / SSO (Gateway · Keycloak 경유)</text>
+
+  <!-- CloudEvents -->
+  <line x1="310" y1="18" x2="344" y2="18" marker-end="url(#ah)" fill="none" stroke="#184f95" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="352" y="22" fill="#52514e" font-size="10.5">비동기 CloudEvents (Outbox → Archive 구독)</text>
+
+  <!-- Rust Module Marker -->
+  <rect x="620" y="8" width="22" height="16" rx="3" fill="#ea580c"/>
+  <text x="625" y="20" fill="#ffffff" font-size="8.5" font-weight="700">RS</text>
+  <text x="650" y="22" fill="#52514e" font-size="10.5">Codex Rust 개발 모듈 (AX-IMP, AX-AMP, AX-HRP)</text>
+
+  <!-- Platform Backbone Marker -->
+  <rect x="940" y="8" width="20" height="16" rx="3" fill="#ffffff" stroke="rgba(11,11,11,0.2)" stroke-width="1.5"/>
+  <text x="968" y="22" fill="#52514e" font-size="10.5">플랫폼 백본 (전사 공유 인프라)</text>
 </g>
 </svg>

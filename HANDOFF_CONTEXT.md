@@ -1,6 +1,6 @@
-# AX-Portal 이어서 개발하기 컨텍스트 가이드
+# AX-EP 이어서 개발하기 컨텍스트 가이드
 
-이 문서는 다른 PC에서 AX-Portal (Enterprise Digital Platform for Electronics Manufacturing) 개발을 이어서 수행할 때 필요한 전체 개발 정보와 Claude/Codex 지침 및 하네스 설정에 대한 종합 가이드입니다.
+이 문서는 다른 PC에서 AX-EP (Enterprise Digital Platform for Electronics Manufacturing) 개발을 이어서 수행할 때 필요한 전체 개발 정보와 Claude/Codex 지침 및 하네스 설정에 대한 종합 가이드입니다.
 
 ---
 
@@ -42,89 +42,27 @@
 
 ## 3. 다른 PC에서 이어서 개발하기 (복원 절차)
 
-> **2026-08-31 기준 정본은 Windows 입니다.** macOS/Linux 절차는 §3-B 참고.
+다른 PC 환경에서 프로젝트를 가져와 개발 환경과 하네스를 즉시 재구성하는 절차입니다.
 
-### 3-A. Windows (정본)
-
-#### 1단계. Repository Clone
-
-서브모듈 12개가 함께 받아지도록 `--recurse-submodules` 를 반드시 붙입니다.
-
-```powershell
-git clone --recurse-submodules https://github.com/greeme99/AX-Portal.git
-cd AX-Portal
-```
-
-> 이미 `--recurse-submodules` 없이 clone 했다면: `git submodule update --init --recursive`
-
-#### 2단계. 하네스 복원
-
-`harness_backup` 의 전역 설정을 `%USERPROFILE%\.claude`, `.codex`, `.gemini\config` 로 복원합니다.
-기존 설정이 있으면 자동 백업(`*.bak-<타임스탬프>`)한 뒤 덮어씁니다.
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts-win\restore_env.ps1 -WhatIf   # 미리보기
-powershell -ExecutionPolicy Bypass -File scripts-win\restore_env.ps1
-```
-
-#### 3단계. 의존성 설치
-
-툴체인 점검 → Node 워크스페이스 7종 설치 → Prisma Client 생성 → Python 가상환경 생성까지 일괄 수행합니다.
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts-win\setup-windows.ps1
-```
-
-> **사전 요구**: Node 20+ , Git , **Python 3.12** (`py -3.12`).
-> Python 3.13+ 은 `psycopg2-binary` 등 휠이 없어 실패합니다. `winget install Python.Python.3.12`
-
-#### 4단계. 환경 검증
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts-win\verify-windows.ps1
-```
-
-#### 5단계. 전체 서비스 구동
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts-win\start-all-servers.ps1
-powershell -ExecutionPolicy Bypass -File scripts-win\healthcheck.ps1      # 상태 확인
-powershell -ExecutionPolicy Bypass -File scripts-win\stop-all-servers.ps1 # 중지
-```
-
-일부만 띄우려면: `... start-all-servers.ps1 -Only MES,PLM -NoBrowser`
-
-#### Windows 사전 설정 (권장)
-
-pnpm 은 경로가 길어 260자 제한에 걸리기 쉽습니다. **관리자 PowerShell** 에서 1회 실행 후 재부팅:
-
-```powershell
-New-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem" -Name LongPathsEnabled -Value 1 -PropertyType DWORD -Force
-```
-
----
-
-### 3-B. macOS / Linux / WSL
-
-기존 `.sh` 스크립트를 그대로 사용합니다. (WSL·Docker·CI 용으로 계속 유지합니다)
-
+### 1단계. Repository Clone
 ```bash
-git clone --recurse-submodules https://github.com/greeme99/AX-Portal.git
-cd AX-Portal
-chmod +x restore_env.sh && ./restore_env.sh
-./start-all-servers.sh
+git clone https://github.com/greeme99/AX-EP.git
+cd AX-EP
 ```
 
-> `start-all-servers.sh` 는 워크스페이스 경로가 하드코딩되어 있으므로 사용 전 `WS=` 변수를 자신의 경로로 수정해야 합니다.
+### 2단계. 복원 스크립트 실행
+아래 명령어를 실행하면 `harness_backup` 폴더에 패키징된 전역 설정이 새 PC의 `~/.claude`, `~/.codex`, `~/.gemini/config` 경로로 자동 복원됩니다.
+```bash
+chmod +x restore_env.sh
+./restore_env.sh
+```
 
----
+### 3단계. (선택사항) 압축 파일 활용
+만약 Git repository를 직접 Clone하지 않고 압축 파일로 전달받은 경우 `AX-EP_Handoff.zip` 파일의 압축을 해제한 후 동일하게 `./restore_env.sh`를 실행하면 됩니다.
 
-### 3-C. 복원이 제대로 됐는지 확인
-
-임시 폴더에 실제로 clone 해서 서브모듈 12개가 모두 채워지는지 검증합니다.
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts-win\verify-clone.ps1
+### 4단계. 전체 서비스 서버 구동
+```bash
+./start-all-servers.sh
 ```
 
 ---
@@ -133,3 +71,78 @@ powershell -ExecutionPolicy Bypass -File scripts-win\verify-clone.ps1
 - **Business First**: 기술보다 Business Process와 Architecture를 우선하여 설계합니다.
 - **수행 원칙**: 최소 클릭, 최대 효율 원칙을 준수합니다.
 - **단순성 및 외과적 변경**: 과설계를 지양하고 요청 범위 내 최소 코드 변경을 유지합니다.
+
+---
+
+## 5. Windows 환경에서 이어서 개발하기 (macOS → Windows 이관)
+
+3장의 절차는 macOS/Linux 기준이다. Windows PC에서 이어받을 때는 아래를 따른다.
+
+### 5.1 Git 설정 정규화 (필수, 최초 1회)
+macOS에서 커밋된 실행 비트(100755)와 LF 줄바꿈이 Windows 체크아웃에서 "전체 파일 수정됨"으로 잘못 보이는 문제를 없앤다.
+루트 저장소와 각 모듈 하위 저장소 모두에 적용한다.
+
+```powershell
+git config core.fileMode false
+git config core.longpaths true
+git config core.autocrlf false
+```
+
+> `core.longpaths true`는 `harness_backup` 안의 macOS `.app` 번들처럼 260자를 넘는 경로 때문에 필요하다.
+> 줄바꿈 정책은 저장소의 `.gitattributes`가 고정한다 (기본 LF, `*.ps1`/`*.cmd`/`*.bat`만 CRLF).
+
+### 5.2 의존성 재설치 (필수)
+macOS에서 받은 `node_modules`에는 `@next/swc-darwin-arm64`, `@esbuild/darwin-arm64` 같은
+플랫폼 전용 네이티브 바이너리가 들어 있어 Windows에서 동작하지 않는다. 반드시 다시 설치한다.
+
+```powershell
+cd AX-PP_MRP;            npm ci
+cd ..\AX-MES\mes-portal; npm ci
+cd ..\..\AX-Platform\platform; pnpm install
+cd '..\..\AX-R&D';      pnpm install
+cd ..\AX-SCM;            pnpm install
+```
+
+AX-PP_MRP는 Prisma Client가 `node_modules` 안에 생성되므로 재설치 후 반드시 다시 생성한다.
+(생략하면 3006이 `@prisma/client did not initialize yet` 으로 HTTP 500을 반환한다.)
+
+```powershell
+cd AX-PP_MRP; npx prisma generate
+```
+
+### 5.3 AX-ERP Python 가상환경 재생성 (필수)
+기존 `.venv`는 macOS pyenv 3.12로 만들어져 `bin/` 레이아웃이며 Windows에서 쓸 수 없다.
+
+```powershell
+cd AX-ERP\prototype
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+### 5.4 전체 서버 구동
+Windows에서는 `start-all-servers.sh` 대신 PowerShell 판을 쓴다.
+서비스와 포트 구성은 macOS 판과 동일하며, 워크스페이스 경로는 스크립트 위치에서 자동으로 잡는다.
+
+```powershell
+.\start-all-servers.ps1     # 구동
+.\stop-all-servers.ps1      # 종료
+```
+
+### 5.5 `restore_env.sh`는 Windows에서 실행하지 않는다
+이 스크립트는 `harness_backup/`(구 macOS PC의 전역 설정)을 `~/.claude`, `~/.codex`, `~/.gemini/config`로
+덮어쓴다. Windows PC에 이미 정상 동작하는 전역 하네스가 있다면 그것을 파괴한다.
+필요한 항목만 `harness_backup/`에서 골라 수동으로 복사한다.
+
+### 5.6 서비스 · 포트 맵
+| 포트 | 서비스 | 경로 | 실행 |
+|---|---|---|---|
+| 3000 | MES 포털 | `AX-MES/mes-portal` | npm run dev |
+| 3001 | PLM 워크벤치 | `AX-Platform/platform/apps/plm-web` | npm run dev |
+| 3002 | WMS 워크벤치 | `AX-Platform/platform/apps/wms-web` | npm run dev |
+| 3003 | CRM 워크벤치 | `AX-Platform/platform/apps/crm-web` | npm run dev |
+| 3004 | QMS 워크벤치 | `AX-Platform/platform/apps/qms-web` | npm run dev |
+| 3006 | PP/MRP | `AX-PP_MRP` | npm run dev -- -p 3006 |
+| 3007 | R&D Web | `AX-R&D/apps/web` | npm run dev -- -p 3007 |
+| 3009 | SCM Web | `AX-SCM/apps/web` | npm run dev |
+| 3010 | All-in-One 포털 | `AX-EIS` | python -m http.server 3010 |
+| 8000 | ERP API | `AX-ERP/prototype` | uvicorn app.main:app |

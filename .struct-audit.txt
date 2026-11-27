@@ -1,0 +1,507 @@
+﻿# AX-Portal Structure & Size Audit
+## TOP-LEVEL ITEMS (size MB / file count)
+DIR  .agents                                   0.7 MB      149 files
+DIR  .agent-templates                            0 MB        6 files
+DIR  .ax-portal-logs                             0 MB       21 files
+DIR  .codex-templates                            0 MB        1 files
+FILE .DS_Store                                0.04 MB
+FILE .env-audit.ps1                              0 MB
+FILE .env-audit.txt                           0.01 MB
+DIR  .git                                    879.9 MB     1249 files
+FILE .gitignore                                  0 MB
+DIR  .pnpm-store                                 0 MB        5 files
+DIR  .server-logs                                0 MB       10 files
+FILE .struct-audit.ps1                           0 MB
+FILE .struct-audit.txt                           0 MB
+FILE AGENTS.md                                0.01 MB
+FILE ax_platform_e2e_integration_map.png       0.92 MB
+FILE ax_platform_e2e_integration_map.svg       0.04 MB
+DIR  AX-CRM                                    0.4 MB      259 files
+DIR  AX-EIS                                    0.9 MB      205 files
+DIR  AX-ERP                                  320.4 MB    20203 files
+DIR  AX-MES                                  968.2 MB    49121 files
+DIR  AX-Platform                            1108.1 MB    36291 files
+DIR  AX-PLM                                    0.6 MB      323 files
+FILE AX-Portal_Handoff.zip                  583.67 MB
+DIR  AX-PP_MRP                              1273.4 MB    29232 files
+DIR  AX-QMS                                    0.4 MB      260 files
+DIR  AX-R&D                                  825.7 MB    54804 files
+DIR  AX-SCM                                 1627.8 MB    61640 files
+DIR  AX-WMS                                    0.5 MB      263 files
+FILE checklist.md                                0 MB
+FILE CLAUDE.md                                   0 MB
+DIR  codex-support                               0 MB        4 files
+FILE context-notes.md                            0 MB
+FILE E2E 시스템 구조도.pptx                         0.05 MB
+FILE E2E-ARCHITECTURE.md                      0.01 MB
+DIR  global                                      0 MB       28 files
+FILE HANDOFF_CONTEXT.md                          0 MB
+FILE HARNESS.md                                  0 MB
+DIR  harness_backup                         1496.5 MB     1867 files
+FILE init-agents.sh                           0.01 MB
+FILE init-codex.sh                               0 MB
+DIR  memory                                      0 MB        5 files
+DIR  Project_document                            1 MB      185 files
+DIR  Projects                                    0 MB       28 files
+FILE README.md                                0.01 MB
+FILE restore_env.sh                              0 MB
+FILE SESSION_HANDOFF.md                          0 MB
+FILE start-all-servers.sh                        0 MB
+
+## MODULE ROOT CONTENTS (each AX-* : direct children)
+
+### AX-Platform
+   [D] .claude
+   [D] .claude-plugin
+   [D] .git
+   [D] agents-standard
+   [D] codex-support
+   [D] platform
+   [F] .DS_Store
+   [F] .gitignore
+   [F] AX-Portal Fix SSO.command
+   [F] AX-Portal Launch.command
+   [F] AX-Portal Stop.command
+   [F] AX-Portal 권한복구.command
+   [F] checklist.md
+   [F] CLAUDE.local.md.example
+   [F] CLAUDE.md
+   [F] context-notes.md
+
+### AX-CRM
+   [D] .claude
+   [D] .claude-plugin
+   [D] .Codex
+   [D] .git
+   [D] agents
+   [D] domains
+   [D] memory
+   [D] Test
+   [F] .DS_Store
+   [F] .gitignore
+   [F] AGENTS.md
+   [F] AGENTS1.md
+   [F] AGENTS2.md
+   [F] CLAUDE.local.md.example
+   [F] CLAUDE.md
+   [F] context-notes.md
+   [F] GROWING-AGENT.md
+
+### AX-PLM
+   [D] .claude
+   [D] .claude-plugin
+   [D] .Codex
+   [D] .git
+   [D] agents
+   [D] domains
+   [D] memory
+   [F] .DS_Store
+   [F] .gitignore
+   [F] AGENTS.md
+   [F] CLAUDE.local.md.example
+   [F] CLAUDE.md
+   [F] context-notes.md
+   [F] GROWING-AGENT.md
+
+### AX-R&D
+   [D] .agents
+   [D] .claude
+   [D] .claude-plugin
+   [D] .git
+   [D] .github
+   [D] .pnpm-store
+   [D] agents
+   [D] apps
+   [D] codex-support
+   [D] directives
+   [D] node_modules
+   [D] packages
+   [D] prototype
+   [D] 개발 업데이트
+   [D] 개발문서
+   [D] 참조문서
+   [F] .DS_Store
+   [F] .env
+   [F] .env.example
+   [F] .gitignore
+   [F] AX-ERP_배포확인.md
+   [F] CLAUDE.local.md.example
+   [F] CLAUDE.md
+   [F] docker-compose.yml
+   [F] package.json
+   [F] pnpm-lock.yaml
+   [F] pnpm-workspace.yaml
+
+### AX-PP_MRP
+   [D] .claude
+   [D] .claude-plugin
+   [D] .codex
+   [D] .git
+   [D] .next
+   [D] agents
+   [D] codex-support
+   [D] db
+   [D] domains
+   [D] node_modules
+   [D] prisma
+   [D] public
+   [D] src
+   [F] .DS_Store
+   [F] .gitignore
+   [F] CLAUDE.local.md.example
+   [F] CLAUDE.md
+   [F] context-notes.md
+   [F] eslint.config.mjs
+   [F] next-env.d.ts
+   [F] next.config.ts
+   [F] package-lock.json
+   [F] package.json
+   [F] postcss.config.mjs
+   [F] README.md
+   [F] tsconfig.json
+   [F] tsconfig.tsbuildinfo
+   [F] vitest.config.ts
+
+### AX-SCM
+   [D] .claude
+   [D] .claude-plugin
+   [D] .git
+   [D] .github
+   [D] .streamlit
+   [D] agents
+   [D] apps
+   [D] codex-support
+   [D] Docs
+   [D] domains
+   [D] infra
+   [D] node_modules
+   [D] sample data
+   [D] scm-portal
+   [F] .DS_Store
+   [F] .gitignore
+   [F] CLAUDE.local.md.example
+   [F] CLAUDE.md
+   [F] DEPLOYMENT.md
+   [F] package.json
+   [F] pnpm-lock.yaml
+   [F] pnpm-workspace.yaml
+   [F] README.md
+
+### AX-ERP
+   [D] .claude
+   [D] .claude-plugin
+   [D] .git
+   [D] agents
+   [D] memory
+   [D] prototype
+   [F] .DS_Store
+   [F] .gitignore
+   [F] 1.0_AX_ERP_Menu_Structure.md
+   [F] 1.1_ERP_기능정의서_v1.md
+   [F] 1.2_ERP_화면정의서_UIUX_v1.md
+   [F] 1.3_End_to_End_프로세스맵_v1.md
+   [F] 1.4_ERP_ERD_데이터모델_v1.md
+   [F] 1.5_ERP_인터페이스정의서_v1.md
+   [F] 1.6_EIS_KPI_체계_v1.md
+   [F] 1.7_AI_Agent_적용시나리오_v1.md
+   [F] 2.1_ERP_기능정의서_v2_상세화.md
+   [F] 2.2_ERP_화면정의서_UIUX_v2.md
+   [F] 2.3_ERP_ERD_데이터모델_v2.md
+   [F] 2.4_ERP_인터페이스정의서_v2.md
+   [F] 2.5_ERP_개발명세서_v1.md
+   [F] 2.6_AI_Agent_설계서_v1.md
+   [F] 2.7_ERP_통합_마스터플랜_v1.md
+   [F] 2.8_AX_통합플랫폼_아키텍처_설계서_v1.md
+   [F] 3.0_ERP_기능정의서_v3_Enterprise.md
+   [F] 3.1_ERP_기능정의서_v3_1_WBS.md
+   [F] 3.2_ERP_기능정의서_v3_2_UseCase.md
+   [F] 3.4_ERP_기능정의서_v3_4_Workflow.md
+   [F] 3.5_ERP_기능정의서_v3_5_Role_Matrix.md
+   [F] 3.6_ERP_기능정의서_v3_6_KPI_정의서.md
+   [F] 3.7_ERP_기능정의서_v3_7_Exception_Scenario.md
+   [F] 3.8_ERP_기능정의서_v3_8_Global_Template.md
+   [F] 4.0_ERP_기능정의서_v4_0_Enterprise_Release.md
+   [F] 4.1_화면정의서_UIUX_Enterprise_Level_v1.md
+   [F] 4.2_ERD_Enterprise_Level_150_250_Entity.md
+   [F] 4.3_인터페이스정의서_Enterprise_100_150_API.md
+   [F] 4.4_개발명세서_Enterprise_300_400_Page.md
+   [F] 4.5_AI_Agent_설계서_Enterprise_50_100_Page.md
+   [F] 5.1_Frontend_Wireframe_상세화.md
+   [F] 5.2_API_상세명세_OpenAPI.md
+   [F] 5.3_Physical_Data_Model_PDM.md
+   [F] 5.4_개발_Harness_설계.md
+   [F] 5.5_AI_Agent_Prompt_Memory_설계.md
+   [F] 5.6_MVP_구현_계획.md
+   [F] 5.7_Pilot_구축_계획.md
+   [F] 5.8_Global_Rollout_계획.md
+   [F] AGENTS.md
+   [F] CLAUDE.local.md.example
+   [F] CLAUDE.md
+   [F] consultingWizard_evaluator_CLAUDE.md
+   [F] consultingWizard_EXECUTOR_CLAUDE.md
+   [F] consultingWizard_planner_CLAUDE.md
+   [F] erp-order-management-capability-proposal.md
+   [F] Harness_CLAUDE.md
+   [F] Memory_CLAUDE.md
+   [F] 프로토타입_가이드.md
+
+### AX-MES
+   [D] .claude
+   [D] .claude-plugin
+   [D] .git
+   [D] .github
+   [D] agents
+   [D] api
+   [D] api-ai
+   [D] codex-support
+   [D] hermes-cowork
+   [D] logs
+   [D] mes-portal
+   [D] sample_dataset
+   [F] .DS_Store
+   [F] .gitignore
+   [F] .vercelignore
+   [F] API 호출 로직, WebSocket 연결, 상태.md
+   [F] CLAUDE.local.md.example
+   [F] CLAUDE.md
+   [F] context-notes.md
+   [F] DDL을 기준으로 한 ERD Mermaid 코드와 React_Next.js 폴더 구조.md
+   [F] DECISION_LOG.md
+   [F] docker-compose.yml
+   [F] E2E 테스트 (Cypress_Playwright)나 백엔드 부하 테스트 키트.md
+   [F] ERD 텍스트 다이어그램, BPMN Mermaid, OpenAPI.md
+   [F] LESSONS.md
+   [F] MES Web API 와 Next.js Route Handler, PostgreSQL ↔ 백엔드 연결 예시를 모두 포함한 실전용 패키지.md
+   [F] MES 데이터 무결성 검증을 위한 별도의 E2E 테스트 전략.md
+   [F] MES 실시간 대시보드 구현을 위한 API 명세 설계.md
+   [F] MES 요구기능 정의서.pdf
+   [F] MES 전체 통합 ERD, BPMN, API 명세, 화면 목록을 한 번에 묶은 실무 설계서.md
+   [F] MES 포털 구축 기본 정의.md
+   [F] MES 플랫폼 구축 가이드.pdf
+   [F] MES 화면(UI_UX)정의서.pdf
+   [F] MES_API_명세_상세본.md
+   [F] MES_DB_ERD_테이블상세정의서.md
+   [F] MES_개발명세서_v2.md
+   [F] PostgreSQL DDL 초안이나 프론트엔드 화면 컴포넌트 구조도까지 정리해.md
+   [F] Prisma schema 초안이나 백엔드 서비스 레이어 (的意思_ 서비스 함수) 예시까지.md
+   [F] Prisma 트랜잭션을 사용한 MES 생산 실적 등록 서비스 구현.md
+   [F] README.md
+   [F] run_server.command
+   [F] setup-local-db.sh
+   [F] start.sh
+   [F] task-plan-wp2-sso.md
+   [F] task-plan.md
+   [F] wave3-c3-e2e-evidence.md
+   [F] ypeScript 타입 파일 초안과 샘플 React 컴포넌트.md
+   [F] 검증 리포트 (Playwright HTML + k6 HTML)를 자동으로 생성하는 대시보드.md
+   [F] 생산 실적 등록 시 Lot_Serial 생성 전체 흐름을 포함한 통합 테스트 코드나 Rea.md
+   [F] 테스트 리포트를 GitHub Actions 에서 자동으로 분석하고, 실패 원인 리마인더를.md
+   [F] 화면정의서_UIUX_MES_Portal.md
+
+### AX-QMS
+   [D] .claude
+   [D] .claude-plugin
+   [D] .Codex
+   [D] .git
+   [D] agents
+   [D] domains
+   [D] memory
+   [F] .DS_Store
+   [F] .gitignore
+   [F] AGENTS.md
+   [F] CLAUDE.local.md.example
+   [F] CLAUDE.md
+   [F] context-notes.md
+   [F] GROWING-AGENT.md
+
+### AX-WMS
+   [D] .claude
+   [D] .claude-plugin
+   [D] .Codex
+   [D] .git
+   [D] agents
+   [D] domains
+   [D] memory
+   [F] .DS_Store
+   [F] .gitignore
+   [F] AGENTS.md
+   [F] CLAUDE.local.md.example
+   [F] CLAUDE.md
+   [F] context-notes.md
+   [F] GROWING-AGENT.md
+
+### AX-EIS
+   [D] .claude
+   [D] .claude-plugin
+   [D] .git
+   [D] .github
+   [D] agents
+   [D] eis-backend
+   [D] EIS_개발문서
+   [D] EIS_참조
+   [D] hermes-cowork
+   [F] .DS_Store
+   [F] .gitignore
+   [F] 01_개발요구기능정의서_v1.1.md
+   [F] 01_개발요구기능정의서_v1.2.md
+   [F] 02_화면정의서_v1.1.md
+   [F] 02_화면정의서_v1.2.md
+   [F] 03_개발스택정의서_v1.1.md
+   [F] 04_개발명세서_v1.1.md
+   [F] 04_개발명세서_v1.2.md
+   [F] 05_통합개발마스터플랜_v1.1.md
+   [F] 05_통합개발마스터플랜_v1.2.md
+   [F] 06_GAP분석_다음스텝_v1.md
+   [F] CLAUDE.local.md.example
+   [F] CLAUDE.md
+   [F] Claude_EIS_작업지침서_마스터플랜보완_v1.md
+   [F] eis_prototype_v1.html
+   [F] eis_prototype_v2.html
+   [F] eis_prototype_v3.html
+   [F] index.html
+   [F] run_server.command
+
+### Project_document
+   [D] .git
+   [D] Fable-like_Claude_prompt
+   [F] .DS_Store
+   [F] .gitignore
+   [F] 01_통합프로젝트_계획서(Enterprise Value Chain Integration Master Plan).md
+   [F] 02_Enterprise Business Capability Map.md
+   [F] 03_Domain Driven Design Guide.md
+   [F] 04_Enterprise Digital Platform 구축방법론.md
+   [F] 05_통합개발계획서_Enterprise_Digital_Platform_v1.md
+   [F] 06_Platform_Standard_ADR_v1.md
+   [F] 07_MDM_모델설계서_v1.md
+   [F] 08_IAM_SSO_설계서_v1.md
+   [F] 09_MES_수렴_PoC_계획서_v1.md
+   [F] 10_P2_표준연계_후속결정_ADR_v1.md
+   [F] 11_P1_진행현황_v1.md
+   [F] 12_ERP_Core_착수_v1.md
+   [F] 13_ERP_OrderToCash_브링업_런북.md
+   [F] 14_ERP_WMS_E2E_통합계약.md
+   [F] 15_E2E_완성도_밸런싱_v1.md
+   [F] 16_변경소유권_확정_및_Wave2_계획_v1.md
+   [F] 17_Wave2_실행_런북_v1.md
+   [F] 18_Wave3_실행_런북_v1.md
+   [F] 19_중간점검_진단보고서_v1.md
+   [F] 20_세션_승계_가이드_v1.md
+   [F] 21_이벤트_부채대장_v1.md
+   [F] 22_Codex_지원요청서_v1.md
+   [F] 23_MDM_PLM_위임계약_v1.md
+   [F] 24_Codex_지원요청서_2차_v1.md
+   [F] 25_EIS_우선순위_재검토_v1.md
+   [F] 26_Event_Archive_설계서_v1.md
+   [F] 27_PLM_릴레이_서비스계정_기준선_v1.md
+
+## SUPPORT DIRS (depth 2)
+
+### global
+   .claude
+   .DS_Store
+   .claude\agents
+   .claude\hooks
+   .claude\skills
+   .claude\.DS_Store
+   .claude\CLAUDE.md
+   .claude\settings.json
+
+### memory
+   .claude
+   pending
+   .DS_Store
+   MEMORY.md
+   USER.md
+   .claude\memory
+   .claude\skills
+   .claude\.DS_Store
+   pending\README.md
+
+### Projects
+   _template
+   .DS_Store
+   _template\.claude
+   _template\.claude-plugin
+   _template\.DS_Store
+   _template\.gitignore
+   _template\CLAUDE.local.md.example
+   _template\CLAUDE.md
+
+### codex-support
+   checklist.md
+   context-notes.md
+   README.md
+   task-plan.md
+
+### .agent-templates
+   agent-CLAUDE.md.tpl
+   domain-context.md.tpl
+   evaluator.md
+   executor.md
+   planner.md
+   project-CLAUDE.md.tpl
+
+### .codex-templates
+   project-AGENTS.md.tpl
+
+### harness_backup
+   global_claude
+   global_codex
+   global_gemini
+   project_harness
+   .DS_Store
+   global_claude\agents
+   global_claude\hooks
+   global_claude\ide
+   global_claude\plugins
+   global_claude\projects
+   global_claude\skills
+   global_claude\.last-cleanup
+   global_claude\CLAUDE.md
+   global_claude\policy-limits.json
+   global_claude\remote-settings.json
+   global_claude\settings.json
+   global_claude\settings.local.json
+   global_codex\ambient-suggestions
+   global_codex\attachments
+   global_codex\computer-use
+   global_codex\generated_images
+   global_codex\memories
+   global_codex\packages
+   global_codex\plugins
+   global_codex\process_manager
+   global_codex\rules
+   global_codex\skills
+   global_codex\sqlite
+   global_codex\vendor_imports
+   global_codex\visualizations
+   global_codex\.codex-global-state.json
+   global_codex\.codex-global-state.json.bak
+   global_codex\.DS_Store
+   global_codex\.personality_migration
+   global_codex\.sandbox_migration
+   global_codex\chrome-native-hosts-v2.json
+   global_codex\claude-cowork-import-history.json
+   global_codex\config.toml
+   global_codex\installation_id
+   global_codex\session_index.jsonl
+   global_gemini\plugins
+   global_gemini\projects
+   global_gemini\skills
+   global_gemini\.DS_Store
+   global_gemini\.migrated
+   global_gemini\config.json
+   global_gemini\mcp_config.json
+   project_harness\.agent-templates
+   project_harness\.codex-templates
+   project_harness\codex-support
+   project_harness\global
+   project_harness\memory
+   project_harness\.DS_Store
+   project_harness\AGENTS.md
+   project_harness\CLAUDE.md
+   project_harness\HARNESS.md
+   project_harness\init-agents.sh
+   project_harness\init-codex.sh
+
+## DONE

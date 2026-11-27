@@ -13,3 +13,9 @@
 - 초기화를 두 번 실행해 두 번째 실행이 기존 파일을 모두 유지함을 확인했다.
 - 초기화 전후 Claude 소유 `CLAUDE.md`와 `init-agents.sh`의 SHA-256 체크섬이 동일함을 확인했다.
 - 경로 이탈 입력 `../escape`가 상태 1로 거부되고 외부 파일이 생성되지 않음을 확인했다.
+
+## 2026-11-26 (AX-EP Mother 모듈 Rust 협업 착수 및 AX-HRP 확장)
+
+- Antigravity가 Mother 모듈(AX-EP) 표준화 및 AX-IMP/AX-AMP/AX-HRP 규격서(`Project_document/28_AX-EP_Mother_Module_Codex_Rust_개발협업가이드_v1.md`) v1.1을 작성했다.
+- Codex는 Rust(Axum + SQLx + Tokio) 기반으로 AX-IMP(4110), AX-AMP(4120), AX-HRP(4130)의 3대 서비스를 구현한다.
+- Keycloak OIDC(8081), PostgreSQL(15432, imp/amp/hrp 스키마), Archive(4050), AX-ERP(8000)와의 I/F 무결성을 검증하고 P-B5 무우회 관통 원칙을 준수한다.

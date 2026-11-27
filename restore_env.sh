@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # restore_env.sh
-# 타 PC에서 AX-Portal 프로젝트를 이어 개발하기 위한 환경 복원 스크립트
+# 타 PC에서 AX-EP 프로젝트를 이어 개발하기 위한 환경 복원 스크립트
 
 set -e
 
@@ -8,7 +8,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BACKUP_DIR="$SCRIPT_DIR/harness_backup"
 
 echo "======================================================"
-echo "  AX-Portal 개발 환경 및 지침/하네스 자동 복원"
+echo "  AX-EP 개발 환경 및 지침/하네스 자동 복원"
 echo "======================================================"
 
 if [ ! -d "$BACKUP_DIR" ]; then

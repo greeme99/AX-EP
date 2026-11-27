@@ -1,23 +1,35 @@
 # ============================================================
-# AX-Portal 서브모듈 정의
-# 2026-08-31 생성.
-#
-# 배경: 12개 모듈이 부모 저장소에 gitlink(160000)로 기록되어 있었으나
-#       .gitmodules 가 없어 신규 clone 시 빈 폴더가 되는 상태였다.
-#       각 모듈의 원격 저장소를 확정하고 정식 서브모듈로 등록한다.
+# AX-Portal / AX-EP 서브모듈 정의
+# 2026-11-27 갱신: AX-FPnMRP 리네임 및 신규 AX-IMP/AX-AMP/AX-HRP 추가
 #
 # 주의: 폴더명 'AX-R&D' 의 '&' 는 GitHub 저장소명에 쓸 수 없어
-#       원격 저장소명은 'AX-RnD' 로 매핑했다.
+#       원격 저장소명은 'AX-RnD' 로 매핑한다.
+#       'AX-PP_MRP' 는 'AX-FPnMRP' 로 리네임되었다 (로컬 정션 AX-FPnMRP 지원).
 #
 # 신규 PC 에서 받을 때:
-#   git clone https://github.com/greeme99/AX-Portal.git
-#   cd AX-Portal
+#   git clone https://github.com/greeme99/AX-EP.git
+#   cd AX-EP
 #   git submodule update --init --recursive
 # ============================================================
 
 [submodule "AX-Platform"]
 	path = AX-Platform
 	url = https://github.com/greeme99/AX-Platform.git
+	branch = main
+
+[submodule "AX-IMP"]
+	path = AX-IMP
+	url = https://github.com/greeme99/AX-IMP.git
+	branch = main
+
+[submodule "AX-AMP"]
+	path = AX-AMP
+	url = https://github.com/greeme99/AX-AMP.git
+	branch = main
+
+[submodule "AX-HRP"]
+	path = AX-HRP
+	url = https://github.com/greeme99/AX-HRP.git
 	branch = main
 
 [submodule "AX-CRM"]
@@ -37,7 +49,7 @@
 
 [submodule "AX-PP_MRP"]
 	path = AX-PP_MRP
-	url = https://github.com/greeme99/AX-PP_MRP.git
+	url = https://github.com/greeme99/AX-FPnMRP.git
 	branch = main
 
 [submodule "AX-SCM"]
@@ -76,8 +88,6 @@
 	branch = main
 
 # ── 서드파티 (하네스 백업 내부에 벤더링된 외부 저장소) ──
-# 사용자 자산이 아니라 Claude/Codex 가 설치한 외부 마켓플레이스·스킬 모음이다.
-# gitlink 로만 기록되어 있어 `git submodule status` 가 오류를 냈으므로 정식 등록한다.
 
 [submodule "harness-marketplace"]
 	path = harness_backup/global_claude/plugins/marketplaces/harness-marketplace

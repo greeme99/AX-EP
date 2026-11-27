@@ -2,8 +2,8 @@
 
 ## 핸드오프 메타데이터
 - **생성 일시**: 2026-08-06
-- **저장소**: https://github.com/greeme99/AX-Portal
-- **백업 아카이브**: AX-Portal_Handoff.zip
+- **저장소**: https://github.com/greeme99/AX-EP
+- **백업 아카이브**: AX-EP_Handoff.zip
 
 ---
 
@@ -20,7 +20,7 @@
    - `HANDOFF_CONTEXT.md` 생성을 통해 11개 핵심 모듈 구조 및 복원 방법 표준화
 
 4. **아카이브 압축 및 GitHub 동기화 준비**
-   - 전체 지침/하네스 패키지 포함 `AX-Portal_Handoff.zip` 생성
+   - 전체 지침/하네스 패키지 포함 `AX-EP_Handoff.zip` 생성
    - GitHub remote 커밋 및 푸시 연동
 
 ---

@@ -1,6 +1,6 @@
-# Enterprise Digital Platform (AX-Portal) & Multi-Agent Workspace
+# Enterprise Digital Platform (AX-EP) & Multi-Agent Workspace
 
-본 프로젝트는 전자제조기업의 전체 가치 사슬을 통합하는 **AX-Portal (Enterprise Digital Operating System)** 플랫폼 및 **Claude / Codex Multi-Agent 하네스 시스템**입니다.
+본 프로젝트는 전자제조기업의 전체 가치 사슬을 통합하는 **AX-EP (Enterprise Digital Operating System)** 플랫폼 및 **Claude / Codex Multi-Agent 하네스 시스템**입니다.
 
 ---
 
@@ -34,22 +34,12 @@ workspace/
 ├── HARNESS.md                   하네스 연동 및 가버넌스 가이드
 ├── HANDOFF_CONTEXT.md           이어서 개발하기 컨텍스트 및 모듈 가이드
 ├── SESSION_HANDOFF.md           세션 핸드오프 정보 및 이행 기록
-├── WINDOWS-MIGRATION.md         macOS -> Windows 이행 기록 및 트러블슈팅
-├── scripts-win/                 **Windows 정본 스크립트** (2026-08-31~)
-│   ├── restore_env.ps1            하네스 복원 (기존 설정 자동 백업)
-│   ├── setup-windows.ps1          툴체인 점검 + 의존성 설치 + venv 생성
-│   ├── start-all-servers.ps1      전체 서비스 구동 (-Only, -NoBrowser)
-│   ├── stop-all-servers.ps1       포트 기준 선별 종료
-│   ├── healthcheck.ps1            서비스 HTTP 응답 확인
-│   ├── verify-windows.ps1         이행 상태 검증
-│   ├── verify-clone.ps1           신규 clone 재현성 검증
-│   ├── purge-mac-artifacts.ps1    macOS 산출물 제거
-│   ├── init-agents.ps1            Claude Agent 구조 초기화
-│   └── init-codex.ps1             Codex Project 지침 초기화
-├── restore_env.sh               (macOS/Linux/WSL 용 — 보존)
-├── start-all-servers.sh         (macOS/Linux/WSL 용 — 보존)
-├── init-agents.sh               (macOS/Linux/WSL 용 — 보존)
-├── init-codex.sh                (macOS/Linux/WSL 용 — 보존)
+├── restore_env.sh               타 PC 전역/프로젝트 환경 복원 스크립트
+├── start-all-servers.sh         전체 서비스 모듈 통합 실행 스크립트 (macOS/Linux)
+├── start-all-servers.ps1        전체 서비스 모듈 통합 실행 스크립트 (Windows)
+├── stop-all-servers.ps1         전체 서비스 종료 스크립트 (Windows)
+├── init-agents.sh               Claude Agent 구조 초기화 스크립트
+├── init-codex.sh                Codex Project 지침 초기화 스크립트
 ├── harness_backup/              Claude/Codex/Gemini 전역 및 프로젝트 설정 백업
 ├── .agent-templates/            Claude Agent 공통 템플릿
 ├── .codex-templates/            Codex Agent 공통 템플릿
@@ -84,59 +74,40 @@ workspace/
    - `HANDOFF_CONTEXT.md` 및 `SESSION_HANDOFF.md` 작성을 통한 E2E 모듈 상태 공유
 
 4. **아카이브 압축 및 GitHub 저장소 동기화**
-   - 전체 핸드오프 아카이브 패키지 `AX-Portal_Handoff.zip` (151MB) 생성
-   - GitHub 원격 저장소 (`https://github.com/greeme99/AX-Portal.git`) 푸시 완료
+   - 전체 핸드오프 아카이브 패키지 `AX-EP_Handoff.zip` (151MB) 생성
+   - GitHub 원격 저장소 (`https://github.com/greeme99/AX-EP.git`) 푸시 완료
 
 ---
 
 ## 4. 다른 PC에서 이어받아 개발하는 방법 (Quick Start)
 
-> **정본 환경은 Windows 입니다** (2026-08-31 이행 완료).
-> 상세 절차·트러블슈팅은 `HANDOFF_CONTEXT.md` §3, 이행 기록은 `WINDOWS-MIGRATION.md` 참고.
+새로운 PC에서 프로젝트를 다운로드하고 개발 환경 및 하네스 지침을 복원하는 단계입니다.
 
-### Windows (정본)
-
-```powershell
-# 1) Clone — 서브모듈 12개 포함 (--recurse-submodules 필수)
-git clone --recurse-submodules https://github.com/greeme99/AX-Portal.git
-cd AX-Portal
-
-# 2) 하네스 복원 (%USERPROFILE%\.claude, .codex, .gemini\config)
-powershell -ExecutionPolicy Bypass -File scripts-win\restore_env.ps1
-
-# 3) 의존성 설치 (Node 7개 워크스페이스 + Prisma + Python venv)
-powershell -ExecutionPolicy Bypass -File scripts-win\setup-windows.ps1
-
-# 4) 검증 후 기동
-powershell -ExecutionPolicy Bypass -File scripts-win\verify-windows.ps1
-powershell -ExecutionPolicy Bypass -File scripts-win\start-all-servers.ps1
-```
-
-**사전 요구**: Node 20+ / Git / **Python 3.12** (`winget install Python.Python.3.12`)
-Python 3.13+ 는 `psycopg2-binary` 휠이 없어 실패합니다.
-
-**권장 사전 설정** — 관리자 PowerShell 에서 1회 실행 후 재부팅 (pnpm 경로 260자 초과 방지):
-
-```powershell
-New-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem" -Name LongPathsEnabled -Value 1 -PropertyType DWORD -Force
-```
-
-### macOS / Linux / WSL
-
+### 1단계. GitHub Repository Clone
 ```bash
-git clone --recurse-submodules https://github.com/greeme99/AX-Portal.git
-cd AX-Portal
-chmod +x restore_env.sh && ./restore_env.sh
-./start-all-servers.sh   # WS= 변수를 자신의 경로로 수정 후 사용
+git clone https://github.com/greeme99/AX-EP.git
+cd AX-EP
 ```
 
-### 복원 검증
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts-win\verify-clone.ps1
+### 2단계. 복원 스크립트 실행 (원클릭 환경 복구)
+아래 명령어를 실행하면 `harness_backup` 폴더의 지침 및 전역 설정이 새 PC의 `~/.claude`, `~/.codex`, `~/.gemini/config` 경로로 자동 설정됩니다.
+```bash
+chmod +x restore_env.sh
+./restore_env.sh
 ```
 
-### Agent & Codex 세션 시작
+### 3단계. 서비스 서버 구동 및 개발 재개
+```bash
+./start-all-servers.sh
+```
+
+> **Windows PC에서 이어받는 경우**: 위 1~3단계는 macOS/Linux 기준이다.
+> Windows에서는 `restore_env.sh`를 실행하지 말고 (기존 전역 하네스를 덮어쓴다),
+> `HANDOFF_CONTEXT.md`의 **5장 "Windows 환경에서 이어서 개발하기"**를 따른다.
+> 요약: `git config core.fileMode false` 등 Git 정규화 → `node_modules`/`.venv` 재설치
+> (macOS 네이티브 바이너리는 Windows에서 동작하지 않음) → `.\start-all-servers.ps1` 구동.
+
+### 4단계. Agent & Codex 세션 시작
 - **Claude 세션**: 작업하려는 모듈 디렉터리(예: `AX-WMS`)에서 Claude를 실행하면 상위 `CLAUDE.md`와 계층별 지침이 자동 병합됩니다.
 - **Codex 세션**: 모듈 내부의 `AGENTS.md` 및 `.codex-templates` 기준선을 바탕으로 개발 작업을 이어받아 수행합니다.
 
