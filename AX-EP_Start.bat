@@ -171,7 +171,7 @@ call :start_web "plm-web"   3001 "%APPS%\plm-web"              "npm run dev -- -
 call :start_web "wms-web"   3002 "%APPS%\wms-web"              "npm run dev -- --webpack"
 call :start_web "crm-web"   3003 "%APPS%\crm-web"              "npm run dev -- --webpack"
 call :start_web "qms-web"   3004 "%APPS%\qms-web"              "npm run dev -- --webpack"
-call :start_web "ppmrp-web" 3006 "%ROOT%\AX-PP_MRP"            "npm run dev -- -p 3006"
+call :start_web "ppmrp-web" 3006 "%ROOT%\AX-FPnMRP"            "npm run dev -- -p 3006"
 call :start_web "rnd-web"   3007 "%ROOT%\AX-R&D\apps\web"      "npm run dev -- -p 3007 --webpack"
 call :start_eis_web 3008 "%ROOT%\AX-EIS"
 call :start_web "scm-web"   3009 "%ROOT%\AX-SCM\apps\web"      "npm run dev -- --webpack"

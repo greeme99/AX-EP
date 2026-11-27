@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
     AX-Portal - Windows 개발환경 초기 구성 (macOS 이행용)
 
@@ -137,7 +137,7 @@ if (-not $SkipNode) {
         @{ Label='AX-R&D (pnpm workspace)';      Dir='AX-R&D';               Pm='pnpm' }
         @{ Label='AX-MES / mes-portal';          Dir='AX-MES\mes-portal';    Pm='npm'  }
         @{ Label='AX-MES / api';                 Dir='AX-MES\api';           Pm='npm'  }
-        @{ Label='AX-PP_MRP';                    Dir='AX-PP_MRP';            Pm='npm'  }
+        @{ Label='AX-FPnMRP';                    Dir='AX-FPnMRP';            Pm='npm'  }
         @{ Label='AX-ERP / prototype frontend';  Dir='AX-ERP\prototype\frontend'; Pm='npm' }
     )
 
@@ -160,7 +160,7 @@ if (-not $SkipNode) {
     # npx 는 전역/최신 prisma(8.x rc)를 끌어와 'generate' 명령을 못 찾는 경우가 있다.
     # 반드시 워크스페이스에 설치된 로컬 prisma 를 실행한다.
     $PrismaTargets = @(
-        @{ Dir='AX-PP_MRP';           Pm='npm'  }
+        @{ Dir='AX-FPnMRP';           Pm='npm'  }
         @{ Dir='AX-MES\api';          Pm='npm'  }
         @{ Dir='AX-R&D\packages\db';  Pm='pnpm' }
     )

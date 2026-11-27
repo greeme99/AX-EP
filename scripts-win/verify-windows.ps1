@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
     AX-Portal - Windows 이행 검증
 .DESCRIPTION
@@ -56,9 +56,9 @@ if ($ds.Count -gt 0 -or $mx) {
 Write-Host ''
 Write-Host '[3] Windows 네이티브 바이너리 확인' -ForegroundColor White
 $expect = @(
-    @{ Label='PP_MRP tailwind oxide'; Path='AX-PP_MRP\node_modules\@tailwindcss\oxide-win32-x64-msvc' }
-    @{ Label='PP_MRP lightningcss';   Path='AX-PP_MRP\node_modules\lightningcss-win32-x64-msvc' }
-    @{ Label='PP_MRP prisma engine';  Path='AX-PP_MRP\node_modules\.prisma\client\query_engine-windows.dll.node' }
+    @{ Label='PP_MRP tailwind oxide'; Path='AX-FPnMRP\node_modules\@tailwindcss\oxide-win32-x64-msvc' }
+    @{ Label='PP_MRP lightningcss';   Path='AX-FPnMRP\node_modules\lightningcss-win32-x64-msvc' }
+    @{ Label='PP_MRP prisma engine';  Path='AX-FPnMRP\node_modules\.prisma\client\query_engine-windows.dll.node' }
     @{ Label='MES api prisma engine'; Path='AX-MES\api\node_modules\.prisma\client\query_engine-windows.dll.node' }
 )
 foreach ($e in $expect) {
@@ -72,7 +72,7 @@ Write-Host ''
 Write-Host '[4] 워크스페이스 설치 상태' -ForegroundColor White
 $ws = @(
     'AX-Platform\platform','AX-SCM','AX-R&D','AX-MES\mes-portal',
-    'AX-MES\api','AX-PP_MRP','AX-ERP\prototype\frontend'
+    'AX-MES\api','AX-FPnMRP','AX-ERP\prototype\frontend'
 )
 foreach ($w in $ws) {
     $p = Join-Path $Root ($w + '\node_modules')

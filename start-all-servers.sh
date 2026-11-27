@@ -81,7 +81,7 @@ if port_in_use 3006; then
   echo "[SKIP] PP/MRP 이미 실행 중 (3006)"
 else
   echo "[START] PP/MRP (3006)..."
-  cd "$WS/AX-PP_MRP"
+  cd "$WS/AX-FPnMRP"
   nohup npm run dev -- -p 3006 > "$LOG_DIR/ppmrp.log" 2>&1 &
   echo "  PID: $!"
 fi

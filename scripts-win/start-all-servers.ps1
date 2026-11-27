@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
     AX 통합 포털 - 전체 서버 일괄 구동 (Windows 네이티브)
 
@@ -46,7 +46,7 @@ $Services = @(
     @{ Name='WMS';    Port=3002; Dir='AX-Platform\platform\apps\wms-web';      Kind='pnpm';   Args=@('run','dev') }
     @{ Name='CRM';    Port=3003; Dir='AX-Platform\platform\apps\crm-web';      Kind='pnpm';   Args=@('run','dev') }
     @{ Name='QMS';    Port=3004; Dir='AX-Platform\platform\apps\qms-web';      Kind='pnpm';   Args=@('run','dev') }
-    @{ Name='PPMRP';  Port=3006; Dir='AX-PP_MRP';                              Kind='npm';    Args=@('run','dev','--','-p','3006') }
+    @{ Name='PPMRP';  Port=3006; Dir='AX-FPnMRP';                              Kind='npm';    Args=@('run','dev','--','-p','3006') }
     # pnpm 은 npm 과 달리 '--' 구분자가 필요 없다.
     # '--' 를 붙이면 next 가 그 뒤 인자를 프로젝트 디렉터리로 오인한다.
     @{ Name='RND';    Port=3007; Dir='AX-R&D\apps\web';                        Kind='pnpm';   Args=@('run','dev','-p','3007') }

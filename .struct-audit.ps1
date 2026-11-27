@@ -19,7 +19,7 @@ Get-ChildItem -Path $root -Force | Sort-Object Name | ForEach-Object {
 
 W ""
 W "## MODULE ROOT CONTENTS (each AX-* : direct children)"
-foreach ($d in 'AX-Platform','AX-CRM','AX-PLM','AX-R&D','AX-PP_MRP','AX-SCM','AX-ERP','AX-MES','AX-QMS','AX-WMS','AX-EIS','Project_document') {
+foreach ($d in 'AX-Platform','AX-CRM','AX-PLM','AX-R&D','AX-FPnMRP','AX-SCM','AX-ERP','AX-MES','AX-QMS','AX-WMS','AX-EIS','Project_document') {
   $p = Join-Path $root $d
   W ""
   W "### $d"

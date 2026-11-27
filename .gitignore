@@ -20,7 +20,6 @@ tmp/
 .ax-portal-logs/
 .server-logs/
 *.zip
-AX-FPnMRP/
 harness_backup/global_codex/plugins/
 harness_backup/global_codex/packages/
 harness_backup/global_claude/projects/

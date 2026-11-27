@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
     AX-Portal - 신규 clone 재현성 검증
 .DESCRIPTION
@@ -24,7 +24,7 @@ Write-Host '============================================================' -Foreg
 & git clone --recurse-submodules -q https://github.com/greeme99/AX-Portal.git $Work 2>&1 |
     ForEach-Object { Write-Host ('  ' + $_) -ForegroundColor DarkGray }
 
-$mods = @('AX-CRM','AX-EIS','AX-ERP','AX-MES','AX-PLM','AX-PP_MRP',
+$mods = @('AX-CRM','AX-EIS','AX-ERP','AX-MES','AX-PLM','AX-FPnMRP',
           'AX-Platform','AX-QMS','AX-R&D','AX-SCM','AX-WMS','Project_document')
 
 Write-Host ''

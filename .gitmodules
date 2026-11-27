@@ -47,8 +47,8 @@
 	url = https://github.com/greeme99/AX-RnD.git
 	branch = main
 
-[submodule "AX-PP_MRP"]
-	path = AX-PP_MRP
+[submodule "AX-FPnMRP"]
+	path = AX-FPnMRP
 	url = https://github.com/greeme99/AX-FPnMRP.git
 	branch = main
 

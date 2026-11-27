@@ -1,4 +1,4 @@
-﻿# AX 전체 시스템 일괄 구동 스크립트 (Windows / PowerShell)
+# AX 전체 시스템 일괄 구동 스크립트 (Windows / PowerShell)
 # macOS 판(start-all-servers.sh)과 동일한 서비스/포트 구성을 사용한다.
 # 워크스페이스 경로는 스크립트 위치에서 자동으로 잡는다 (하드코딩 없음).
 
@@ -75,7 +75,7 @@ Start-Service-Entry -Name 'QMS 워크벤치' -Port 3004 -WorkDir 'AX-Platform\pl
   -Exe $npm -ExeArgs @('run','dev') -Log 'qms'
 
 # 7. PP/MRP (3006)
-Start-Service-Entry -Name 'PP/MRP' -Port 3006 -WorkDir 'AX-PP_MRP' `
+Start-Service-Entry -Name 'PP/MRP' -Port 3006 -WorkDir 'AX-FPnMRP' `
   -Exe $npm -ExeArgs @('run','dev','--','-p','3006') -Log 'ppmrp'
 
 # 8. R&D Web (3007)
