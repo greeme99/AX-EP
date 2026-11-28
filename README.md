@@ -1,120 +1,129 @@
-# Enterprise Digital Platform (AX-EP) & Multi-Agent Workspace
+# AX-EP (Enterprise Digital Operating System)
 
-본 프로젝트는 전자제조기업의 전체 가치 사슬을 통합하는 **AX-EP (Enterprise Digital Operating System)** 플랫폼 및 **Claude / Codex Multi-Agent 하네스 시스템**입니다.
+> **"우리는 ERP를 구축하는 것이 아니라, Enterprise Digital Operating System을 구축한다."**
 
----
-
-## 1. 프로젝트 개요 및 도메인 구성
-
-본 플랫폼은 전자제조기업의 11개 핵심 업무 도메인을 End-to-End로 통합하여 실시간 운영 및 AI 기반 의사결정을 지원합니다.
-
-### 11개 핵심 서비스 모듈
-- **AX-Platform**: 공통 프론트엔드/백엔드 공유 패키지, 인증 및 공통 서비스 하반
-- **AX-CRM**: 고객 관계 관리 및 영업 파이프라인
-- **AX-PLM**: 제품 수명주기 관리 (독립 Core Domain)
-- **AX-R&D**: 연구개발 및 기술 자산 관리
-- **AX-PP_MRP**: 수요 예측, S&OP, MPS, MRP 통합 생산 계획
-- **AX-SCM**: 구매 및 공급망 관리
-- **AX-ERP**: 모듈별 업무 백본 및 통합 재무/자산 관리
-- **AX-MES**: 제조 실행 시스템 및 실시간 공정 제어
-- **AX-QMS**: 품질 관리 및 분석
-- **AX-WMS**: 창고 및 물류 관리
-- **AX-EIS**: 경영진 의사결정 지원 BI 시스템
+전자제조기업의 전 핵심 가치 사슬(Sales → PLM → R&D → APS/MRP → SCM → MES → Quality → WMS → ERP → EIS)을 통합하는 **AI 기반 Enterprise Digital Platform**과 **Antigravity · Codex · Claude 멀티에이전트 협업 워크스페이스**입니다.
 
 ---
 
-## 2. Multi-Agent & Codex 하네스 구조
+## 1. 플랫폼 개요 및 16개 저장소 · 포트 토폴로지
 
-Planner → Executor → Evaluator 3-Agent 워크플로우와 Codex TF 가버넌스 지침이 상호 보완적으로 작동하도록 설계되어 있습니다.
+루트 저장소 `greeme99/AX-EP.git` 아래 **15개 독립 서브모듈 레포지토리**가 `.gitmodules` 로 연결되어 있습니다.
 
-```
-workspace/
-├── CLAUDE.md                    전역 코딩 규칙 및 지침
-├── AGENTS.md                    Codex/LLM 코딩 실수 방지 10조 및 TF 규칙
-├── HARNESS.md                   하네스 연동 및 가버넌스 가이드
-├── HANDOFF_CONTEXT.md           이어서 개발하기 컨텍스트 및 모듈 가이드
-├── SESSION_HANDOFF.md           세션 핸드오프 정보 및 이행 기록
-├── restore_env.sh               타 PC 전역/프로젝트 환경 복원 스크립트
-├── start-all-servers.sh         전체 서비스 모듈 통합 실행 스크립트 (macOS/Linux)
-├── start-all-servers.ps1        전체 서비스 모듈 통합 실행 스크립트 (Windows)
-├── stop-all-servers.ps1         전체 서비스 종료 스크립트 (Windows)
-├── init-agents.sh               Claude Agent 구조 초기화 스크립트
-├── init-codex.sh                Codex Project 지침 초기화 스크립트
-├── harness_backup/              Claude/Codex/Gemini 전역 및 프로젝트 설정 백업
-├── .agent-templates/            Claude Agent 공통 템플릿
-├── .codex-templates/            Codex Agent 공통 템플릿
-├── codex-support/               Codex 틱/검수 헬퍼 가드 스크립트
-├── Project_document/            아키텍처 설계서, ADR, 도메인 사양서
-└── <AX-Module>/                 각 업무 도메인별 개별 시스템 모듈
-    ├── CLAUDE.md                모듈별 스택 및 지침
-    ├── AGENTS.md                모듈별 Codex 규칙
-    └── domains/<domain>/
-        ├── context.md           도메인 범위 정의
-        ├── task-plan.md         태스크 계획
-        ├── checklist.md         진행 상황 체크리스트
-        └── context-notes.md     작성 결정 로그
-```
+### 1.1 Mother · 플랫폼 공통 인프라 (4개 저장소)
+
+| 모듈 | 저장소 (`greeme99/*`) | Web | Backend API | 주요 역할 |
+|---|---|---:|---:|---|
+| **`AX-EP` (Root)** | `AX-EP` | `3010` | - | 통합 포털 진입점 · All-in-One 런처 · 하네스/문서 루트 |
+| **`AX-Platform`** | `AX-Platform` | `3010` | MDM `4010` · Archive `4050` | 공통 UI 스크립트(`ax-common.js`), 표준 규칙집(`dev-standards.md`), Rust 크레이트(`services/ax-*`), Keycloak(`8081`), PostgreSQL(`15432`) |
+| **`AX-IMP`** | `AX-IMP` | `3011` (`imp.html`) | `4110` (Rust) | IT Management Portal — SSO 정책 · I/F 관제 · 개발 표준 규칙집 관리 |
+| **`AX-AMP`** | `AX-AMP` | `3012` (`amp.html`) | `4120` (Rust) | Admin Management Portal — RBAC 권한 · 테넌트 · 마스터 관리 |
+| **`AX-HRP`** | `AX-HRP` | `3013` (`hrp.html`) | `4130` (Rust) | Human Resource Portal — 인사·조직·근태·급여 SSOT |
+
+### 1.2 기간 업무 시스템 · 설계 문서 (12개 저장소)
+
+| 모듈 | 저장소 (`greeme99/*`) | Web | Backend API | Keycloak Client | 비고 |
+|---|---|---:|---:|---|---|
+| **`AX-FPnMRP`** | `AX-FPnMRP` | `3006` | `4140` (Rust) | `(예정) ax-fpnmrp-web` | 구 `AX-PP_MRP` 리네임 · **Asprova APS+SCP 벤치마크** (`frePPLe` + `OR-Tools CP-SAT` + `Timefold` 3-Tier 엔진) |
+| **`AX-ERP`** | `AX-ERP` | `5183` | `4020`, `8000` | `ax-erp-web` | 재무·구매·물류·회계 백본 |
+| **`AX-MES`** | `AX-MES` | `3000` | `4000` | `ax-mes-web` | 제조 실행 · 공정 제어 · 공통 알람/사이드바 기준 |
+| **`AX-PLM`** | `AX-PLM` | `3001` | `4040` | `(예정) ax-plm-web` | 제품 수명주기 관리 (독립 Core Domain) |
+| **`AX-WMS`** | `AX-WMS` | `3002` | `4030` | `(예정) ax-wms-web` | 창고 · 입출고 · 물류 실행 |
+| **`AX-CRM`** | `AX-CRM` | `3003` | `4060` | `(예정) ax-crm-web` | 고객 · 영업 파이프라인 · CS |
+| **`AX-QMS`** | `AX-QMS` | `3004` | `4070` | `(예정) ax-qms-web` | 검사기준 · SPC · 품질 운영 |
+| **`AX-R&D`** | `AX-RnD` | `3007` | `4080` | `ax-rnd-web` | 연구개발 · 기술 자산 (폴더명 `AX-R&D`, 원격 `AX-RnD.git`) |
+| **`AX-EIS`** | `AX-EIS` | `3008` | `4100` | `(예정) ax-eis-web` | 경영 대시보드 · TV/모니터 프리젠테이션 시나리오 모드 (`[H]` 단축키 HUD) |
+| **`AX-SCM`** | `AX-SCM` | `3009` | `4090` | `(예정) ax-scm-web` | 공급망 계획 · SOP · 예외 관제 |
+| **`Project_document`** | `Project_document` | - | - | - | `EDP-SPEC-001 ~ 029`, ADR, 통합개발계획서 |
 
 ---
 
-## 3. 최근 핸드오프 패키징 작업 내용 요약
+## 2. 전사 개발 표준 (`AX-EP-STD-001 v1.3`) 및 기술 스택
 
-다른 PC에서도 동일한 에이전트 지침과 하네스 설정 환경에서 연속적으로 개발할 수 있도록 다음 백업 및 컨텍스트 구성을 완료했습니다.
+단일 기준 문서는 [dev-standards.md](AX-Platform/platform/apps/all-in-one-portal/dev-standards.md) 이며, 전 모듈 UI 표준은 [ax-common.js](AX-Platform/platform/apps/all-in-one-portal/ax-common.js) 가 한 줄 로드로 일괄 주입합니다.
 
-1. **Claude/Codex/Gemini 전역 및 프로젝트 설정 집계 (`harness_backup/`)**
-   - Claude Global (`~/.claude/` 지침, agents, hooks, skills, plugins)
-   - Codex Global (`~/.codex/` config.toml, rules, skills, ambient-suggestions, memories)
-   - Gemini Global (`~/.gemini/config/` skills, mcp_config.json)
-   - Workspace 레벨 지침 및 하네스 템플릿 일체
-
-2. **자동 환경 복원 스크립트 구현 (`restore_env.sh`)**
-   - 백업된 지침을 새 PC의 사용자 홈 디렉터리로 복사/동기화하는 자동화 스크립트 제공
-
-3. **이어서 개발하기 가이드 문서 보강**
-   - `HANDOFF_CONTEXT.md` 및 `SESSION_HANDOFF.md` 작성을 통한 E2E 모듈 상태 공유
-
-4. **아카이브 압축 및 GitHub 저장소 동기화**
-   - 전체 핸드오프 아카이브 패키지 `AX-EP_Handoff.zip` (151MB) 생성
-   - GitHub 원격 저장소 (`https://github.com/greeme99/AX-EP.git`) 푸시 완료
+- **UI 공통 표준 (`STD-UI-00 ~ 09`)**
+  - `STD-UI-00` — 3단 레이아웃(60px GNB `#111b3d`, 52px 메뉴 탭바 `#1b2a57`, 사이드바 `#1b2a57`), 한국어 문장 끝 콜론 금지
+  - `STD-UI-01 ~ 05` — 최근 접속 메뉴 5개 공유 바, `AX-EP` 홈 이동 버튼, `0.9rem`/`700` 탭 폰트, 환경설정 단일 라이트·다크 테마 토글(공식 시맨틱 팔레트), 집 SVG 홈 아이콘
+  - `STD-UI-06` — 글로벌 4대 영역 사용자 메뉴(내 정보·업무 기본값·환경 설정·지원/로그아웃) 및 포털 모듈 열기 방식(`openMode` 현재 창 대체/새 창) 전환
+  - `STD-UI-08` — 좌측 사이드바 `PanelLeft` 접기·펼치기 + 드래그 폭 조절(`140~480px`, `140px` 미만 자동 접힘, `ax_sidebar_w` 쿠키 동기화)
+  - `STD-UI-09` — GNB 우측 공통 공지·알람 종 센터(`window.AX_NOTIFICATIONS` 연동)
+- **인증 표준 (`STD-AUTH-01 ~ 06`)** — Keycloak(`8081`) OIDC Authorization Code + PKCE(`openid email profile ax-claims`) 단일 계정 인증
+- **Rust 백엔드 표준 (`EDP-SPEC-028` · `EDP-SPEC-029`)** — `Axum 0.7` + `Tokio 1.38` + `SQLx 0.8`(PostgreSQL `:15432`) + `jsonwebtoken 9.3`(JWKS 1ms 캐시) + CloudEvents v1.0(`:4050`), `AX-FPnMRP` 3-Tier(`frePPLe` + `OR-Tools CP-SAT` + `Timefold`) 순수 Rust 수리 엔진
 
 ---
 
-## 4. 다른 PC에서 이어받아 개발하는 방법 (Quick Start)
+## 3. 새 PC Quick Start (Clean Clone · Windows · `D:` 드라이브 · WSL2)
 
-새로운 PC에서 프로젝트를 다운로드하고 개발 환경 및 하네스 지침을 복원하는 단계입니다.
+새 PC에서는 구버전 소스를 수동 병합하지 않고 **GitHub Clean Clone + 부트스트랩 스크립트**로 일괄 구축합니다. 상세 가이드는 [ORCA-ORCHESTRATION-GUIDE.md](ORCA-ORCHESTRATION-GUIDE.md) 및 [WINDOWS-MIGRATION.md](WINDOWS-MIGRATION.md) 를 참고합니다.
 
-### 1단계. GitHub Repository Clone
-```bash
-git clone https://github.com/greeme99/AX-EP.git
-cd AX-EP
+### 3.1 Windows / `D:\Workspace\AX-EP` 원클릭 이행 절차
+
+```powershell
+# 1) Git 전역 정규화 (Windows 실행비트·개행·긴 경로 오탐 방지)
+git config --global core.filemode false
+git config --global core.autocrlf false
+git config --global core.longpaths true
+git config --global core.quotepath false
+git config --global init.defaultBranch main
+
+# 2) 루트 + 15개 서브모듈 일괄 클론
+git clone --recurse-submodules https://github.com/greeme99/AX-EP.git D:\Workspace\AX-EP
+cd D:\Workspace\AX-EP
+git submodule foreach --recursive "git checkout main 2>/dev/null || true"
+
+# 3) 반자동 부트스트랩 (32GB .wslconfig, Google Drive .env/DB 복원, Node/Prisma/Python 재설치, Rust 테스트)
+powershell -ExecutionPolicy Bypass -File .\scripts-win\bootstrap-new-pc.ps1 `
+  -WorkspaceRoot "D:\Workspace" `
+  -GDriveMigrationDir "G:\내 드라이브\AX-EP_PC_Migration_20261127" `
+  -SkipClone
 ```
 
-### 2단계. 복원 스크립트 실행 (원클릭 환경 복구)
-아래 명령어를 실행하면 `harness_backup` 폴더의 지침 및 전역 설정이 새 PC의 `~/.claude`, `~/.codex`, `~/.gemini/config` 경로로 자동 설정됩니다.
-```bash
-chmod +x restore_env.sh
-./restore_env.sh
-```
+- **`C:` 드라이브 용량 절약 팁.** Rust/pnpm/npm/pip 캐시와 공용 Cargo 빌드 대상은 `D:\DevCache` 로 분리(`CARGO_TARGET_DIR=D:\DevCache\cargo-target`)하면 4대 Rust 서비스 빌드 시 약 6GB를 절감합니다.
+- **Google Drive 미업로드 이행 번들.** `.env*`, 로컬 SQLite DB(`erp.db`, `dev.db`) 및 `.gitignore` 제외 파일은 `G:\내 드라이브\AX-EP_PC_Migration_20261127\` 내 `restore-from-gdrive.ps1` 로 원본 상대경로에 자동 복원됩니다.
+- **선별 서버 기동 (32GB 권장).**
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File .\AX-Platform\platform\infra\keycloak\sync-sso-local.ps1
+  powershell -ExecutionPolicy Bypass -File .\scripts-win\start-all-servers.ps1 -Root "D:\Workspace\AX-EP" -Only EP,FPnMRP,MES,ERP,EIS -NoBrowser
+  ```
 
-### 3단계. 서비스 서버 구동 및 개발 재개
-```bash
-./start-all-servers.sh
-```
+### 3.2 WSL2 Ubuntu(`D:` 드라이브 `ext4.vhdx`) 활용 시
 
-> **Windows PC에서 이어받는 경우**: 위 1~3단계는 macOS/Linux 기준이다.
-> Windows에서는 `restore_env.sh`를 실행하지 말고 (기존 전역 하네스를 덮어쓴다),
-> `HANDOFF_CONTEXT.md`의 **5장 "Windows 환경에서 이어서 개발하기"**를 따른다.
-> 요약: `git config core.fileMode false` 등 Git 정규화 → `node_modules`/`.venv` 재설치
-> (macOS 네이티브 바이너리는 Windows에서 동작하지 않음) → `.\start-all-servers.ps1` 구동.
-
-### 4단계. Agent & Codex 세션 시작
-- **Claude 세션**: 작업하려는 모듈 디렉터리(예: `AX-WMS`)에서 Claude를 실행하면 상위 `CLAUDE.md`와 계층별 지침이 자동 병합됩니다.
-- **Codex 세션**: 모듈 내부의 `AGENTS.md` 및 `.codex-templates` 기준선을 바탕으로 개발 작업을 이어받아 수행합니다.
+Windows NTFS(`/mnt/d/...`) 대신 Ubuntu 내부 `~/workspace/AX-EP` 에 클론하면 Visual Studio Build Tools 없이 `build-essential pkg-config libssl-dev` 만으로 Rust 4대 서비스와 `.sh` 스크립트 전체가 고속 네이티브로 실행됩니다.
 
 ---
 
-## 5. 핵심 개발 및 수용 원칙
+## 4. Orca × 3대 CLI 멀티에이전트 오케스트레이션 체계
 
-- **Business First**: 기술보다 비즈니스 프로세스와 아키텍처를 우선합니다.
-- **최소 클릭 최대 효율**: 불필요한 단계를 배제하고 최적화된 하위 단위 태스크로 수행합니다.
-- **단순성 및 외과적 변경**: 과설계를 금지하며 요청된 범위 내에서 최소한의 코드 변경을 유지합니다.
+Orca 워크스페이스에서 Git Worktree 로 작업을 격리하고 **Antigravity (`agy`)** 를 메인 오케스트레이터로, **Codex (`codex`)** 와 **Claude (`claude`)** 를 전문 실행 워커로 운영합니다.
+
+| 역할 | CLI | 소유 및 쓰기 범위 | 절대 비간섭 범위 |
+|---|---|---|---|
+| **메인 오케스트레이터** | `agy` | `Project_document/`, `all-in-one-portal/`(`ax-common.js`, `dev-standards.md`), 루트 `AX-EP`(`.gitmodules`), E2E 관통 검증 및 최종 병합·Push | 타 에이전트 진행 중 Worktree |
+| **Rust · 시스템 워커** | `codex` | `AX-Platform/services/ax-{imp,amp,hrp,fpnmrp}`, `AX-IMP`, `AX-AMP`, `AX-HRP`, `codex-support/` | `CLAUDE.md`, `.claude/`, `platform/packages/` |
+| **도메인 풀스택 워커** | `claude` | `AX-ERP`, `AX-MES`, `AX-SCM`, `AX-R&D`, `AX-PLM/WMS/CRM/QMS`, `AX-FPnMRP`(Web), `.claude/` | `codex-support/`, `AX-Platform/services/ax-*` |
+
+### 핵심 개발 · 비용 최적화 원칙 (`/cost-engineering` & 코딩 10조)
+1. **Business & Architecture First.** 항상 `Business → Process → Domain → Data → Event → API → UI → Code` 순으로 설계합니다.
+2. **선행 명확화 및 단순성.** 모호한 스펙은 `grill-me` 로 먼저 확정하고, `ponytail`(최소 구현) + `caveman`(핵심 Diff·검증 위주 응답)으로 과설계와 토큰 낭비를 차단합니다.
+3. **온디맨드 로딩 · 과다 압축 금지.** 매 턴 전체 지침 재읽기와 불필요한 `/compact` 를 금지하며, 세션 전환 시에만 `HANDOFF_CONTEXT.md` 또는 `ai-memory` 핸드오프로 핵심 상태를 인계합니다.
+4. **외과적 변경 및 검증 후 완료.** 요청과 직결된 범위만 수정하고, 모든 변경 뒤 테스트(`cargo test` / `vitest` / `tsc` / `pytest`) 실행 결과를 확인한 뒤 시맨틱 커밋합니다.
+
+---
+
+## 5. 주요 운영 스크립트 · 문서 일람
+
+```text
+AX-EP/
+├── README.md                        플랫폼 및 멀티에이전트 종합 안내 (본 문서)
+├── ORCA-ORCHESTRATION-GUIDE.md      32GB Windows/D:/WSL2 이행 및 Orca(agy·codex·claude) 운영 가이드
+├── WINDOWS-MIGRATION.md             macOS → Windows 이행 기록 및 규칙
+├── AGENTS.md / CLAUDE.md            전역 코딩 10조, Cost Engineering, 협업 경계선
+├── .gitmodules / .gitattributes     15개 서브모듈 매핑 및 크로스플랫폼 개행 규약
+└── scripts-win/
+    ├── bootstrap-new-pc.ps1         새 PC 원클릭 부트스트랩 (클론·GDrive 복원·의존성·Rust 테스트)
+    ├── setup-windows.ps1            Node(pnpm/npm), Prisma DLL, Python venv 재구성
+    ├── start-all-servers.ps1        모듈별 선별 서버 기동 (-Only / -NoBrowser)
+    ├── stop-all-servers.ps1         포트 기반 서버 안전 종료
+    └── verify-windows.ps1           Windows 네이티브 바이너리 · Git 설정 검증
+```
