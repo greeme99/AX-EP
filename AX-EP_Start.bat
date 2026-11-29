@@ -10,6 +10,7 @@ REM  Chrome 브라우저에서 AX Platform All-in-One 포털(http://localhost:30
 REM ============================================================================
 
 set "ROOT=%~dp0"
+pushd "%~dp0"
 if "%ROOT:~-1%"=="\" set "ROOT=%ROOT:~0,-1%"
 set "PLATFORM=%ROOT%\AX-Platform\platform"
 set "APPS=%PLATFORM%\apps"

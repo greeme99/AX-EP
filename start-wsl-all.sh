@@ -1,0 +1,77 @@
+#!/usr/bin/env bash
+set -e
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+LOG="$ROOT/.server-logs"
+mkdir -p "$LOG"
+
+# .env.dev 로드 (DB/OIDC 기본값)
+set -a
+[ -f "$ROOT/AX-Platform/platform/.env.dev" ] && source "$ROOT/AX-Platform/platform/.env.dev"
+set +a
+PG_USER="${POSTGRES_USER:-greeme}"
+PG_PASS="${POSTGRES_PASSWORD:-moon4606}"
+PG_DB="${POSTGRES_DB:-axedp}"
+OIDC_ISSUER="${KEYCLOAK_BASE:-http://localhost:8081}/realms/ax-enterprise"
+
+port_up() { ss -tln | grep -q ":$1 "; }
+
+echo "=== [1/4] Docker 인프라(15432, 8081) 기동 ==="
+docker compose -f "$ROOT/AX-Platform/platform/infra/dev/docker-compose.yml" up -d
+docker compose -f "$ROOT/AX-Platform/platform/infra/keycloak/docker-compose.yml" up -d --wait
+
+echo "=== [2/4] Platform API 7종(4010~4070) 기동 ==="
+start_api() {
+  local app=$1 port=$2 schema=$3 auth=$4
+  port_up "$port" && echo "[SKIP] $app :$port" && return
+  (
+    cd "$ROOT/AX-Platform/platform/apps/$app"
+    export PORT="$port" AUTH_MODE="$auth" AX_OIDC_ISSUER="$OIDC_ISSUER"
+    export DATABASE_URL="postgresql://${PG_USER}:${PG_PASS}@127.0.0.1:15432/${PG_DB}?schema=${schema}"
+    export ARCHIVE_URL="http://127.0.0.1:4050/api/v1/internal/events/archive"
+    [ "$app" = "erp" ] && export EVENT_RELAY_MAP='{"com.ax.erp.shipment-instruction.issued.v1":"http://127.0.0.1:4030/api/v1/internal/events/erp-shipment-instruction-issued","com.ax.erp.sales-order.confirmed.v1":"http://127.0.0.1:4060/api/v1/internal/events","com.ax.erp.invoice.issued.v1":"http://127.0.0.1:4060/api/v1/internal/events"}'
+    [ "$app" = "wms" ] && export OUTBOX_TRANSPORT="http" OUTBOX_HTTP_GOODS_ISSUE_URL="http://127.0.0.1:4020/api/v1/internal/events/wms-goods-issue"
+    [ "$app" = "plm" ] && export OUTBOX_TRANSPORT="http" OUTBOX_HTTP_REVISION_RELEASED_URL="http://127.0.0.1:4000/api/internal/events/plm-revision-released"
+    if [ -f dist/main.js ]; then
+      nohup node dist/main.js > "$LOG/api-$app.log" 2>&1 &
+    else
+      nohup npm run start:dev > "$LOG/api-$app.log" 2>&1 &
+    fi
+    echo "[START] $app :$port"
+  )
+}
+start_api mdm 4010 mdm oidc
+start_api erp 4020 erp dual
+start_api wms 4030 wms dual
+start_api plm 4040 plm dual
+start_api archive 4050 archive dual
+start_api crm 4060 crm dual
+start_api qms 4070 qms dual
+
+echo "=== [3/4] 모듈 API (4000, 4080, 4090, 8000) 기동 ==="
+port_up 4000 || (cd "$ROOT/AX-MES/api" && PORT=4000 nohup npm run start:dev > "$LOG/mes-api.log" 2>&1 &)
+port_up 4080 || (cd "$ROOT/AX-R&D/apps/api" && PORT=4080 nohup node dist/main.js > "$LOG/rnd-api.log" 2>&1 &)
+port_up 4090 || (cd "$ROOT/AX-SCM/apps/api" && PORT=4090 nohup npm run start:dev > "$LOG/scm-api.log" 2>&1 &)
+port_up 8000 || (cd "$ROOT/AX-ERP/prototype" && nohup app/.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000 > "$LOG/erp-api.log" 2>&1 &)
+
+echo "=== [4/4] 포털(3010) 및 Web 10종 기동 ==="
+port_up 3010 || (nohup python3 -m http.server 3010 --directory "$ROOT/AX-Platform/platform/apps/all-in-one-portal" > "$LOG/portal.log" 2>&1 &)
+port_up 3008 || (nohup python3 -m http.server 3008 --directory "$ROOT/AX-EIS" > "$LOG/eis.log" 2>&1 &)
+
+start_web() {
+  local name=$1 port=$2 dir=$3
+  port_up "$port" && echo "[SKIP] $name :$port" && return
+  (cd "$dir" && PORT="$port" nohup npm run dev > "$LOG/$name.log" 2>&1 &)
+  echo "[START] $name :$port"
+}
+start_web mes-web   3000 "$ROOT/AX-MES/mes-portal"
+start_web plm-web   3001 "$ROOT/AX-Platform/platform/apps/plm-web"
+start_web wms-web   3002 "$ROOT/AX-Platform/platform/apps/wms-web"
+start_web crm-web   3003 "$ROOT/AX-Platform/platform/apps/crm-web"
+start_web qms-web   3004 "$ROOT/AX-Platform/platform/apps/qms-web"
+start_web ppmrp-web 3006 "$ROOT/AX-FPnMRP"
+start_web rnd-web   3007 "$ROOT/AX-R&D/apps/web"
+start_web scm-web   3009 "$ROOT/AX-SCM/apps/web"
+start_web erp-web   5183 "$ROOT/AX-ERP/prototype/frontend"
+
+sleep 5
+ss -tln | grep -E "300|3010|40[0-9]0|5183|8000|8081|15432"

@@ -2,7 +2,7 @@
 # AX 전체 시스템 일괄 구동 스크립트
 set -e
 
-WS="/Users/greeme/Claude/workspace"
+WS="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 LOG_DIR="$WS/.server-logs"
 mkdir -p "$LOG_DIR"
 
@@ -21,7 +21,7 @@ if port_in_use 3010; then
   echo "[SKIP] All-in-One 포털 이미 실행 중 (3010)"
 else
   echo "[START] All-in-One 포털 (3010)..."
-  cd "$WS/AX-EIS"
+  cd "$WS/AX-Platform/platform/apps/all-in-one-portal"
   nohup python3 -m http.server 3010 > "$LOG_DIR/eis.log" 2>&1 &
   echo "  PID: $!"
 fi
