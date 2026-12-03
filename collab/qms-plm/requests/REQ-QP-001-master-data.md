@@ -28,6 +28,7 @@ QMS는 응답을 5분 캐시한다. 필드 이름·의미·상태 값(DRAFT/ACTI
 | R6 | 제품군(productGroup) 코드 체계와 목록 API | 협력사 평가표·불량 Pareto의 제품군별 집계, 품목군별 목표 PPM | 중간 |
 | R7 | EBOM 구성품 조회(제품 → 부품 제품 ID·수량, 리비전 기준) | 수입검사 대상 부품 판단, 역추적(Genealogy) 검증 | 낮음 |
 | R8 | 승인 협력사 목록(AVL)의 원천 확인: PLM인지 SCM인지 | SCAR·평가표의 협력사-품목 관계 | 낮음(질의) |
+| R9 | (B-03 F-01, 결함 후보) `GET /search` DB 모드는 주체의 `project_ids`가 비면 project part를 거르지 않는데 `enforce_part_scope`는 같은 part를 404로 막는다(`main.py` search_parts의 `if principal.project_ids:` 분기). 비관리자·project 범위 없음이면 `project_id IS NULL`만 반환하도록 상세 범위와 맞춰 주기 바람. OpenSearch 경로는 `enforce_part_scope`로 걸러 일치 | project part 번호·이름이 범위 밖 주체에 노출. QMS는 검색 결과에서 project part를 임시 제외(B-03) | 높음(범위 불일치) |
 
 ## 3. 통일 기준정보 체계 제안 (협의 후 DEC로 확정)
 
@@ -53,3 +54,4 @@ QMS는 응답을 5분 캐시한다. 필드 이름·의미·상태 값(DRAFT/ACTI
 3. PLM 리비전 RELEASED → QMS 검사기준 리비전 확인 422/통과.
 4. PLM 중지 → QMS 쓰기 503, 화면 표시 유지.
 QMS 쪽 Mock 기준 검증: `apps/qms/tests/e2e/reference-e2e.mjs`(Mock PLM `mock-plm.mjs`) 5/5.
+실 PLM 관통(Keycloak 대신 시험용 IdP): `collab/qms-plm/tests/b03-e2e.mjs` 7/7(2026-12-03). 1·3·4번 대응, 2번(OBSOLETE 전환 후 캐시 5분)은 R5 이벤트 결정 후 추가. 실 Keycloak은 B-02(B-PC).
