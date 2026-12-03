@@ -1,0 +1,11 @@
+# 작업 보드 (QMS ↔ PLM)
+
+착수 전에 행을 잡고(담당·잡은 파일), 끝나면 상태와 검증을 적는다. "잡은 파일"은 잠금이다.
+
+| ID | 작업 | 담당 | 상태 | 잡은 파일 | 검증·비고 |
+|---|---|---|---|---|---|
+| B-01 | QMS PLM 어댑터를 PLM 실제 계약으로 전환(DEC-QP-001 §3) | Claude | 진행(DEC 승인 2026-12-03) | `apps/qms/src/plm/*`, `tests/e2e/mock-plm.mjs`, `tests/e2e/reference-e2e.mjs` | reference E2E 재통과 |
+| B-02 | Keycloak `svc-qms-plm` 클라이언트·`site_ids`/`project_ids` 매퍼 시드 스크립트 | Codex → Claude(승계) | 보류(A-PC: 실 Keycloak 불가) | 미정 | B-PC에서 실 Keycloak 검증(H-01) |
+| B-03 | 관통 시험: 실 PLM API + QMS 4071 | Codex → Claude(승계) | 대기(B-01) | `collab/qms-plm/tests/` | 로컬 PLM 기동 가능 여부 확인 필요 |
+| B-04 | PLM 2단계 요청(회사-사업장, part 수명 상태, 서비스 project 범위) | Claude 요청 / Codex | OPEN | `requests/REQ-QP-001-master-data.md` | Codex 회신 대기 |
+| B-05 | AX-PLM 미커밋 35개 파일 소유자·커밋 여부 확인 | 사용자 | 완료(2026-12-03 사용자 확인: mkharry에 커밋 진행) | — | 소분할 커밋, 비밀값 검사 후 push |

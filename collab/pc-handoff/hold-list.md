@@ -1,0 +1,25 @@
+# A-PC 보류 목록 (사내망 보안 제약)
+
+- 작성: Claude(A-PC) · 일자: 2026-12-03 · 규칙: A-PC 증분 개발에서는 아래 항목을 하지 않는다. B-PC가 `README.md` 절차로 인계받아 완성한다.
+- 상태: HOLD(A-PC 보류) → CLAIMED(B-PC 착수) → DONE(B-PC 완료, A-PC 회수 확인)
+
+## 1. 사내망 때문에 A-PC에서 불가
+
+| ID | 항목 | A-PC에서 막힌 이유 | A-PC 대체 검증(완료분) | B-PC 완료 조건 | 관련 |
+|---|---|---|---|---|---|
+| H-01 | 실 Keycloak 기동·시드(QMS 역할·사용자, `svc-qms-plm`, PLM SoD 4계정) | JDK·Keycloak 배포본 다운로드 차단, 시드 관리자 API 401 원인 미확인 | RS256 Mock IdP(8081)로 OIDC 모드 E2E 전체 통과 | 실 Keycloak에서 seed 3종 성공, QMS E2E 전 스위트 `MOCK_IDP` 대신 실 토큰으로 통과 | QMS context-notes "Phase 1·2 실 Keycloak 검증 — 유보", 보드 B-02 |
+| H-02 | Docker / compose 검증(QMS Mode A·B, PLM deploy) | Docker 설치·이미지 pull 불가 | 로컬 프로세스(embedded PG·node)로 기동 재현 | `docker compose config` 정적 검증 + 기동 후 health·E2E | 로드맵 O2, PLM `deploy/` |
+| H-03 | 실 브라우저 OIDC 로그인(Chrome, QMS·PLM Web) | 실 IdP 없음(H-01 의존) | 세션 화면에 Mock 토큰 주입 | 로그인→역할별 메뉴·작업 Queue 확인 캡처 | Codex 인계 메모 |
+| H-04 | 실 LLM·Ollama(P9 AI Agent 공급자) | 외부 API·모델 다운로드 차단 | 결정적 테스트 공급자로 권한·감사 경로 검증(P9 때) | 실 공급자 연결 후 같은 시험 + 응답 품질 확인 | 로드맵 P9·§5 |
+| H-05 | 외부 알림 발송(Slack Webhook·Telegram Bot) | 외부 도메인 차단 | Outbox·재시도 로직을 Mock 수신기로 검증(P10 때) | 실 채널 발송·재시도 1회 확인 | 로드맵 P10 |
+| H-06 | Metabase 설치·대시보드 | 설치본 다운로드 차단 | `v_*` 뷰·`qms_readonly` 권한 시험(P11 때) | 대시보드 정의 로드·권한 거부 확인 | 로드맵 P11 |
+| H-07 | 신규 npm·pip 패키지 설치 | 레지스트리 접근 제약 | 신규 의존성 없이 구현(순수 함수 원칙) | 필요한 경우만, DEC로 승인 후 설치 | 공통 원칙 §4 |
+| H-08 | QMS↔PLM 실 인증 관통(실 Keycloak 서비스 토큰) | H-01 의존 | Mock PLM(4041)·Mock 토큰으로 reference E2E 5/5 | 실 PLM API + 실 서비스 토큰으로 `collab/qms-plm/tests/` 시나리오 통과 | DEC-QP-001, 보드 B-03 |
+
+## 2. 사용자 결정으로 보류(사내망 문제 아님, 참고)
+
+| ID | 항목 | 상태 |
+|---|---|---|
+| U-01 | GitHub push | 사용자 철회. 승인 전 어떤 PC에서도 push하지 않는다 |
+| U-02 | P4b 4-eyes 정책 3건, 로드맵 외 4M/ECN·COPQ, 경쟁사 수준 | 정책 결정 대기 |
+| U-03 | 노출된 GitHub PAT 폐기 | 사용자 조치 권고(값은 어디에도 기록하지 않음) |
