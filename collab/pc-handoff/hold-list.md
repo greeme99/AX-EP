@@ -16,6 +16,7 @@
 | H-07 | 신규 npm·pip 패키지 설치 | 레지스트리 접근 제약 | 신규 의존성 없이 구현(순수 함수 원칙) | 필요한 경우만, DEC로 승인 후 설치 | 공통 원칙 §4 |
 | H-08 | QMS↔PLM 실 인증 관통(실 Keycloak 서비스 토큰) | H-01 의존 | Mock PLM(4041)·Mock 토큰으로 reference E2E 5/5 | 실 PLM API + 실 서비스 토큰으로 `collab/qms-plm/tests/` 시나리오 통과 | DEC-QP-001, 보드 B-03 |
 | H-09 | AX-PLM `PLM-02~06.md` 스냅샷 push | A-PC push 시 HTTP 403(내용 기반 차단 추정, 크기 무관) | A-PC 로컬 브랜치 `apc/plm-snapshots`에 보존, 파일은 작업트리에 untracked로 유지 | B-PC에서 번들(`origin/mkharry..apc/plm-snapshots`)로 받아 스냅샷 5개만 mkharry에 커밋·push. 원격 임시 브랜치 `apc/mkharry-stage` 삭제는 사용자 승인 후 | 2026-12-03 push 기록 |
+| H-10 | AX-Platform `mkharry` qms-web 커밋 2개(`0fb271f` 셸·컴포넌트·API 프록시, `34cbe8d` 화면) push | A-PC push 시 HTTP 403(사내망 차단 추정). 차단 우회 탐색은 하지 않음 | 로컬 커밋 보존. 원격 mkharry에는 QMS API·테스트 6묶음까지 반영 | B-PC에서 번들(`origin/mkharry..mkharry`) 받아 push, 결과를 reports/에 기록 | 2026-12-03 push 기록 |
 
 ## 2. 사용자 결정으로 보류(사내망 문제 아님, 참고)
 
