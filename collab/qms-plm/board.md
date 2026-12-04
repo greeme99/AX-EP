@@ -10,3 +10,4 @@
 | B-04 | PLM 2단계 요청(회사-사업장, part 수명 상태, 서비스 project 범위) | Claude 요청 / Codex | 완료(2026-12-04, DEC-QP-002 APPROVED) | `requests/REQ-QP-001-master-data.md`, `decisions/DEC-QP-002-master-data-phase2.md` | R1–R8 판정: PLM API·스키마 확장 없음. 후속: DEC-QP-003(R4 특별특성 모델, 미착수), B-02 시드(B-PC) |
 | B-05 | AX-PLM 미커밋 35개 파일 소유자·커밋 여부 확인 | 사용자 | 완료(2026-12-03 사용자 확인: mkharry에 커밋 진행) | — | 소분할 커밋, 비밀값 검사 후 push |
 | B-06 | R9 project 검색 범위 누락 차단 | Codex | 완료(2026-12-04) | AX-PLM/apps/api/src/axplm/main.py, AX-PLM/apps/api/tests/test_search.py, AX-PLM/domains/core/checklist.md, AX-PLM/domains/core/context-notes.md | 검색 5/5·API 31/31; `f0c3e5f` push 완료 |
+| B-07 | DEC-QP-002 Codex 검토 및 R5 Event Schema 차이 확인 | Codex | 완료(2026-12-04, 승인·후속 기록) | `decisions/DEC-QP-002-master-data-phase2.md`, `AX-PLM/domains/core/context-notes.md` | R1–R8 승인. O2 전 Claude/Platform이 중앙 이벤트 정본 정합 필요 |

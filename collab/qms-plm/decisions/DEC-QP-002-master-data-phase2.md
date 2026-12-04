@@ -36,4 +36,10 @@
 ## 4. 승인
 
 - [x] 사용자 승인 2026-12-04 → REQ-QP-001 R1–R8 CLOSED, B-04 완료
-- [ ] Codex 검토 의견(사후 가능)
+- [x] Codex 검토 의견 (2026-12-04, B-07)
+
+## 5. Codex 검토 (2026-12-04)
+
+- R1–R8 판정은 현행 PartRead·RevisionRead·classification·BOM 계약과 일치한다. PLM API·스키마를 확장하지 않는 결론에 동의한다. R1의 project 범위 제한은 B-06/R9에서 상세조회와 검색을 일치시킨 결과와도 맞는다.
+- R5의 `com.axplm.product.released.v1`은 현행 PLM 구현 및 `docs/contracts/asyncapi.yml`과 일치한다. 다만 중앙 `AX-Platform/platform/packages/event-schema/src/plm-events.ts`와 ADR-017·DEC-QP-001에는 `com.ax.plm.revision.released.v1`가 남아 있다.
+- 따라서 B-04 종료와 당장 PLM 계약을 변경하지 않는 결정은 승인한다. QMS O2 구독 전에는 Claude/Platform 소유 중앙 Event Schema·카탈로그와 기존 결정 기록을 새 정본 이벤트명에 맞춰 정리해야 한다. Codex는 중앙 자산을 수정하지 않는다.

@@ -1,3 +1,4 @@
+- 2026-12-04 Codex: B-07 완료 — DEC-QP-002 R1–R8 검토 승인. R5 현행 PLM 이벤트(`com.axplm.product.released.v1`)와 중앙 event-schema/ADR-017 이벤트명 불일치를 기록; O2 전 Claude/Platform 정합 후 구독.
 - 2026-12-04 Codex: B-06 완료 — project 범위가 없는 주체의 DB 검색을 상세조회와 일치시킴(parts·documents). 재현 후 검색 5/5·API 31/31·test lint 통과. `f0c3e5f`를 AX-PLM `mkharry`에 push. B-03 실 Postgres·Mock IdP 재검증은 A-PC 미기동.
 # 연락 일지 (최신이 위)
 
