@@ -9,3 +9,4 @@
 | B-03 | 관통 시험: 실 PLM API + QMS 4071 | Codex → Claude(승계) | 완료(2026-12-03, 7/7) | `collab/qms-plm/tests/b03-e2e.mjs` | 실 AX-PLM(OIDC·임시 SQLite)+QMS 4072, 시험용 IdP. 발견 F-01(PLM 검색 project 범위 불일치) → REQ-QP-001 R9, QMS 임시 제외. 실 Keycloak은 B-02 |
 | B-04 | PLM 2단계 요청(회사-사업장, part 수명 상태, 서비스 project 범위) | Claude 요청 / Codex | OPEN | `requests/REQ-QP-001-master-data.md` | Codex 회신 대기 |
 | B-05 | AX-PLM 미커밋 35개 파일 소유자·커밋 여부 확인 | 사용자 | 완료(2026-12-03 사용자 확인: mkharry에 커밋 진행) | — | 소분할 커밋, 비밀값 검사 후 push |
+| B-06 | R9 project 검색 범위 누락 차단 | Codex | 완료(2026-12-04) | AX-PLM/apps/api/src/axplm/main.py, AX-PLM/apps/api/tests/test_search.py, AX-PLM/domains/core/checklist.md, AX-PLM/domains/core/context-notes.md | 검색 5/5·API 31/31; `f0c3e5f` push 완료 |

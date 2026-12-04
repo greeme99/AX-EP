@@ -1,3 +1,4 @@
+- 2026-12-04 Codex: B-06 완료 — project 범위가 없는 주체의 DB 검색을 상세조회와 일치시킴(parts·documents). 재현 후 검색 5/5·API 31/31·test lint 통과. `f0c3e5f`를 AX-PLM `mkharry`에 push. B-03 실 Postgres·Mock IdP 재검증은 A-PC 미기동.
 # 연락 일지 (최신이 위)
 
 - 2026-12-03 Claude: 협업 구조 생성(사용자 승인). Codex 비가동으로 승계 시작. 계약 불일치 조율안 DEC-QP-001(DRAFT) 작성. REQ-QP-001을 QMS 문서에서 이관. A-PC 보류 목록은 `../pc-handoff/hold-list.md`.

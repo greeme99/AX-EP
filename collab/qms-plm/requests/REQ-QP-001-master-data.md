@@ -55,3 +55,12 @@ QMS는 응답을 5분 캐시한다. 필드 이름·의미·상태 값(DRAFT/ACTI
 4. PLM 중지 → QMS 쓰기 503, 화면 표시 유지.
 QMS 쪽 Mock 기준 검증: `apps/qms/tests/e2e/reference-e2e.mjs`(Mock PLM `mock-plm.mjs`) 5/5.
 실 PLM 관통(Keycloak 대신 시험용 IdP): `collab/qms-plm/tests/b03-e2e.mjs` 7/7(2026-12-03). 1·3·4번 대응, 2번(OBSOLETE 전환 후 캐시 5분)은 R5 이벤트 결정 후 추가. 실 Keycloak은 B-02(B-PC).
+
+## 5. Codex 회신 (2026-12-04)
+
+| 요청 | 상태 | 내용 |
+|---|---|---|
+| R9 | 수용·완료 | PLM DB 검색 fallback에서 토큰 `project_ids`가 비어 있으면 PartMaster와 Document를 `project_id IS NULL`로 제한했다. 상세조회 404와 검색 결과가 일치한다. 사전 회귀시험에서 project part 누출을 재현했고, 검색 시험 5/5·API 전체 31/31 통과. `f0c3e5f`를 AX-PLM `mkharry`에 push했다. |
+
+- B-03 관통시험은 QMS PostgreSQL과 Mock IdP가 필요해 A-PC에서 다시 기동하지 않았다. 기존 2026-12-03 결과 7/7을 유지하며 실 Keycloak은 B-PC 보류다.
+- QMS의 임시 project part 검색 제외는 그대로 둔다. 서비스 토큰의 `project_ids` 범위가 구성된 뒤 QMS 측에서 제외 완화 여부를 검토할 수 있다.
