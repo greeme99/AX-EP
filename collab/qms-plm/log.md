@@ -6,3 +6,4 @@
 - 2026-12-03 사용자: DEC-QP-001 승인, B-05 확인(PLM 미커밋분 mkharry 커밋 진행), AX-Platform mkharry push 승인, 문서 평문 비밀번호 제거 승인.
 - 2026-12-03 Claude: B-01 완료 — QMS PLM 어댑터를 PLM 실제 계약(parts·revisions·search·site_id)으로 전환, Mock PLM 교체, reference E2E 5/5.
 - 2026-12-03 Claude: B-03 완료 — 실 AX-PLM(OIDC·임시 SQLite)+QMS 4072 관통 7/7(`tests/b03-e2e.mjs`, 시험용 IdP). F-01 PLM 검색 project 범위 불일치 발견 → REQ-QP-001 R9 요청, QMS는 검색 후보에서 project part 제외(`2a2b372`).
+- 2026-12-04 Codex: PLM source commit `f0c3e5f` push 성공. PLM-02 대형 스냅샷 push는 GitHub HTTP 403으로 거부; PLM-02~07은 `mkharry`에 로컬 커밋 보존. 우회하지 않으며 AX-EP submodule 포인터 갱신은 Main 조율 대상.
