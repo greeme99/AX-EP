@@ -10,7 +10,7 @@
 | H-01 | 실 Keycloak 기동·시드(QMS 역할·사용자, `svc-qms-plm`, PLM SoD 4계정) | JDK·Keycloak 배포본 다운로드 차단, 시드 관리자 API 401 원인 미확인 | RS256 Mock IdP(8081)로 OIDC 모드 E2E 전체 통과 | 실 Keycloak에서 seed 3종 성공, QMS E2E 전 스위트 `MOCK_IDP` 대신 실 토큰으로 통과 | QMS context-notes "Phase 1·2 실 Keycloak 검증 — 유보", 보드 B-02 |
 | H-02 | Docker / compose 검증(QMS Mode A·B, PLM deploy) | Docker 설치·이미지 pull 불가 | 로컬 프로세스(embedded PG·node)로 기동 재현 | `docker compose config` 정적 검증 + 기동 후 health·E2E | 로드맵 O2, PLM `deploy/` |
 | H-03 | 실 브라우저 OIDC 로그인(Chrome, QMS·PLM Web) | 실 IdP 없음(H-01 의존) | 세션 화면에 Mock 토큰 주입 | 로그인→역할별 메뉴·작업 Queue 확인 캡처 | Codex 인계 메모 |
-| H-04 | 실 LLM·Ollama(P9 AI Agent 공급자) | 외부 API·모델 다운로드 차단 | 결정적 테스트 공급자로 권한·감사 경로 검증(P9 때) | 실 공급자 연결 후 같은 시험 + 응답 품질 확인 | 로드맵 P9·§5 |
+| H-04 | 실 AI 공급자 연결(P9 AI-assistant, Codex-SDK) | 외부 API·패키지 차단. 사용자 결정(2026-12-04): Codex-SDK 연결·실호출은 B-PC에서 진행, A-PC 보류 | mock 공급자로 권한·인용·감사 경로 P9 E2E 8/8, Codex CLI 어댑터(`assistant.provider.ts`) 인자·출력 파싱 단위 테스트 | B-PC에서 Codex-SDK(또는 CLI `ASSISTANT_PROVIDER=codex`·`CODEX_BIN`) 연결 후 실질의 1회 이상, 인용 검증·감사 저장·타임아웃 확인, 응답 품질 기록 | 로드맵 P9, DEC-QMS-WEB-035 |
 | H-05 | 외부 알림 발송(Slack Webhook·Telegram Bot) | 외부 도메인 차단 | Outbox·재시도 로직을 Mock 수신기로 검증(P10 때) | 실 채널 발송·재시도 1회 확인 | 로드맵 P10 |
 | H-06 | Metabase 설치·대시보드 | 설치본 다운로드 차단 | `v_*` 뷰·`qms_readonly` 권한 시험(P11 때) | 대시보드 정의 로드·권한 거부 확인 | 로드맵 P11 |
 | H-07 | 신규 npm·pip 패키지 설치 | 레지스트리 접근 제약 | 신규 의존성 없이 구현(순수 함수 원칙) | 필요한 경우만, DEC로 승인 후 설치 | 공통 원칙 §4 |
