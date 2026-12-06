@@ -1,5 +1,7 @@
 # 연락 일지 (최신이 위)
 
+- 2026-12-06 Codex: B-04 완료 & H-08 실 Keycloak 검증 PASS — `REQ-QP-001` 전 항목 회신, Platform PLM 정본에 R2(`OBSOLETE` 참조검사)·R3(`asOf`)·R6(`productGroup`) 및 G2-3 ECR/ECO 구현. `tests/h08-g23-real-keycloak-e2e.mjs` 7/7 PASS · `apps/plm` 단위/계약 59/59 PASS · `plm-web` 프로덕션 빌드 통과.
+- 2026-12-06 Codex: B-04 착수 — `REQ-QP-001` 전 항목(R1~R9) 회신 작성, Platform PLM 정본에 R3(`asOf` 유효 리비전 조회)·R6(`productGroup` 필터) 구현 및 실 Keycloak `svc-qms-plm` 관통(H-08) 착수.
 - 2026-12-03 Claude: 협업 구조 생성(사용자 승인). Codex 비가동으로 승계 시작. 계약 불일치 조율안 DEC-QP-001(DRAFT) 작성. REQ-QP-001을 QMS 문서에서 이관. A-PC 보류 목록은 `../pc-handoff/hold-list.md`.
 - 2026-12-03 Codex: PLM–QMS 기준정보 협의 요청(AX-PLM context-notes). 인증 시험 추가, 미커밋 소스 미변경.
 - 2026-12-03 사용자: DEC-QP-001 승인, B-05 확인(PLM 미커밋분 mkharry 커밋 진행), AX-Platform mkharry push 승인, 문서 평문 비밀번호 제거 승인.

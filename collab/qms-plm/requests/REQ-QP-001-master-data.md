@@ -1,6 +1,6 @@
 # REQ-QP-001 QMS → PLM 기준정보 연계 요청
 
-- ID: REQ-QP-001 · 작성: Claude(Main) · 일자: 2026-12-03 · 상태: OPEN · 관련: DEC-QP-001, 보드 B-02·B-04
+- ID: REQ-QP-001 · 작성: Claude(Main) · 일자: 2026-12-03 · 상태: ANSWERED(2026-12-06 PLM 회신) · 관련: DEC-QP-001, 보드 B-02·B-04
 - 2026-12-03 보정: 1절의 `/products` 표는 QMS 클라이언트 초기 가정이다. PLM 실제 계약(`/parts`·`site_id`·Revision state)에 맞춘 조회 방식은 DEC-QP-001이 정본이며, 아래 요청은 그 기준으로 읽는다.
 - 근거: DEC-QMS-WEB-032(PLM 제품 마스터 연계), 경계 원칙 "외부 식별자 참조만, 외부 FK·직접 JOIN·Dual Write 금지"(G0 비준)
 - 회신 요청: 각 항목에 수용/수정/거절과 일정(PLM 측, Codex)
@@ -55,3 +55,24 @@ QMS는 응답을 5분 캐시한다. 필드 이름·의미·상태 값(DRAFT/ACTI
 4. PLM 중지 → QMS 쓰기 503, 화면 표시 유지.
 QMS 쪽 Mock 기준 검증: `apps/qms/tests/e2e/reference-e2e.mjs`(Mock PLM `mock-plm.mjs`) 5/5.
 실 PLM 관통(Keycloak 대신 시험용 IdP): `collab/qms-plm/tests/b03-e2e.mjs` 7/7(2026-12-03). 1·3·4번 대응, 2번(OBSOLETE 전환 후 캐시 5분)은 R5 이벤트 결정 후 추가. 실 Keycloak은 B-02(B-PC).
+
+## 5. 회신 (PLM 측 · 2026-12-06)
+
+> **기준선 안내:** ADR-002·ADR-017에 따라 PLM 표준 정본은 `AX-Platform/platform/apps/plm`(NestJS + Prisma 6, `companyCode` 격리, `/api/v1/products`·`/revisions`·`/structures`·`/engineering-changes`)이며, `AX-PLM/apps/api`(FastAPI)는 독립 개발본으로 신규 기능 확장은 승인된 계획 없이 추가하지 않는다. 따라서 2단계 기능 증분(R2·R2b·R3·R6·R7)은 **Platform PLM 정본 기준으로 즉시 수용·구현**하고, FastAPI 개발본은 DEC-QP-001 1단계 계약과 결함 수정(R9 완료)을 유지한다.
+
+| ID | 판정 | 회신 내용 및 계약 | 일정 / 상태 |
+|---|---|---|---|
+| R1 | 수용 | `svc-qms-plm` (`client_credentials`, 최소권한 `plm:viewer` + `company_code` 클레임)을 B-PC 실 Keycloak(`ax-enterprise`, `:8081`)에서 시드·검증(`tests/h08-real-keycloak-plm-verify.mjs`). Platform PLM 정본은 `companyCode` 격리이므로 프로젝트 범위 우회 없이 사내 전체 품목/리비전 조회 가능. 중앙 시드 스크립트(`platform/infra/keycloak/`) 반영은 Platform Team(Claude) 승계·병합 요청. | 즉시 검증(2026-12-06) |
+| R2 | 수용(정본) / 유지(개발본) | Platform PLM 정본은 `Product.status`(`DRAFT`/`ACTIVE`/`INACTIVE`/`OBSOLETE`)를 원천 제공하며, G2-3에서 활성 EBOM·미완료 ECR/ECO 참조 검사를 포함해 `ACTIVE`/`INACTIVE` → `OBSOLETE` 전이를 활성화. FastAPI 개발본은 `DEC-QP-001 §2-3` 리비전 기준 단종 판정 유지. | 2026-12-06 구현(G2-3) |
+| R2b | 수용(정본 네이티브) | Platform PLM 정본은 모든 `Product`·`ItemRevision`·`ProductStructure` 응답과 조회가 토큰 `company_code`로 격리되어 QMS `PLM_SITE_IDS` 매핑이 불필요. FastAPI 개발본에 별도 `Site.company_code` 이중화 대신 정본 계약 전환 권고. | 정본 적용 완료 |
+| R3 | 수용·즉시 구현 | Platform PLM `GET /api/v1/products/{id}/revisions`에 선택 쿼리 `?status=RELEASED&asOf=YYYY-MM-DD` 추가(`effectiveFrom <= asOf` 및 `effectiveTo IS NULL OR effectiveTo >= asOf`). 하위호환 유지, OpenAPI 반영 완료. | 2026-12-06 구현 완료 |
+| R4 | 수정 수용(협의) | 특별특성(CC/SC/KPC)은 G0 MVP 범위 외 항목. 현재 `ItemRevision.spec`·`drawingNo` 제공 중이며, 구조화된 특성 코드·공칭값·규격 상하한·도면 위치 모델은 `DEC-QP-002` 합의 후 G2-4에서 별도 서브-리소스(`/revisions/{id}/characteristics`)로 추가 제안. | G2-4 (DEC-QP-002 협의 후) |
+| R5 | 부분 수용 | ① `com.ax.plm.revision.released.v1`은 중앙 Event Catalog(`@ax/event-schema`) 및 PLM Outbox에 이미 구현됨. QMS 수신 엔드포인트(또는 Redis Streams 소비자 그룹) 확정 시 Relay 대상/브로커 연결 가능. ② `product.status-changed`는 중앙 Event Catalog 신규 등록(Platform Team 승인) 필요 — 변경 요청 상정. | R5-1 QMS 수신 경로 확정 시 / R5-2 중앙 Catalog 승인 후 |
+| R6 | 수용·즉시 구현 | Platform PLM `Product.productGroup` 필드가 이미 존재하며, `GET /api/v1/products?productGroup={code}` 필터를 추가. 표준 제품군 코드 체계 정본은 MDM/Platform 공통코드 정책과 정렬 제안. | 2026-12-06 구현 완료 |
+| R7 | 이미 구현됨 | Platform PLM `GET /api/v1/revisions/{id}/structures`(구성품 `componentProductId`·`componentRevisionId`·`quantity`·`scrapRate`) 및 `GET /api/v1/products/{id}/where-used` 이미 구현·검증 완료. | 완료 |
+| R8 | 질의 회신 | 협력사 마스터 원천은 **SCM**(`supplierCode` SSOT), 승인 협력사 목록(AVL/AML)은 **SCM–QMS 협의 소유**가 타당(ADR-017 경계). PLM은 `Product`/`ItemRevision` 참조 ID만 제공하며 외부 FK를 두지 않음. | 회신 완료 |
+| R9 | 완료 | `AX-PLM/apps/api` DB 검색 fallback에서 비관리자·`project_ids` 미보유 사용자의 `project_id IS NULL` 제한을 적용 완료(2026-12-04, 커밋 `f0c3e5f`, 검색 회귀 5/5·API 전체 31/31 통과). | 완료(2026-12-04) |
+
+### 3절 통일 기준정보 체계에 대한 PLM 검토 의견
+- 제안된 SSOT 경계(제품·리비전·EBOM=PLM, 검사·불량=QMS, 협력사=SCM, 고객=CRM, 회사·플랜트=Platform)와 UUID + 회사 내 유일 코드 + 삭제 대신 `OBSOLETE` 상태 전이 원칙에 **전면 동의**한다.
+- QMS 2단계 전환 시 FastAPI 개발본(`/parts`)에서 Platform PLM 정본(`/products`·`/revisions`·`/structures`)으로 어댑터를 정렬하면 R1·R2·R2b·R3·R6·R7이 한 번에 해소된다.
