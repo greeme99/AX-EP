@@ -1,0 +1,71 @@
+#!/usr/bin/env bash
+# 전 모듈 기준정보 동기화 정합성 대사 스크립트(ADR-025 S-4 · SYNC-V7).
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+PG_CONTAINER="${PG_CONTAINER:-ax-postgres}"
+PG_USER="${POSTGRES_USER:-greeme}"
+PG_DB="${POSTGRES_DB:-axedp}"
+PASS=0
+FAIL=0
+
+check_ge() {
+  local label="$1" actual="$2" expected="$3"
+  if [ "${actual:-0}" -ge "$expected" ]; then
+    echo "[PASS] $label (actual=$actual >= $expected)"
+    PASS=$((PASS + 1))
+  else
+    echo "[FAIL] $label (actual=${actual:-ERR}, expected>=$expected)"
+    FAIL=$((FAIL + 1))
+  fi
+}
+
+check_eq() {
+  local label="$1" actual="$2" expected="$3"
+  if [ "${actual:-ERR}" = "$expected" ]; then
+    echo "[PASS] $label (actual=$actual)"
+    PASS=$((PASS + 1))
+  else
+    echo "[FAIL] $label (actual=${actual:-ERR}, expected=$expected)"
+    FAIL=$((FAIL + 1))
+  fi
+}
+
+psql_val() {
+  docker exec "$PG_CONTAINER" psql -U "$PG_USER" -d "$PG_DB" -tAc "$1" 2>/dev/null | tr -d '[:space:]'
+}
+
+echo "=== [1/4] MDM Outbox Fan-Out 배달 잔여 건수 ==="
+PENDING="$(psql_val "SELECT count(*) FROM mdm.outbox_deliveries WHERE status <> 'DELIVERED';")"
+check_eq "mdm.outbox_deliveries 미완료 건수" "$PENDING" "0"
+
+echo "=== [2/4] Golden Master 품목 3종 전 모듈 일치 대사 ==="
+CODES="'PRD-E2E-001','SEMI-E2E-001','RM-E2E-001'"
+check_ge "MDM (mdm.items)"           "$(psql_val "SELECT count(*) FROM mdm.items WHERE item_code IN ($CODES);")" 3
+check_ge "WMS (wms.item_references)" "$(psql_val "SELECT count(*) FROM wms.item_references WHERE item_code IN ($CODES);")" 3
+check_ge "ERP :4020 (erp.item_references)" "$(psql_val "SELECT count(*) FROM erp.item_references WHERE item_code IN ($CODES);")" 3
+check_ge "QMS :4070 (qms.item_references)" "$(psql_val "SELECT count(*) FROM qms.item_references WHERE item_code IN ($CODES);")" 3
+
+SCM_COUNT="$(curl -sf http://127.0.0.1:4090/api/v1/internal/events/mdm-items | python3 -c "import sys,json; d=json.load(sys.stdin); print(sum(1 for x in d.get('items',[]) if x.get('itemCode') in {'PRD-E2E-001','SEMI-E2E-001','RM-E2E-001'}))" 2>/dev/null || echo 0)"
+check_ge "SCM :4090 (mdm-items API)" "$SCM_COUNT" 3
+
+ERP_PROTO_DB="$ROOT/AX-ERP/prototype/app/erp.db"
+if [ -f "$ERP_PROTO_DB" ]; then
+  PROTO_ITEMS="$(python3 -c "import sqlite3; c=sqlite3.connect('$ERP_PROTO_DB'); print(c.execute(\"SELECT count(*) FROM material WHERE code IN ($CODES)\").fetchone()[0])" 2>/dev/null || echo 0)"
+  check_ge "ERP-Proto :8000 (sqlite material)" "$PROTO_ITEMS" 3
+fi
+
+FPNMRP_DB="$ROOT/AX-FPnMRP/prisma/dev.db"
+if [ -f "$FPNMRP_DB" ]; then
+  FP_ITEMS="$(python3 -c "import sqlite3; c=sqlite3.connect('$FPNMRP_DB'); print(c.execute(\"SELECT count(*) FROM Item WHERE code IN ($CODES)\").fetchone()[0])" 2>/dev/null || echo 0)"
+  check_ge "FPnMRP :3006 (sqlite Item)" "$FP_ITEMS" 3
+fi
+
+echo "=== [3/4] Golden Master 거래처(CUST-E2E-001) 전파 대사 ==="
+check_ge "MDM (mdm.partners)"               "$(psql_val "SELECT count(*) FROM mdm.partners WHERE partner_code = 'CUST-E2E-001';")" 1
+check_ge "ERP :4020 (erp.customers)"        "$(psql_val "SELECT count(*) FROM erp.customers WHERE customer_code = 'CUST-E2E-001';")" 1
+check_ge "CRM :4060 (crm.account_projections)" "$(psql_val "SELECT count(*) FROM crm.account_projections WHERE customer_code = 'CUST-E2E-001';")" 1
+
+echo "=== [4/4] 요약 ==="
+echo "PASS=$PASS FAIL=$FAIL"
+[ "$FAIL" -eq 0 ]
