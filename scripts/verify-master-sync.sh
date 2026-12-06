@@ -61,11 +61,25 @@ if [ -f "$FPNMRP_DB" ]; then
   check_ge "FPnMRP :3006 (sqlite Item)" "$FP_ITEMS" 3
 fi
 
-echo "=== [3/4] Golden Master 거래처(CUST-E2E-001) 전파 대사 ==="
+echo "=== [3/5] Golden Master 거래처(CUST-E2E-001) 전파 대사 ==="
 check_ge "MDM (mdm.partners)"               "$(psql_val "SELECT count(*) FROM mdm.partners WHERE partner_code = 'CUST-E2E-001';")" 1
 check_ge "ERP :4020 (erp.customers)"        "$(psql_val "SELECT count(*) FROM erp.customers WHERE customer_code = 'CUST-E2E-001';")" 1
 check_ge "CRM :4060 (crm.account_projections)" "$(psql_val "SELECT count(*) FROM crm.account_projections WHERE customer_code = 'CUST-E2E-001';")" 1
 
-echo "=== [4/4] 요약 ==="
+echo "=== [4/5] Phase 2 창고(WMS→ERP)·공정자원(MES→FPnMRP) 대사 ==="
+WH_CODES="'WH-FG-01','WH-RM-01'"
+check_ge "ERP :4020 (erp.warehouse_references)" "$(psql_val "SELECT count(*) FROM erp.warehouse_references WHERE warehouse_code IN ($WH_CODES);")" 2
+if [ -f "$ERP_PROTO_DB" ]; then
+  PROTO_WH="$(python3 -c "import sqlite3; c=sqlite3.connect('$ERP_PROTO_DB'); print(c.execute(\"SELECT count(*) FROM warehouse WHERE code IN ($WH_CODES)\").fetchone()[0])" 2>/dev/null || echo 0)"
+  check_ge "ERP-Proto :8000 (sqlite warehouse)" "$PROTO_WH" 2
+fi
+if [ -f "$FPNMRP_DB" ]; then
+  FP_LINES="$(python3 -c "import sqlite3; c=sqlite3.connect('$FPNMRP_DB'); print(c.execute(\"SELECT count(*) FROM ProductionLine WHERE code IN ('WC-SMT-01','WC-ASSY-01')\").fetchone()[0])" 2>/dev/null || echo 0)"
+  FP_FACS="$(python3 -c "import sqlite3; c=sqlite3.connect('$FPNMRP_DB'); print(c.execute(\"SELECT count(*) FROM Facility WHERE code IN ('MC-SMT-01','MC-ASSY-01')\").fetchone()[0])" 2>/dev/null || echo 0)"
+  check_ge "FPnMRP :3006 (sqlite ProductionLine)" "$FP_LINES" 2
+  check_ge "FPnMRP :3006 (sqlite Facility)" "$FP_FACS" 2
+fi
+
+echo "=== [5/5] 요약 ==="
 echo "PASS=$PASS FAIL=$FAIL"
 [ "$FAIL" -eq 0 ]
