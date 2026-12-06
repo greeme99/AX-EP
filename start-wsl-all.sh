@@ -4,6 +4,9 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 LOG="$ROOT/.server-logs"
 mkdir -p "$LOG"
 
+# cargo(Rust) PATH 보강 — Mother Rust API 기동용
+[ -d "$HOME/.cargo/bin" ] && export PATH="$HOME/.cargo/bin:$PATH"
+
 # .env.dev 로드 (DB/OIDC 기본값)
 set -a
 [ -f "$ROOT/AX-Platform/platform/.env.dev" ] && source "$ROOT/AX-Platform/platform/.env.dev"
@@ -47,6 +50,26 @@ start_api archive 4050 archive dual
 start_api crm 4060 crm dual
 start_api qms 4070 qms dual
 
+echo "=== [2.5/4] Mother Rust API 3종(4110~4130) 기동 ==="
+start_mother_rust() {
+  local app=$1 port=$2
+  port_up "$port" && echo "[SKIP] $app :$port" && return
+  local dir="$ROOT/AX-Platform/services/$app"
+  [ -f "$dir/Cargo.toml" ] || { echo "[WARN] $app Cargo.toml 없음 - 건너뜀"; return; }
+  command -v cargo >/dev/null 2>&1 || { echo "[WARN] cargo 없음 - $app 건너뜀"; return; }
+  (
+    cd "$dir"
+    export PORT="$port"
+    export DATABASE_URL="postgresql://${PG_USER}:${PG_PASS}@127.0.0.1:15432/${PG_DB}"
+    export KEYCLOAK_ISSUER="$OIDC_ISSUER"
+    nohup cargo run > "$LOG/$app.log" 2>&1 &
+  )
+  echo "[START] $app :$port (최초 실행 시 cargo 빌드로 기동이 지연될 수 있음)"
+}
+start_mother_rust ax-imp 4110
+start_mother_rust ax-amp 4120
+start_mother_rust ax-hrp 4130
+
 echo "=== [3/4] 모듈 API (4000, 4080, 4090, 8000) 기동 ==="
 port_up 4000 || (cd "$ROOT/AX-MES/api" && PORT=4000 nohup npm run start:dev > "$LOG/mes-api.log" 2>&1 &)
 port_up 4080 || (cd "$ROOT/AX-R&D/apps/api" && PORT=4080 nohup node dist/main.js > "$LOG/rnd-api.log" 2>&1 &)
@@ -70,8 +93,9 @@ start_web crm-web   3003 "$ROOT/AX-Platform/platform/apps/crm-web"
 start_web qms-web   3004 "$ROOT/AX-Platform/platform/apps/qms-web"
 start_web ppmrp-web 3006 "$ROOT/AX-FPnMRP"
 start_web rnd-web   3007 "$ROOT/AX-R&D/apps/web"
+start_web pm-web    3005 "$ROOT/AX-PM"
 start_web scm-web   3009 "$ROOT/AX-SCM/apps/web"
 start_web erp-web   5183 "$ROOT/AX-ERP/prototype/frontend"
 
 sleep 5
-ss -tln | grep -E "300|3010|40[0-9]0|5183|8000|8081|15432"
+ss -tln | grep -E "300|3010|40[0-9]0|41[0-9]0|5183|8000|8081|15432"
