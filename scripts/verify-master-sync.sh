@@ -55,11 +55,7 @@ if [ -f "$ERP_PROTO_DB" ]; then
   check_ge "ERP-Proto :8000 (sqlite material)" "$PROTO_ITEMS" 3
 fi
 
-FPNMRP_DB="$ROOT/AX-FPnMRP/prisma/dev.db"
-if [ -f "$FPNMRP_DB" ]; then
-  FP_ITEMS="$(python3 -c "import sqlite3; c=sqlite3.connect('$FPNMRP_DB'); print(c.execute(\"SELECT count(*) FROM Item WHERE code IN ($CODES)\").fetchone()[0])" 2>/dev/null || echo 0)"
-  check_ge "FPnMRP :3006 (sqlite Item)" "$FP_ITEMS" 3
-fi
+check_ge "FPnMRP :3006 (pg ppmrp.Item)" "$(psql_val "SELECT count(*) FROM ppmrp.\"Item\" WHERE code IN ($CODES);")" 3
 
 echo "=== [3/5] Golden Master 거래처(CUST-E2E-001) 전파 대사 ==="
 check_ge "MDM (mdm.partners)"               "$(psql_val "SELECT count(*) FROM mdm.partners WHERE partner_code = 'CUST-E2E-001';")" 1
@@ -73,12 +69,11 @@ if [ -f "$ERP_PROTO_DB" ]; then
   PROTO_WH="$(python3 -c "import sqlite3; c=sqlite3.connect('$ERP_PROTO_DB'); print(c.execute(\"SELECT count(*) FROM warehouse WHERE code IN ($WH_CODES)\").fetchone()[0])" 2>/dev/null || echo 0)"
   check_ge "ERP-Proto :8000 (sqlite warehouse)" "$PROTO_WH" 2
 fi
-if [ -f "$FPNMRP_DB" ]; then
-  FP_LINES="$(python3 -c "import sqlite3; c=sqlite3.connect('$FPNMRP_DB'); print(c.execute(\"SELECT count(*) FROM ProductionLine WHERE code IN ('WC-SMT-01','WC-ASSY-01')\").fetchone()[0])" 2>/dev/null || echo 0)"
-  FP_FACS="$(python3 -c "import sqlite3; c=sqlite3.connect('$FPNMRP_DB'); print(c.execute(\"SELECT count(*) FROM Facility WHERE code IN ('MC-SMT-01','MC-ASSY-01')\").fetchone()[0])" 2>/dev/null || echo 0)"
-  check_ge "FPnMRP :3006 (sqlite ProductionLine)" "$FP_LINES" 2
-  check_ge "FPnMRP :3006 (sqlite Facility)" "$FP_FACS" 2
-fi
+check_ge "FPnMRP :3006 (pg ppmrp.ProductionLine)" "$(psql_val "SELECT count(*) FROM ppmrp.\"ProductionLine\" WHERE code IN ('WC-SMT-01','WC-ASSY-01');")" 2
+check_ge "FPnMRP :3006 (pg ppmrp.Facility)"       "$(psql_val "SELECT count(*) FROM ppmrp.\"Facility\" WHERE code IN ('MC-SMT-01','MC-ASSY-01');")" 2
+
+REDIS_LEN="$(docker exec ax-redis redis-cli XLEN ax:events:mdm 2>/dev/null | tr -d '[:space:]' || echo 0)"
+check_ge "Redis Streams (ax:events:mdm XLEN)" "$REDIS_LEN" 1
 
 echo "=== [5/5] 요약 ==="
 echo "PASS=$PASS FAIL=$FAIL"
