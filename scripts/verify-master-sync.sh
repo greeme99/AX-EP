@@ -45,6 +45,7 @@ check_ge "MDM (mdm.items)"           "$(psql_val "SELECT count(*) FROM mdm.items
 check_ge "WMS (wms.item_references)" "$(psql_val "SELECT count(*) FROM wms.item_references WHERE item_code IN ($CODES);")" 3
 check_ge "ERP :4020 (erp.item_references)" "$(psql_val "SELECT count(*) FROM erp.item_references WHERE item_code IN ($CODES);")" 3
 check_ge "QMS :4070 (qms.item_references)" "$(psql_val "SELECT count(*) FROM qms.item_references WHERE item_code IN ($CODES);")" 3
+check_ge "CRM :4060 (crm.item_projections)" "$(psql_val "SELECT count(*) FROM crm.item_projections WHERE item_code IN ($CODES) AND company_code = 'AX';")" 3
 
 SCM_COUNT="$(curl -sf http://127.0.0.1:4090/api/v1/internal/events/mdm-items | python3 -c "import sys,json; d=json.load(sys.stdin); print(sum(1 for x in d.get('items',[]) if x.get('itemCode') in {'PRD-E2E-001','SEMI-E2E-001','RM-E2E-001'}))" 2>/dev/null || echo 0)"
 check_ge "SCM :4090 (mdm-items API)" "$SCM_COUNT" 3
