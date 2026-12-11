@@ -52,7 +52,27 @@ start_api erp 4020 erp dual
 start_api wms 4030 wms dual
 start_api plm 4040 plm dual
 start_api archive 4050 archive dual
-start_api crm 4060 crm dual
+# AX-CRM은 신규 Rust 서비스(AX-CRM/services/ax-crm)가 API(:4060)와 포털(:3003)을 동시 제공
+if ! port_up 4060; then
+  (
+    cd "$ROOT/AX-CRM/services/ax-crm"
+    export PORT=4060 WEB_PORT=3003
+    export DATABASE_URL="postgresql://${PG_USER}:${PG_PASS}@127.0.0.1:15432/${PG_DB}"
+    export OIDC_ISSUER="$OIDC_ISSUER"
+    export INTERNAL_EVENT_SECRET="${INTERNAL_EVENT_SECRET:-ax-internal-dev-secret}"
+    export ARCHIVE_URL="http://127.0.0.1:4050/api/v1/internal/events/archive"
+    if [ -x target/release/ax-crm ]; then
+      nohup ./target/release/ax-crm > "$LOG/api-crm.log" 2>&1 &
+    elif [ -x target/debug/ax-crm ]; then
+      nohup ./target/debug/ax-crm > "$LOG/api-crm.log" 2>&1 &
+    else
+      nohup cargo run > "$LOG/api-crm.log" 2>&1 &
+    fi
+  )
+  echo "[START] ax-crm(Rust) :4060 / web :3003"
+else
+  echo "[SKIP] ax-crm :4060"
+fi
 start_api qms 4070 qms dual
 
 echo "=== [2.5/4] Mother Rust API 3종(4110~4130) 기동 ==="
@@ -94,7 +114,7 @@ start_web() {
 start_web mes-web   3000 "$ROOT/AX-MES/mes-portal"
 start_web plm-web   3001 "$ROOT/AX-Platform/platform/apps/plm-web"
 start_web wms-web   3002 "$ROOT/AX-Platform/platform/apps/wms-web"
-start_web crm-web   3003 "$ROOT/AX-Platform/platform/apps/crm-web"
+# crm-web(:3003)은 AX-CRM Rust 서비스가 함께 서빙함
 start_web qms-web   3004 "$ROOT/AX-Platform/platform/apps/qms-web"
 port_up 3006 && echo "[SKIP] ppmrp-web :3006" || (cd "$ROOT/AX-FPnMRP" && PORT=3006 DATABASE_URL="postgresql://${PG_USER}:${PG_PASS}@127.0.0.1:15432/${PG_DB}?schema=ppmrp" INTERNAL_EVENT_SECRET="${INTERNAL_EVENT_SECRET:-ax-internal-dev-secret}" nohup npm run dev > "$LOG/ppmrp-web.log" 2>&1 & echo "[START] ppmrp-web :3006 (PostgreSQL ppmrp)")
 start_web rnd-web   3007 "$ROOT/AX-R&D/apps/web"

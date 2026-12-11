@@ -58,9 +58,10 @@ fi
 check_ge "FPnMRP :3006 (pg ppmrp.Item)" "$(psql_val "SELECT count(*) FROM ppmrp.\"Item\" WHERE code IN ($CODES);")" 3
 
 echo "=== [3/5] Golden Master 거래처(CUST-E2E-001) 전파 대사 ==="
-check_ge "MDM (mdm.partners)"               "$(psql_val "SELECT count(*) FROM mdm.partners WHERE partner_code = 'CUST-E2E-001';")" 1
-check_ge "ERP :4020 (erp.customers)"        "$(psql_val "SELECT count(*) FROM erp.customers WHERE customer_code = 'CUST-E2E-001';")" 1
-check_ge "CRM :4060 (crm.account_projections)" "$(psql_val "SELECT count(*) FROM crm.account_projections WHERE customer_code = 'CUST-E2E-001';")" 1
+check_ge "MDM (mdm.partners)"                  "$(psql_val "SELECT count(*) FROM mdm.partners WHERE partner_code = 'CUST-E2E-001' AND company_code = 'AX';")" 1
+check_ge "ERP :4020 (erp.customers)"           "$(psql_val "SELECT count(*) FROM erp.customers WHERE customer_code = 'CUST-E2E-001' AND company_code = 'AX';")" 1
+check_ge "CRM :4060 (crm.account_projections)" "$(psql_val "SELECT count(*) FROM crm.account_projections WHERE customer_code = 'CUST-E2E-001' AND company_code = 'AX';")" 1
+check_ge "CRM :4060 (crm.contacts 기본담당자)"  "$(psql_val "SELECT count(*) FROM crm.contacts WHERE email = 'buyer@hanbit-elec.example' AND company_code = 'AX';")" 1
 
 echo "=== [4/5] Phase 2 창고(WMS→ERP)·공정자원(MES→FPnMRP) 대사 ==="
 WH_CODES="'WH-FG-01','WH-RM-01'"
