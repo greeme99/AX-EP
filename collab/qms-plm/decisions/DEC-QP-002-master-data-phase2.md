@@ -1,11 +1,33 @@
 # DEC-QP-002 QMS↔PLM 기준정보 2단계(REQ-QP-001 R1–R8 판정)
 
-- ID: DEC-QP-002 · 작성: Claude(Main) · 일자: 2026-12-04 · 상태: APPROVED(사용자 2026-12-04)
+- ID: DEC-QP-002 · 작성: Claude(Main) · 일자: 2026-12-04 · 상태: APPROVED(사용자 2026-12-04) · **Rev.1 개정(사용자 지시 2026-12-12, 아래 0절이 우선)**
 - 관련: REQ-QP-001 R1–R8, DEC-QP-001, 보드 B-02·B-04, `master-data/catalog.md`
 - 계기: Codex 협업 요청(2026-12-04): "Main 결정 전 PLM API·스키마를 확장하지 않는다."
 - 원칙(DEC-QP-001 유지): 소비자(QMS)가 PLM의 기존 계약에 맞춘다. PLM 변경은 PLM에 의미가 없는 것만 요청한다. 정본은 하나, 외부 FK·JOIN·Dual Write 금지. 보안 범위 우회는 두지 않는다.
 
-## 1. 근거: PLM 현재 계약(`AX-PLM/docs/contracts/openapi.json` 0.1.0, 소스 확인 2026-12-04)
+## 0. Rev.1 개정 (2026-12-12)
+
+**사유**: Rev.0은 `AX-PLM/apps/api`(FastAPI 개발본) 계약을 근거로 판정했다. 2026-12-06 PLM 회신(REQ-QP-001 7절)에서 ADR-002·ADR-017에 따라 PLM 정본이 `AX-Platform/platform/apps/plm`(NestJS + Prisma, `companyCode` 격리)으로 확인되었고, 정본 기준으로 R2·R3·R6이 구현되었다. Rev.0의 "PLM API·스키마 확장 없음"은 정본 기준과 맞지 않아 아래와 같이 개정한다. 1~3절은 Rev.0 기록으로 남긴다.
+
+**기준선**: QMS 2단계 소비 계약은 Platform PLM 정본(`/api/v1/products`·`/revisions`·`/structures`·`/engineering-changes`)이다. FastAPI 개발본은 DEC-QP-001 1단계 계약과 결함 수정(R9)만 유지하고 신규 확장은 하지 않는다.
+
+| 요청 | Rev.0 | Rev.1 판정 |
+|---|---|---|
+| R1 서비스 토큰 | `site_ids` 하드코딩, `project_ids` 비움 | `svc-qms-plm`(client_credentials, `plm:viewer` + `company_code`). 정본은 `companyCode` 격리라 project 범위 우회 없이 사내 품목 조회. 중앙 시드는 `platform/infra/keycloak/`에 Platform이 병합 |
+| R2 단종 기준 | 리비전 기준 판정 유지 | 정본 `Product.status`(`DRAFT`/`ACTIVE`/`INACTIVE`/`OBSOLETE`)가 원천. `OBSOLETE` 전이는 활성 EBOM·미완료 ECR/ECO 참조 검사 후 허용(G2-3) |
+| R2b 회사↔사업장 | `PLM_SITE_IDS` 유지 | 정본 토큰 `company_code` 격리로 대체. QMS `PLM_SITE_IDS`는 정본 어댑터 전환 후 폐지 |
+| R3 유효 리비전 | 보류 | 수용. `GET /api/v1/products/{id}/revisions?status=RELEASED&asOf=YYYY-MM-DD` |
+| R4 특별특성 | 별도 DEC-QP-003 | 유지. 정본 G2-4 `/revisions/{id}/characteristics` 서브리소스 제안을 DEC-QP-003에서 승인 후 착수 |
+| R5 릴리스 이벤트 | `com.axplm.product.released.v1` 정본 | 정본 이벤트는 중앙 Catalog의 `com.ax.plm.revision.released.v1`. `com.axplm.product.released.v1`은 FastAPI 개발본 전용. `product.status-changed`는 중앙 Catalog 신규 등록 승인 후 |
+| R6 제품군 | `classification` enum | 수용. `GET /api/v1/products?productGroup={code}`. 코드 체계는 MDM/Platform 공통코드와 정렬 |
+| R7 EBOM | FastAPI BOM API | 정본 `GET /api/v1/revisions/{id}/structures`·`/products/{id}/where-used` |
+| R8 AVL | 정본 SCM | 유지(협력사 SSOT=SCM, AVL은 SCM–QMS 협의) |
+
+**반영 상태(2026-12-12 확인)**: R2·R3·R6·G2-3·`svc-qms-plm` 시드 구현은 AX-Platform 커밋 `59aa6a8`(브랜치 `bpc/qms-p10-continue`)에만 있고 **main에는 아직 없다**(PR 없음). Rev.1의 R2·R3·R6은 이 브랜치가 main에 병합된 시점부터 계약으로 유효하다.
+
+**후속**: ① `bpc/qms-p10-continue` PR 생성·병합(Platform PLM 담당) ② QMS 어댑터를 FastAPI `/parts`에서 정본으로 전환 ③ DEC-QP-003(R4) 사용자 결정 ④ `product.status-changed` 중앙 Catalog 등록 여부 결정.
+
+## 1. (Rev.0) 근거: PLM 현재 계약(`AX-PLM/docs/contracts/openapi.json` 0.1.0, 소스 확인 2026-12-04)
 
 - PartRead: id·part_number·name·classification(MECHANICAL·ELECTRONIC·PCB·PACKAGING·ASSEMBLY·OTHER)·site_id·project_id. part 자체 상태는 없다.
 - RevisionRead: state(InWork·Review·Released·Superseded·Obsolete), `attributes`(타입 없는 JSON). 리비전 유효일은 없다(유효일은 BomLine의 effective_from/to에만 있다).
@@ -13,7 +35,7 @@
 - 이벤트: Outbox → NATS `com.axplm.product.released.v1`(ECO 릴리스 단위, data: eco_id·eco_number·revision_ids·baseline_ids). `revision.released`·part 상태 이벤트는 없다.
 - 협력사·AVL 모델은 없다.
 
-## 2. 판정
+## 2. (Rev.0) 판정
 
 | 요청 | 판정 | 결정 | PLM 변경 |
 |---|---|---|---|
@@ -27,7 +49,7 @@
 | R7 EBOM 참조 | 현행 API 사용 | 기존 `GET /revisions/{id}/bom/explosion`·`/bom/where-used`를 계약으로 쓴다. QMS 사용(수입검사 대상·역추적 검증)은 QMS 해당 기능 착수 시 어댑터로 추가 | 없음. 응답 필드 변경 시 사전 통보 |
 | R8 AVL 원천 | 결정 | 승인 협력사 목록(AVL)·협력사-품목 관계의 정본은 SCM. PLM은 AVL을 보관하지 않는다. QMS는 supplierCode 참조 유지 | 없음 |
 
-## 3. 결과
+## 3. (Rev.0) 결과
 
 - 이번 결정으로 PLM API·스키마 확장은 **없다**. Codex는 PLM 기존 계약(위 1절 필드·경로·이벤트 이름·enum)을 QMS 소비 계약으로 보고, 바꿀 때는 `requests/`에 사전 통보한다.
 - 열린 후속: DEC-QP-003(R4 특별특성 모델) 사용자 결정, B-02 Keycloak 시드(B-PC), R3 effectivity(PLM ECN 유효일 도입 시).
@@ -37,6 +59,7 @@
 
 - [x] 사용자 승인 2026-12-04 → REQ-QP-001 R1–R8 CLOSED, B-04 완료
 - [x] Codex 검토 의견 (2026-12-04, B-07)
+- [x] Rev.1 개정 사용자 지시 (2026-12-12)
 
 ## 5. Codex 검토 (2026-12-04)
 

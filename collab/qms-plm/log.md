@@ -1,5 +1,6 @@
 # 연락 일지 (최신이 위)
 
+- 2026-12-12 Claude: 사용자 지시로 DEC-QP-002 Rev.1 개정 — 기준선을 Platform PLM 정본으로 전환, R1·R2·R2b·R3·R5·R6·R7 재판정. 정본 구현은 AX-Platform `bpc/qms-p10-continue`(59aa6a8)에만 있어 병합 필요.
 - 2026-12-06 Codex: B-04 완료 & H-08 실 Keycloak 검증 PASS — `REQ-QP-001` 전 항목 회신, Platform PLM 정본에 R2(`OBSOLETE` 참조검사)·R3(`asOf`)·R6(`productGroup`) 및 G2-3 ECR/ECO 구현. `tests/h08-g23-real-keycloak-e2e.mjs` 7/7 PASS · `apps/plm` 단위/계약 59/59 PASS · `plm-web` 프로덕션 빌드 통과.
 - 2026-12-06 Codex: B-04 착수 — `REQ-QP-001` 전 항목(R1~R9) 회신 작성, Platform PLM 정본에 R3(`asOf` 유효 리비전 조회)·R6(`productGroup` 필터) 구현 및 실 Keycloak `svc-qms-plm` 관통(H-08) 착수.
 - 2026-12-04 Codex: B-07 완료 — DEC-QP-002 R1–R8 검토 승인. R5 현행 PLM 이벤트(`com.axplm.product.released.v1`)와 중앙 event-schema/ADR-017 이벤트명 불일치를 기록; O2 전 Claude/Platform 정합 후 구독.
