@@ -63,6 +63,7 @@ check_ge "MDM (mdm.partners)"                  "$(psql_val "SELECT count(*) FROM
 check_ge "ERP :4020 (erp.customers)"           "$(psql_val "SELECT count(*) FROM erp.customers WHERE customer_code = 'CUST-E2E-001' AND company_code = 'AX';")" 1
 check_ge "CRM :4060 (crm.account_projections)" "$(psql_val "SELECT count(*) FROM crm.account_projections WHERE customer_code = 'CUST-E2E-001' AND company_code = 'AX';")" 1
 check_ge "CRM :4060 (crm.contacts 기본담당자)"  "$(psql_val "SELECT count(*) FROM crm.contacts WHERE email = 'buyer@hanbit-elec.example' AND company_code = 'AX';")" 1
+check_ge "전사 고객 ID 통일 (MDM=ERP=CRM)"      "$(psql_val "SELECT count(*) FROM mdm.partners p JOIN erp.customers c ON c.id = p.id JOIN crm.account_projections a ON a.erp_customer_id = p.id AND a.company_code = p.company_code WHERE p.partner_code = 'CUST-E2E-001' AND p.company_code = 'AX';")" 1
 
 echo "=== [4/5] Phase 2 창고(WMS→ERP)·공정자원(MES→FPnMRP) 대사 ==="
 WH_CODES="'WH-FG-01','WH-RM-01'"
