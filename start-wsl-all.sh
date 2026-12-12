@@ -59,7 +59,7 @@ if ! port_up 4060; then
     cd "$ROOT/AX-CRM/services/ax-crm"
     export PORT=4060 WEB_PORT=3003
     export DATABASE_URL="postgresql://${PG_USER}:${PG_PASS}@127.0.0.1:15432/${PG_DB}"
-    export OIDC_ISSUER="$OIDC_ISSUER"
+    export OIDC_ISSUER="$OIDC_ISSUER" OIDC_AUDIENCE=ax-crm-web
     export INTERNAL_EVENT_SECRET="${INTERNAL_EVENT_SECRET:-ax-internal-dev-secret}"
     export EVENT_RELAY_MAP='{"com.ax.crm.erp-handoff.requested.v1":"http://127.0.0.1:4020/api/v1/internal/events/crm-erp-handoff-requested","com.ax.crm.customer-claim.referred.v1":"http://127.0.0.1:4070/api/v1/internal/events/crm-customer-claim-received"}'
     export ARCHIVE_URL="http://127.0.0.1:4050/api/v1/internal/events/archive"
