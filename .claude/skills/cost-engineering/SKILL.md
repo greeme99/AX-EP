@@ -1,5 +1,6 @@
 ---
 name: cost-engineering
+disable-model-invocation: true
 description: >
   Claude Code와 Antigravity(AGENTS.md / .agents/skills) 양쪽 환경의 토큰 비용을 동일 품질 조건 하에서 최소화한다.
   과다 compact와 매 턴 전체 지침 재읽기를 금지하고, grill-me / Ponytail / Caveman / Handoff 중심으로 지침을 재정비한다.
