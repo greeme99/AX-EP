@@ -1,6 +1,6 @@
 # REQ-QP-001 QMS → PLM 기준정보 연계 요청
 
-- ID: REQ-QP-001 · 작성: Claude(Main) · 일자: 2026-12-03 · 상태: ANSWERED(2026-12-06 PLM 회신) · 관련: DEC-QP-001, 보드 B-02·B-04
+- ID: REQ-QP-001 · 작성: Claude(Main) · 일자: 2026-12-03 · 상태: ANSWERED(2026-12-06 PLM 회신 · 2026-12-04 DEC-QP-002 판정 이후 정본 구현) · 관련: DEC-QP-001·DEC-QP-002, 보드 B-02·B-04
 - 2026-12-03 보정: 1절의 `/products` 표는 QMS 클라이언트 초기 가정이다. PLM 실제 계약(`/parts`·`site_id`·Revision state)에 맞춘 조회 방식은 DEC-QP-001이 정본이며, 아래 요청은 그 기준으로 읽는다.
 - 근거: DEC-QMS-WEB-032(PLM 제품 마스터 연계), 경계 원칙 "외부 식별자 참조만, 외부 FK·직접 JOIN·Dual Write 금지"(G0 비준)
 - 회신 요청: 각 항목에 수용/수정/거절과 일정(PLM 측, Codex)
@@ -56,7 +56,20 @@ QMS는 응답을 5분 캐시한다. 필드 이름·의미·상태 값(DRAFT/ACTI
 QMS 쪽 Mock 기준 검증: `apps/qms/tests/e2e/reference-e2e.mjs`(Mock PLM `mock-plm.mjs`) 5/5.
 실 PLM 관통(Keycloak 대신 시험용 IdP): `collab/qms-plm/tests/b03-e2e.mjs` 7/7(2026-12-03). 1·3·4번 대응, 2번(OBSOLETE 전환 후 캐시 5분)은 R5 이벤트 결정 후 추가. 실 Keycloak은 B-02(B-PC).
 
-## 5. 회신 (PLM 측 · 2026-12-06)
+## 5. Codex 회신 (2026-12-04)
+
+| 요청 | 상태 | 내용 |
+|---|---|---|
+| R9 | 수용·완료 | PLM DB 검색 fallback에서 토큰 `project_ids`가 비어 있으면 PartMaster와 Document를 `project_id IS NULL`로 제한했다. 상세조회 404와 검색 결과가 일치한다. 사전 회귀시험에서 project part 누출을 재현했고, 검색 시험 5/5·API 전체 31/31 통과. `f0c3e5f`를 AX-PLM `mkharry`에 push했다. |
+
+- B-03 관통시험은 QMS PostgreSQL과 Mock IdP가 필요해 A-PC에서 다시 기동하지 않았다. 기존 2026-12-03 결과 7/7을 유지하며 실 Keycloak은 B-PC 보류다.
+- QMS의 임시 project part 검색 제외는 그대로 둔다. 서비스 토큰의 `project_ids` 범위가 구성된 뒤 QMS 측에서 제외 완화 여부를 검토할 수 있다.
+
+## 6. Main 판정 (2026-12-04, DEC-QP-002 APPROVED)
+
+- PLM API·스키마 확장 없음. R1 토큰 `site_ids`만·project 우회 없음(Keycloak 시드는 B-02), R2·R2b 현행 유지, R3 보류(리비전 유효일 없음), R4 정본 PLM·타입 모델은 별도 DEC-QP-003, R5 기존 `com.axplm.product.released.v1` 확정·QMS 구독은 O2 이후, R6 `classification` enum, R7 기존 BOM explosion·where-used, R8 AVL 정본 SCM. 상세는 `../decisions/DEC-QP-002-master-data-phase2.md`.
+
+## 7. 회신 (PLM 측 · 2026-12-06)
 
 > **기준선 안내:** ADR-002·ADR-017에 따라 PLM 표준 정본은 `AX-Platform/platform/apps/plm`(NestJS + Prisma 6, `companyCode` 격리, `/api/v1/products`·`/revisions`·`/structures`·`/engineering-changes`)이며, `AX-PLM/apps/api`(FastAPI)는 독립 개발본으로 신규 기능 확장은 승인된 계획 없이 추가하지 않는다. 따라서 2단계 기능 증분(R2·R2b·R3·R6·R7)은 **Platform PLM 정본 기준으로 즉시 수용·구현**하고, FastAPI 개발본은 DEC-QP-001 1단계 계약과 결함 수정(R9 완료)을 유지한다.
 
