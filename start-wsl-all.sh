@@ -4,6 +4,9 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 LOG="$ROOT/.server-logs"
 mkdir -p "$LOG"
 
+# cargo(Rust) PATH 보강 — Mother Rust API 기동용
+[ -d "$HOME/.cargo/bin" ] && export PATH="$HOME/.cargo/bin:$PATH"
+
 # .env.dev 로드 (DB/OIDC 기본값)
 set -a
 [ -f "$ROOT/AX-Platform/platform/.env.dev" ] && source "$ROOT/AX-Platform/platform/.env.dev"
@@ -28,7 +31,13 @@ start_api() {
     export PORT="$port" AUTH_MODE="$auth" AX_OIDC_ISSUER="$OIDC_ISSUER"
     export DATABASE_URL="postgresql://${PG_USER}:${PG_PASS}@127.0.0.1:15432/${PG_DB}?schema=${schema}"
     export ARCHIVE_URL="http://127.0.0.1:4050/api/v1/internal/events/archive"
-    [ "$app" = "erp" ] && export EVENT_RELAY_MAP='{"com.ax.erp.shipment-instruction.issued.v1":"http://127.0.0.1:4030/api/v1/internal/events/erp-shipment-instruction-issued","com.ax.erp.sales-order.confirmed.v1":"http://127.0.0.1:4060/api/v1/internal/events","com.ax.erp.invoice.issued.v1":"http://127.0.0.1:4060/api/v1/internal/events"}'
+    export INTERNAL_EVENT_SECRET="${INTERNAL_EVENT_SECRET:-ax-internal-dev-secret}"
+    if [ "$app" = "mdm" ]; then
+      export REDIS_STREAMS_URL="${REDIS_STREAMS_URL:-redis://127.0.0.1:16379}"
+      export MDM_RELAY_MAP='{"com.ax.mdm.item.created.v1":[{"target":"wms","url":"http://127.0.0.1:4030/api/v1/internal/events/mdm-item-upserted"},{"target":"erp","url":"http://127.0.0.1:4020/api/v1/internal/events/mdm-item-upserted"},{"target":"erp-proto","url":"http://127.0.0.1:8000/api/v1/internal/events/mdm-item-upserted"},{"target":"mes","url":"http://127.0.0.1:4000/api/internal/events/mdm-item-upserted"},{"target":"fpnmrp","url":"http://127.0.0.1:3006/api/internal/events/mdm-item-upserted"},{"target":"scm","url":"http://127.0.0.1:4090/api/v1/internal/events/mdm-item-upserted"},{"target":"qms","url":"http://127.0.0.1:4070/api/v1/internal/events/mdm-item-upserted"},{"target":"crm","url":"http://127.0.0.1:4060/api/v1/internal/events"}],"com.ax.mdm.item.updated.v1":[{"target":"wms","url":"http://127.0.0.1:4030/api/v1/internal/events/mdm-item-upserted"},{"target":"erp","url":"http://127.0.0.1:4020/api/v1/internal/events/mdm-item-upserted"},{"target":"erp-proto","url":"http://127.0.0.1:8000/api/v1/internal/events/mdm-item-upserted"},{"target":"mes","url":"http://127.0.0.1:4000/api/internal/events/mdm-item-upserted"},{"target":"fpnmrp","url":"http://127.0.0.1:3006/api/internal/events/mdm-item-upserted"},{"target":"scm","url":"http://127.0.0.1:4090/api/v1/internal/events/mdm-item-upserted"},{"target":"qms","url":"http://127.0.0.1:4070/api/v1/internal/events/mdm-item-upserted"},{"target":"crm","url":"http://127.0.0.1:4060/api/v1/internal/events"}],"com.ax.mdm.item.deactivated.v1":[{"target":"wms","url":"http://127.0.0.1:4030/api/v1/internal/events/mdm-item-deactivated"},{"target":"erp","url":"http://127.0.0.1:4020/api/v1/internal/events/mdm-item-deactivated"},{"target":"erp-proto","url":"http://127.0.0.1:8000/api/v1/internal/events/mdm-item-deactivated"},{"target":"mes","url":"http://127.0.0.1:4000/api/internal/events/mdm-item-deactivated"},{"target":"fpnmrp","url":"http://127.0.0.1:3006/api/internal/events/mdm-item-deactivated"},{"target":"scm","url":"http://127.0.0.1:4090/api/v1/internal/events/mdm-item-deactivated"},{"target":"qms","url":"http://127.0.0.1:4070/api/v1/internal/events/mdm-item-deactivated"},{"target":"crm","url":"http://127.0.0.1:4060/api/v1/internal/events"}],"com.ax.mdm.partner.created.v1":[{"target":"erp","url":"http://127.0.0.1:4020/api/v1/internal/events/mdm-partner-upserted"},{"target":"crm","url":"http://127.0.0.1:4060/api/v1/internal/events"},{"target":"erp-proto","url":"http://127.0.0.1:8000/api/v1/internal/events/mdm-partner-upserted"},{"target":"fpnmrp","url":"http://127.0.0.1:3006/api/internal/events/mdm-partner-upserted"}],"com.ax.mdm.partner.updated.v1":[{"target":"erp","url":"http://127.0.0.1:4020/api/v1/internal/events/mdm-partner-upserted"},{"target":"crm","url":"http://127.0.0.1:4060/api/v1/internal/events"},{"target":"erp-proto","url":"http://127.0.0.1:8000/api/v1/internal/events/mdm-partner-upserted"},{"target":"fpnmrp","url":"http://127.0.0.1:3006/api/internal/events/mdm-partner-upserted"}],"com.ax.mdm.bom.released.v1":[{"target":"mes","url":"http://127.0.0.1:4000/api/internal/events/mdm-bom-released"},{"target":"fpnmrp","url":"http://127.0.0.1:3006/api/internal/events/mdm-bom-released"},{"target":"erp-proto","url":"http://127.0.0.1:8000/api/v1/internal/events/mdm-bom-released"}]}'
+    fi
+    [ "$app" = "erp" ] && export EVENT_RELAY_MAP='{"com.ax.erp.shipment-instruction.issued.v1":["http://127.0.0.1:4030/api/v1/internal/events/erp-shipment-instruction-issued","http://127.0.0.1:4060/api/v1/internal/events"],"com.ax.erp.sales-order.confirmed.v1":"http://127.0.0.1:4060/api/v1/internal/events","com.ax.erp.sales-order.cancelled.v1":"http://127.0.0.1:4060/api/v1/internal/events","com.ax.erp.invoice.issued.v1":"http://127.0.0.1:4060/api/v1/internal/events","com.ax.erp.customer.updated.v1":"http://127.0.0.1:4060/api/v1/internal/events","com.ax.erp.crm-handoff.completed.v1":"http://127.0.0.1:4060/api/v1/internal/events"}'
+    [ "$app" = "qms" ] && export EVENT_RELAY_MAP='{"com.ax.qms.customer-claim.status-changed.v1":"http://127.0.0.1:4060/api/v1/internal/events","com.ax.qms.capa.completed.v1":"http://127.0.0.1:4060/api/v1/internal/events"}'
     [ "$app" = "wms" ] && export OUTBOX_TRANSPORT="http" OUTBOX_HTTP_GOODS_ISSUE_URL="http://127.0.0.1:4020/api/v1/internal/events/wms-goods-issue"
     [ "$app" = "plm" ] && export OUTBOX_TRANSPORT="http" OUTBOX_HTTP_REVISION_RELEASED_URL="http://127.0.0.1:4000/api/internal/events/plm-revision-released"
     if [ -f dist/main.js ]; then
@@ -44,14 +53,51 @@ start_api erp 4020 erp dual
 start_api wms 4030 wms dual
 start_api plm 4040 plm dual
 start_api archive 4050 archive dual
-start_api crm 4060 crm dual
+# AX-CRM은 신규 Rust 서비스(AX-CRM/services/ax-crm)가 API(:4060)와 포털(:3003)을 동시 제공
+if ! port_up 4060; then
+  (
+    cd "$ROOT/AX-CRM/services/ax-crm"
+    export PORT=4060 WEB_PORT=3003
+    export DATABASE_URL="postgresql://${PG_USER}:${PG_PASS}@127.0.0.1:15432/${PG_DB}"
+    export OIDC_ISSUER="$OIDC_ISSUER" OIDC_AUDIENCE=ax-crm-web
+    export INTERNAL_EVENT_SECRET="${INTERNAL_EVENT_SECRET:-ax-internal-dev-secret}"
+    export EVENT_RELAY_MAP='{"com.ax.crm.erp-handoff.requested.v1":"http://127.0.0.1:4020/api/v1/internal/events/crm-erp-handoff-requested","com.ax.crm.customer-claim.referred.v1":"http://127.0.0.1:4070/api/v1/internal/events/crm-customer-claim-received"}'
+    export ARCHIVE_URL="http://127.0.0.1:4050/api/v1/internal/events/archive"
+    # cargo run은 변경분을 다시 빌드하고 CARGO_TARGET_DIR(전역 ~/cargo-target 포함)을 따른다.
+    # target/ 아래 고정 경로를 실행하면 오래된 바이너리가 뜰 수 있다(다른 Rust 모듈과 동일 방식).
+    nohup cargo run > "$LOG/api-crm.log" 2>&1 &
+  )
+  echo "[START] ax-crm(Rust) :4060 / web :3003"
+else
+  echo "[SKIP] ax-crm :4060"
+fi
 start_api qms 4070 qms dual
+
+echo "=== [2.5/4] Mother Rust API 3종(4110~4130) 기동 ==="
+start_mother_rust() {
+  local app=$1 port=$2
+  port_up "$port" && echo "[SKIP] $app :$port" && return
+  local dir="$ROOT/AX-Platform/services/$app"
+  [ -f "$dir/Cargo.toml" ] || { echo "[WARN] $app Cargo.toml 없음 - 건너뜀"; return; }
+  command -v cargo >/dev/null 2>&1 || { echo "[WARN] cargo 없음 - $app 건너뜀"; return; }
+  (
+    cd "$dir"
+    export PORT="$port"
+    export DATABASE_URL="postgresql://${PG_USER}:${PG_PASS}@127.0.0.1:15432/${PG_DB}"
+    export KEYCLOAK_ISSUER="$OIDC_ISSUER"
+    nohup cargo run > "$LOG/$app.log" 2>&1 &
+  )
+  echo "[START] $app :$port (최초 실행 시 cargo 빌드로 기동이 지연될 수 있음)"
+}
+start_mother_rust ax-imp 4110
+start_mother_rust ax-amp 4120
+start_mother_rust ax-hrp 4130
 
 echo "=== [3/4] 모듈 API (4000, 4080, 4090, 8000) 기동 ==="
 port_up 4000 || (cd "$ROOT/AX-MES/api" && PORT=4000 nohup npm run start:dev > "$LOG/mes-api.log" 2>&1 &)
 port_up 4080 || (cd "$ROOT/AX-R&D/apps/api" && PORT=4080 nohup node dist/main.js > "$LOG/rnd-api.log" 2>&1 &)
 port_up 4090 || (cd "$ROOT/AX-SCM/apps/api" && PORT=4090 nohup npm run start:dev > "$LOG/scm-api.log" 2>&1 &)
-port_up 8000 || (cd "$ROOT/AX-ERP/prototype" && nohup app/.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000 > "$LOG/erp-api.log" 2>&1 &)
+port_up 8000 || (cd "$ROOT/AX-ERP/prototype" && INTERNAL_EVENT_SECRET="${INTERNAL_EVENT_SECRET:-ax-internal-dev-secret}" nohup app/.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000 > "$LOG/erp-api.log" 2>&1 &)
 
 echo "=== [4/4] 포털(3010) 및 Web 10종 기동 ==="
 port_up 3010 || (nohup python3 -m http.server 3010 --directory "$ROOT/AX-Platform/platform/apps/all-in-one-portal" > "$LOG/portal.log" 2>&1 &)
@@ -66,12 +112,13 @@ start_web() {
 start_web mes-web   3000 "$ROOT/AX-MES/mes-portal"
 start_web plm-web   3001 "$ROOT/AX-Platform/platform/apps/plm-web"
 start_web wms-web   3002 "$ROOT/AX-Platform/platform/apps/wms-web"
-start_web crm-web   3003 "$ROOT/AX-Platform/platform/apps/crm-web"
+# crm-web(:3003)은 AX-CRM Rust 서비스가 함께 서빙함
 start_web qms-web   3004 "$ROOT/AX-Platform/platform/apps/qms-web"
-start_web ppmrp-web 3006 "$ROOT/AX-FPnMRP"
+port_up 3006 && echo "[SKIP] ppmrp-web :3006" || (cd "$ROOT/AX-FPnMRP" && PORT=3006 DATABASE_URL="postgresql://${PG_USER}:${PG_PASS}@127.0.0.1:15432/${PG_DB}?schema=ppmrp" INTERNAL_EVENT_SECRET="${INTERNAL_EVENT_SECRET:-ax-internal-dev-secret}" nohup npm run dev > "$LOG/ppmrp-web.log" 2>&1 & echo "[START] ppmrp-web :3006 (PostgreSQL ppmrp)")
 start_web rnd-web   3007 "$ROOT/AX-R&D/apps/web"
+start_web pm-web    3005 "$ROOT/AX-PM"
 start_web scm-web   3009 "$ROOT/AX-SCM/apps/web"
 start_web erp-web   5183 "$ROOT/AX-ERP/prototype/frontend"
 
 sleep 5
-ss -tln | grep -E "300|3010|40[0-9]0|5183|8000|8081|15432"
+ss -tln | grep -E "300|3010|40[0-9]0|41[0-9]0|5183|8000|8081|15432|16379"

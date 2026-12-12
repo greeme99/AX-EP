@@ -1,0 +1,83 @@
+#!/usr/bin/env bash
+# 전 모듈 기준정보 동기화 정합성 대사 스크립트(ADR-025 S-4 · SYNC-V7).
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+PG_CONTAINER="${PG_CONTAINER:-ax-postgres}"
+PG_USER="${POSTGRES_USER:-greeme}"
+PG_DB="${POSTGRES_DB:-axedp}"
+PASS=0
+FAIL=0
+
+check_ge() {
+  local label="$1" actual="$2" expected="$3"
+  if [ "${actual:-0}" -ge "$expected" ]; then
+    echo "[PASS] $label (actual=$actual >= $expected)"
+    PASS=$((PASS + 1))
+  else
+    echo "[FAIL] $label (actual=${actual:-ERR}, expected>=$expected)"
+    FAIL=$((FAIL + 1))
+  fi
+}
+
+check_eq() {
+  local label="$1" actual="$2" expected="$3"
+  if [ "${actual:-ERR}" = "$expected" ]; then
+    echo "[PASS] $label (actual=$actual)"
+    PASS=$((PASS + 1))
+  else
+    echo "[FAIL] $label (actual=${actual:-ERR}, expected=$expected)"
+    FAIL=$((FAIL + 1))
+  fi
+}
+
+psql_val() {
+  docker exec "$PG_CONTAINER" psql -U "$PG_USER" -d "$PG_DB" -tAc "$1" 2>/dev/null | tr -d '[:space:]'
+}
+
+echo "=== [1/4] MDM Outbox Fan-Out 배달 잔여 건수 ==="
+PENDING="$(psql_val "SELECT count(*) FROM mdm.outbox_deliveries WHERE status <> 'DELIVERED';")"
+check_eq "mdm.outbox_deliveries 미완료 건수" "$PENDING" "0"
+
+echo "=== [2/4] Golden Master 품목 3종 전 모듈 일치 대사 ==="
+CODES="'PRD-E2E-001','SEMI-E2E-001','RM-E2E-001'"
+check_ge "MDM (mdm.items)"           "$(psql_val "SELECT count(*) FROM mdm.items WHERE item_code IN ($CODES);")" 3
+check_ge "WMS (wms.item_references)" "$(psql_val "SELECT count(*) FROM wms.item_references WHERE item_code IN ($CODES);")" 3
+check_ge "ERP :4020 (erp.item_references)" "$(psql_val "SELECT count(*) FROM erp.item_references WHERE item_code IN ($CODES);")" 3
+check_ge "QMS :4070 (qms.item_references)" "$(psql_val "SELECT count(*) FROM qms.item_references WHERE item_code IN ($CODES);")" 3
+check_ge "CRM :4060 (crm.item_projections)" "$(psql_val "SELECT count(*) FROM crm.item_projections WHERE item_code IN ($CODES) AND company_code = 'AX';")" 3
+
+SCM_COUNT="$(curl -sf http://127.0.0.1:4090/api/v1/internal/events/mdm-items | python3 -c "import sys,json; d=json.load(sys.stdin); print(sum(1 for x in d.get('items',[]) if x.get('itemCode') in {'PRD-E2E-001','SEMI-E2E-001','RM-E2E-001'}))" 2>/dev/null || echo 0)"
+check_ge "SCM :4090 (mdm-items API)" "$SCM_COUNT" 3
+
+ERP_PROTO_DB="$ROOT/AX-ERP/prototype/app/erp.db"
+if [ -f "$ERP_PROTO_DB" ]; then
+  PROTO_ITEMS="$(python3 -c "import sqlite3; c=sqlite3.connect('$ERP_PROTO_DB'); print(c.execute(\"SELECT count(*) FROM material WHERE code IN ($CODES)\").fetchone()[0])" 2>/dev/null || echo 0)"
+  check_ge "ERP-Proto :8000 (sqlite material)" "$PROTO_ITEMS" 3
+fi
+
+check_ge "FPnMRP :3006 (pg ppmrp.Item)" "$(psql_val "SELECT count(*) FROM ppmrp.\"Item\" WHERE code IN ($CODES);")" 3
+
+echo "=== [3/5] Golden Master 거래처(CUST-E2E-001) 전파 대사 ==="
+check_ge "MDM (mdm.partners)"                  "$(psql_val "SELECT count(*) FROM mdm.partners WHERE partner_code = 'CUST-E2E-001' AND company_code = 'AX';")" 1
+check_ge "ERP :4020 (erp.customers)"           "$(psql_val "SELECT count(*) FROM erp.customers WHERE customer_code = 'CUST-E2E-001' AND company_code = 'AX';")" 1
+check_ge "CRM :4060 (crm.account_projections)" "$(psql_val "SELECT count(*) FROM crm.account_projections WHERE customer_code = 'CUST-E2E-001' AND company_code = 'AX';")" 1
+check_ge "CRM :4060 (crm.contacts 기본담당자)"  "$(psql_val "SELECT count(*) FROM crm.contacts WHERE email = 'buyer@hanbit-elec.example' AND company_code = 'AX';")" 1
+check_ge "전사 고객 ID 통일 (MDM=ERP=CRM)"      "$(psql_val "SELECT count(*) FROM mdm.partners p JOIN erp.customers c ON c.id = p.id JOIN crm.account_projections a ON a.erp_customer_id = p.id AND a.company_code = p.company_code WHERE p.partner_code = 'CUST-E2E-001' AND p.company_code = 'AX';")" 1
+
+echo "=== [4/5] Phase 2 창고(WMS→ERP)·공정자원(MES→FPnMRP) 대사 ==="
+WH_CODES="'WH-FG-01','WH-RM-01'"
+check_ge "ERP :4020 (erp.warehouse_references)" "$(psql_val "SELECT count(*) FROM erp.warehouse_references WHERE warehouse_code IN ($WH_CODES);")" 2
+if [ -f "$ERP_PROTO_DB" ]; then
+  PROTO_WH="$(python3 -c "import sqlite3; c=sqlite3.connect('$ERP_PROTO_DB'); print(c.execute(\"SELECT count(*) FROM warehouse WHERE code IN ($WH_CODES)\").fetchone()[0])" 2>/dev/null || echo 0)"
+  check_ge "ERP-Proto :8000 (sqlite warehouse)" "$PROTO_WH" 2
+fi
+check_ge "FPnMRP :3006 (pg ppmrp.ProductionLine)" "$(psql_val "SELECT count(*) FROM ppmrp.\"ProductionLine\" WHERE code IN ('WC-SMT-01','WC-ASSY-01');")" 2
+check_ge "FPnMRP :3006 (pg ppmrp.Facility)"       "$(psql_val "SELECT count(*) FROM ppmrp.\"Facility\" WHERE code IN ('MC-SMT-01','MC-ASSY-01');")" 2
+
+REDIS_LEN="$(docker exec ax-redis redis-cli XLEN ax:events:mdm 2>/dev/null | tr -d '[:space:]' || echo 0)"
+check_ge "Redis Streams (ax:events:mdm XLEN)" "$REDIS_LEN" 1
+
+echo "=== [5/5] 요약 ==="
+echo "PASS=$PASS FAIL=$FAIL"
+[ "$FAIL" -eq 0 ]

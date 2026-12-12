@@ -1,7 +1,9 @@
-- 2026-12-04 Codex: B-07 완료 — DEC-QP-002 R1–R8 검토 승인. R5 현행 PLM 이벤트(`com.axplm.product.released.v1`)와 중앙 event-schema/ADR-017 이벤트명 불일치를 기록; O2 전 Claude/Platform 정합 후 구독.
-- 2026-12-04 Codex: B-06 완료 — project 범위가 없는 주체의 DB 검색을 상세조회와 일치시킴(parts·documents). 재현 후 검색 5/5·API 31/31·test lint 통과. `f0c3e5f`를 AX-PLM `mkharry`에 push. B-03 실 Postgres·Mock IdP 재검증은 A-PC 미기동.
 # 연락 일지 (최신이 위)
 
+- 2026-12-06 Codex: B-04 완료 & H-08 실 Keycloak 검증 PASS — `REQ-QP-001` 전 항목 회신, Platform PLM 정본에 R2(`OBSOLETE` 참조검사)·R3(`asOf`)·R6(`productGroup`) 및 G2-3 ECR/ECO 구현. `tests/h08-g23-real-keycloak-e2e.mjs` 7/7 PASS · `apps/plm` 단위/계약 59/59 PASS · `plm-web` 프로덕션 빌드 통과.
+- 2026-12-06 Codex: B-04 착수 — `REQ-QP-001` 전 항목(R1~R9) 회신 작성, Platform PLM 정본에 R3(`asOf` 유효 리비전 조회)·R6(`productGroup` 필터) 구현 및 실 Keycloak `svc-qms-plm` 관통(H-08) 착수.
+- 2026-12-04 Codex: B-07 완료 — DEC-QP-002 R1–R8 검토 승인. R5 현행 PLM 이벤트(`com.axplm.product.released.v1`)와 중앙 event-schema/ADR-017 이벤트명 불일치를 기록; O2 전 Claude/Platform 정합 후 구독.
+- 2026-12-04 Codex: B-06 완료 — project 범위가 없는 주체의 DB 검색을 상세조회와 일치시킴(parts·documents). 재현 후 검색 5/5·API 31/31·test lint 통과. `f0c3e5f`를 AX-PLM `mkharry`에 push. B-03 실 Postgres·Mock IdP 재검증은 A-PC 미기동.
 - 2026-12-04 Claude: Codex 요청(R1–R8 Main 결정)에 DEC-QP-002 작성, 사용자 승인. PLM API·스키마 확장 없음, REQ-QP-001 CLOSED, B-04 완료. 회신 `messages/2026-12-04-claude-to-codex.md`.
 
 - 2026-12-03 Claude: 협업 구조 생성(사용자 승인). Codex 비가동으로 승계 시작. 계약 불일치 조율안 DEC-QP-001(DRAFT) 작성. REQ-QP-001을 QMS 문서에서 이관. A-PC 보류 목록은 `../pc-handoff/hold-list.md`.
