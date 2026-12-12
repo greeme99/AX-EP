@@ -63,13 +63,9 @@ if ! port_up 4060; then
     export INTERNAL_EVENT_SECRET="${INTERNAL_EVENT_SECRET:-ax-internal-dev-secret}"
     export EVENT_RELAY_MAP='{"com.ax.crm.erp-handoff.requested.v1":"http://127.0.0.1:4020/api/v1/internal/events/crm-erp-handoff-requested","com.ax.crm.customer-claim.referred.v1":"http://127.0.0.1:4070/api/v1/internal/events/crm-customer-claim-received"}'
     export ARCHIVE_URL="http://127.0.0.1:4050/api/v1/internal/events/archive"
-    if [ -x target/release/ax-crm ]; then
-      nohup ./target/release/ax-crm > "$LOG/api-crm.log" 2>&1 &
-    elif [ -x target/debug/ax-crm ]; then
-      nohup ./target/debug/ax-crm > "$LOG/api-crm.log" 2>&1 &
-    else
-      nohup cargo run > "$LOG/api-crm.log" 2>&1 &
-    fi
+    # cargo run은 변경분을 다시 빌드하고 CARGO_TARGET_DIR(전역 ~/cargo-target 포함)을 따른다.
+    # target/ 아래 고정 경로를 실행하면 오래된 바이너리가 뜰 수 있다(다른 Rust 모듈과 동일 방식).
+    nohup cargo run > "$LOG/api-crm.log" 2>&1 &
   )
   echo "[START] ax-crm(Rust) :4060 / web :3003"
 else
