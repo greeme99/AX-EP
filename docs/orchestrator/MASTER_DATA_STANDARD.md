@@ -1,9 +1,9 @@
-# AX-EP 통합·표준 기준정보 정의서 v1.2
+# AX-EP 통합·표준 기준정보 정의서 v1.3
 
 | 항목 | 내용 |
 |---|---|
 | 문서 | `docs/orchestrator/MASTER_DATA_STANDARD.md` |
-| 상태 | v1.2 (2026-12-13). 전체 대사 PASS 37 / FAIL 0 (1·2단계) |
+| 상태 | v1.3 (2026-12-14). 전체 대사 PASS 55 / FAIL 0 (1·2·3단계 완료 + 중형 E2E 샘플 적재) |
 | 정본 근거 | ADR-025 · `Project_document/32_전사_기준정보_동기화_확장설계서_v1.md` (EDP-MDM-032), ADR-007(MDM SSOT), ADR-016(DB 직접 JOIN 금지), ADR-023(PLM→MDM 위임), STD-ARC-11(company_code=AX) |
 | 1단계 범위 | ERP(:4020, Proto :8000) · CRM(:4060) · PLM(:4040) · MES(:4000) · QMS(:4070) · SCM(:4090) · FP/PP-MRP(:3006), 보조로 WMS(:4030) |
 | 2단계 범위 | AX-Portal · IMP · AMP · HRP · EIS · PM · R&D (§9) |
@@ -92,7 +92,7 @@
 | G7 | QMS 거래처 참조 없음, FP `Partner`에 MDM id 없음 | `qms.partner_references`(DDL 003) + 소비자, `Partner.mdmPartnerId`(DDL 002) | **해결** |
 | G8 | FP Rust(`services/ax-fpnmrp`, `fpnmrp` 스키마)와 Next(`ppmrp`) 마스터 이원화 | 수렴 대상 지정 필요 | Phase 3 |
 | G9 | CRM 스키마 소유자 이원화(Rust 운영, `apps/crm` 미기동) | `apps/crm` 폐기 또는 동결 표기 | Phase 3 |
-| G10 | 불량코드·검사특성 코드 마스터 부재(MES·QMS 자유문자열) | QMS `defect_catalog_items`를 SSOT 후보로 2단계 정의 | 2단계 |
+| G10 | 불량코드·검사특성 코드 마스터 부재(MES·QMS 자유문자열) | QMS `defect_catalog_items`·`characteristic_catalog_items` SSOT + `quality-codes` API + Outbox Fan-Out → MES Projection 구축 | **해결** (3단계) |
 
 ## 8. 사용자 결정 사항
 
@@ -107,9 +107,9 @@
 | AX-AMP (:4120, `services/ax-amp`) | 스키마 미적용. `sync-hr`이 HRP 소스 이벤트를 대신 만들어 MES로 재발행(소유권 위반) | 스키마 적용 + DDL 003(`hr_user_sync` 표준 컬럼·`hr_dept_sync`·`processed_events`). Inbox `POST /api/v1/internal/events/hrp-{employee,department}-synced`(멱등·버전 가드·내부 시크릿). `sync-hr`은 Pull 대사만, 대리 재발행 제거 | 완료 (대사 PASS) |
 | AX-IMP (:4110) | 기준정보 없음(SSO 정책·인터페이스 카탈로그). 스키마 미적용 | 스키마 적용. 기준정보 연계 대상 아님 | 완료 |
 | AX-Portal (:3010) | 작업 기본값 `P100`/`P200`/`P300`, 회사 `2000`, 대체값 `1000` | 기본값·프리셋을 `AX`/`P01`, 창고 `WH-FG-01`/`WH-RM-01`, 라인 `WC-ASSY-01`/`WC-SMT-01`로 표준화 | 완료 |
-| AX-R&D (:4080, DB `axplatform`) | `company_code` 기본값 `DY`, 사용자 1행 DY | 기본값 AX + 마이그레이션(DY→AX, 백업 `ops_backup.rnd_cc20261213`) | 완료 |
-| MES | HRP 사원을 AMP 대리 이벤트로 수신 | HRP가 직접 Fan-Out (소비자 코드 변경 없음) | 완료 (대사 PASS) |
-| AX-EIS | 백엔드 미기동. 자체 차원 `ALL/ELEC/CONS`, `P1/P2` | 3단계: `dim_*`에 `company_code`·`mdm_id` 추가, `mdm.org/item/partner` 구독, AX/P01 재시드 | 계획 |
-| AX-PM | SQLite 세션 데모, 조직 컬럼 없음 | 3단계: Postgres 이행 시 `company_code`·`dept_code`·`owner_emp_no` + snapshot Pull | 계획 |
+| AX-R&D (:4080, DB `axplatform`) | `company_code` 기본값 `DY`, MDM 품목·거래처 미연계 | 기본값 AX + 마이그레이션 + `mdm_item_references`/`mdm_partner_references` DDL 및 MDM 이벤트 멱등 수신(`MdmSyncModule`) | 완료 (대사 PASS) |
+| MES | HRP 사원 수신 + QMS 불량·검사특성 코드 미연계 | HRP 직접 Fan-Out + QMS G10 불량·검사특성 코드 Projection 수신(`mes_defect_code_refs`, `mes_characteristic_code_refs`) | 완료 (대사 PASS) |
+| AX-EIS (:4100, `axedp.eis`) | 백엔드 미기동. 자체 차원 `ALL/ELEC/CONS`, `P1/P2` | `axedp.eis` 스키마 생성 + `dim_*` 표준 확장(`company_code`, `mdm_*_id`, `source_version`) + `EisMdmSyncModule`(org/item/partner 구독) + `:4100` 기동 | 완료 (대사 PASS) |
+| AX-PM (:3005, SQLite) | SQLite 세션 데모, 조직 컬럼·기준정보 연계 없음 | `projects` 표준 컬럼(`company_code`, `dept_code`, `owner_emp_no`, `mdm_item_code`) + `pm_item_references`/`pm_hr_references` + MDM/HRP 이벤트 수신 | 완료 (대사 PASS) |
 
-2단계 대사 항목은 `verify-master-sync.sh`의 `[2단계]` 섹션이다. HRP·AMP 사원·부서, MES Operator, R&D 회사코드를 검사한다.
+2·3단계 대사 항목은 `scripts/verify-master-sync.sh`의 `[2단계]`·`[3단계]` 섹션이다. 중형 E2E 통합 샘플 마스터 데이터 정본은 `AX-Platform/platform/infra/seeds/e2e-golden-master/e2e-sample-master.json`이며, `SEED_FILE=.../e2e-sample-master.json bash .../seed-golden-master.sh`로 멱등 적재한다.
