@@ -105,7 +105,7 @@ port_up 8000 || (cd "$ROOT/AX-ERP/prototype" && DATABASE_URL="postgresql://${PG_
 
 echo "=== [4/4] 포털(3010) 및 Web 10종 기동 ==="
 port_up 3010 || (setsid nohup python3 -m http.server 3010 --directory "$ROOT/AX-Platform/platform/apps/all-in-one-portal" > "$LOG/portal.log" 2>&1 &)
-port_up 3008 || (setsid nohup python3 -m http.server 3008 --directory "$ROOT/AX-EIS" > "$LOG/eis.log" 2>&1 &)
+port_up 3008 && echo "[SKIP] eis-web :3008" || (cd "$ROOT/AX-EIS/eis-web" && if [ -f .next/standalone/server.js ]; then cp -rn .next/static .next/standalone/.next/ 2>/dev/null || true; PORT=3008 HOSTNAME=0.0.0.0 setsid nohup node .next/standalone/server.js > "$LOG/eis-web.log" 2>&1 & else PORT=3008 setsid nohup npm run dev > "$LOG/eis-web.log" 2>&1 & fi; echo "[START] eis-web :3008 (Next.js standalone)")
 
 start_web() {
   local name=$1 port=$2 dir=$3
