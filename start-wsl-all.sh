@@ -85,6 +85,9 @@ start_mother_rust() {
     export PORT="$port"
     export DATABASE_URL="postgresql://${PG_USER}:${PG_PASS}@127.0.0.1:15432/${PG_DB}"
     export KEYCLOAK_ISSUER="$OIDC_ISSUER"
+    export INTERNAL_EVENT_SECRET="${INTERNAL_EVENT_SECRET:-ax-internal-dev-secret}"
+    # HRP 사원·부서 이벤트 Fan-Out (MASTER_DATA_STANDARD 2단계)
+    [ "$app" = "ax-hrp" ] && export HRP_RELAY_MAP='{"com.ax.hrp.employee.synced.v1":[{"target":"amp","url":"http://127.0.0.1:4120/api/v1/internal/events/hrp-employee-synced"},{"target":"mes","url":"http://127.0.0.1:4000/api/internal/events/hrp-employee-synced"}],"com.ax.hrp.department.synced.v1":[{"target":"amp","url":"http://127.0.0.1:4120/api/v1/internal/events/hrp-department-synced"}]}'
     nohup cargo run > "$LOG/$app.log" 2>&1 &
   )
   echo "[START] $app :$port (최초 실행 시 cargo 빌드로 기동이 지연될 수 있음)"

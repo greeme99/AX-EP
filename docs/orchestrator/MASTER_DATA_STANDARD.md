@@ -1,9 +1,9 @@
-# AX-EP 통합·표준 기준정보 정의서 v1.1
+# AX-EP 통합·표준 기준정보 정의서 v1.2
 
 | 항목 | 내용 |
 |---|---|
 | 문서 | `docs/orchestrator/MASTER_DATA_STANDARD.md` |
-| 상태 | v1.1 (2026-12-13). 결정 2건 사용자 승인 완료 (§8) |
+| 상태 | v1.2 (2026-12-13). 1단계 대사 PASS 31 / FAIL 0. 2단계 구현 반영 (§9) |
 | 정본 근거 | ADR-025 · `Project_document/32_전사_기준정보_동기화_확장설계서_v1.md` (EDP-MDM-032), ADR-007(MDM SSOT), ADR-016(DB 직접 JOIN 금지), ADR-023(PLM→MDM 위임), STD-ARC-11(company_code=AX) |
 | 1단계 범위 | ERP(:4020, Proto :8000) · CRM(:4060) · PLM(:4040) · MES(:4000) · QMS(:4070) · SCM(:4090) · FP/PP-MRP(:3006), 보조로 WMS(:4030) |
 | 2단계 범위 | AX-Portal · IMP · AMP · HRP · EIS · PM · R&D (§9) |
@@ -87,7 +87,7 @@
 | G2 | MES가 MDM UUID를 저장하지 않음 | `Item.mdmItemId` 컬럼, DDL 003, consumer 저장 | **해결** (AX-MES 브랜치) |
 | G3 | PLM·QMS 이벤트 수신 시 회사코드 기본값 `"1000"` | 기본값 `"AX"` | **해결** (AX-Platform 브랜치) |
 | G4 | 개발 DB의 PLM·QMS·CRM 9개 테이블 56행이 회사코드 1000/C200 | 일괄 UPDATE. `scripts/ops/20261213_company_code_ax.sql`, 롤백 `..._rollback.sql`, 백업 `ops_backup.cc20261213`. 감사로그(`*.audit_logs`)는 불변 이력이라 제외 | **해결** |
-| G5 | PLM→MDM 위임 0건. `svc-plm-relay` 토큰 발급 401 | Keycloak 시드 재실행 후 `.env.dev` secret 갱신 (사용자 작업, 시크릿) | **사용자 조치 필요** |
+| G5 | PLM→MDM 위임 0건. `svc-plm-relay` 토큰 발급 401 | 사용자 secret 갱신 → PLM 재기동 → 미전달 29건 재전송(`ops_backup.plm_outbox_redrive_20261213`) → MDM PLM 원천 품목 24건 | **해결** |
 | G6 | 회사·사업장 마스터에 SSOT 없음. ERP-Proto는 KR01/KR11 사용 | MDM `companies`·`plants`(DDL 005) + `org.updated` 이벤트 + snapshot 확장. ERP-Proto 자체 org 코드는 Phase 3 수렴 | **해결** (ERP-Proto 제외) |
 | G7 | QMS 거래처 참조 없음, FP `Partner`에 MDM id 없음 | `qms.partner_references`(DDL 003) + 소비자, `Partner.mdmPartnerId`(DDL 002) | **해결** (재기동 후 대사) |
 | G8 | FP Rust(`services/ax-fpnmrp`, `fpnmrp` 스키마)와 Next(`ppmrp`) 마스터 이원화 | 수렴 대상 지정 필요 | Phase 3 |
@@ -99,15 +99,17 @@
 1. **회사·사업장·공통코드 SSOT = MDM** (2026-12-13 승인). 32번 §2 #4의 "ERP/AMP 소유"를 대체한다. 이벤트는 추가만 했다(`@ax/event-schema` 0.11.0, 비파괴).
 2. **개발 DB 회사코드 AX 일괄 정리** (2026-12-13 승인, 실행 완료). 운영 DB에는 적용하지 않았다.
 
-## 9. 2단계 계획 (나머지 모듈)
+## 9. 2단계 (나머지 모듈) — 실측과 조치
 
-| 모듈 | 연계 대상 기준정보 | 방식 |
-|---|---|---|
-| AX-HRP | 부서·사원 SSOT 발행 (부서 이벤트 소비자 확대) | `hrp.department/employee.synced` → AMP·CRM·QMS·MES |
-| AX-AMP | 계정·RBAC. `sync-hr` 스텁 실구현 | HRP 이벤트 소비 → Keycloak |
-| AX-Portal | 회사·사업장·사용자 컨텍스트 표시 | org 이벤트·JWT `company_code` |
-| AX-IMP | 품목·거래처 참조 | MDM 품목/거래처 구독 |
-| AX-EIS | 기준정보 차원(회사·사업장·품목군·거래처) | snapshot Pull + 이벤트 |
-| AX-PM / AX-R&D | 품목(R&D→PLM 이관 코드) | PLM 경유 |
+| 모듈 | 실측 (2026-12-13) | 조치 | 상태 |
+|---|---|---|---|
+| AX-HRP (:4130, `AX-Platform/services/ax-hrp`) | `hrp` 스키마 미적용으로 DB 기능 503. `publish-sync`는 `companyCode`만 담은 빈 이벤트 1건을 Archive에만 보냄 | 스키마 적용 + DDL 003(`company_code`=AX, 부서 `updated_at`). `publish-sync`를 사원·부서 **행 단위** `employee/department.synced.v1` 발행으로 교체(`version`=updated_at ms). `HRP_RELAY_MAP`으로 AMP·MES Fan-Out, Archive 독립 적재. 부서 Upsert `PUT /departments/:code`, 사원 등록 시 `empNo` 지정 허용 | 구현·테스트 완료, **재기동 후 대사** |
+| AX-AMP (:4120, `services/ax-amp`) | 스키마 미적용. `sync-hr`이 HRP 소스 이벤트를 대신 만들어 MES로 재발행(소유권 위반) | 스키마 적용 + DDL 003(`hr_user_sync` 표준 컬럼·`hr_dept_sync`·`processed_events`). Inbox `POST /api/v1/internal/events/hrp-{employee,department}-synced`(멱등·버전 가드·내부 시크릿). `sync-hr`은 Pull 대사만, 대리 재발행 제거 | 구현·테스트 완료, **재기동 후 대사** |
+| AX-IMP (:4110) | 기준정보 없음(SSO 정책·인터페이스 카탈로그). 스키마 미적용 | 스키마 적용. 기준정보 연계 대상 아님 | 완료 |
+| AX-Portal (:3010) | 작업 기본값 `P100`/`P200`/`P300`, 회사 `2000`, 대체값 `1000` | 기본값·프리셋을 `AX`/`P01`, 창고 `WH-FG-01`/`WH-RM-01`, 라인 `WC-ASSY-01`/`WC-SMT-01`로 표준화 | 완료 |
+| AX-R&D (:4080, DB `axplatform`) | `company_code` 기본값 `DY`, 사용자 1행 DY | 기본값 AX + 마이그레이션(DY→AX, 백업 `ops_backup.rnd_cc20261213`) | 완료 |
+| MES | HRP 사원을 AMP 대리 이벤트로 수신 | HRP가 직접 Fan-Out (소비자 코드 변경 없음) | 재기동 후 대사 |
+| AX-EIS | 백엔드 미기동. 자체 차원 `ALL/ELEC/CONS`, `P1/P2` | 3단계: `dim_*`에 `company_code`·`mdm_id` 추가, `mdm.org/item/partner` 구독, AX/P01 재시드 | 계획 |
+| AX-PM | SQLite 세션 데모, 조직 컬럼 없음 | 3단계: Postgres 이행 시 `company_code`·`dept_code`·`owner_emp_no` + snapshot Pull | 계획 |
 
-2단계 착수 조건은 1단계 대사 FAIL 0과 결정 1 확정이다.
+2단계 대사 항목은 `verify-master-sync.sh`의 `[2단계]` 섹션이다. HRP·AMP 사원·부서, MES Operator, R&D 회사코드를 검사한다.

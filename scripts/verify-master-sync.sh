@@ -101,6 +101,16 @@ check_ge "FPnMRP :3006 (pg ppmrp.Facility)"       "$(psql_val "SELECT count(*) F
 REDIS_LEN="$(docker exec ax-redis redis-cli XLEN ax:events:mdm 2>/dev/null | tr -d '[:space:]' || echo 0)"
 check_ge "Redis Streams (ax:events:mdm XLEN)" "$REDIS_LEN" 1
 
+echo "=== [2단계] HRP(SSOT)→AMP·MES 인사·조직, R&D 회사코드 ==="
+EMPS="'EMP-E2E-001','EMP-E2E-002','EMP-E2E-003','EMP-E2E-004'"
+DEPTS="'PROD-01','SALES-01','CS-01','QA-01'"
+check_ge "HRP :4130 (hrp.employees AX)"      "$(psql_val "SELECT count(*) FROM hrp.employees WHERE emp_no IN ($EMPS) AND company_code = 'AX';")" 4
+check_ge "HRP :4130 (hrp.departments AX)"    "$(psql_val "SELECT count(*) FROM hrp.departments WHERE dept_code IN ($DEPTS) AND company_code = 'AX';")" 4
+check_ge "AMP :4120 (amp.hr_user_sync ← employee.synced)" "$(psql_val "SELECT count(*) FROM amp.hr_user_sync WHERE emp_no IN ($EMPS) AND company_code = 'AX' AND source_version > 0;")" 4
+check_ge "AMP :4120 (amp.hr_dept_sync ← department.synced)" "$(psql_val "SELECT count(*) FROM amp.hr_dept_sync WHERE dept_code IN ($DEPTS) AND source_version > 0;")" 4
+check_ge "MES :4000 (Operator ← employee.synced)" "$(mes_val "SELECT count(*) FROM \"Operator\" WHERE \"employeeNo\" IN ($EMPS);")" 4
+check_eq "R&D :4080 (axplatform 회사코드 AX 준수)" "$(docker exec "$PG_CONTAINER" psql -U "$PG_USER" -d axplatform -tAc "SELECT count(*) FROM public.users WHERE company_code <> 'AX';" 2>/dev/null | tr -d '[:space:]')" "0"
+
 echo "=== [5/5] 요약 ==="
 echo "PASS=$PASS FAIL=$FAIL"
 [ "$FAIL" -eq 0 ]
