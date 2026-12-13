@@ -123,6 +123,10 @@ check_ge "PM :3005 (pg pm.pm_hr_references HRP 부서·사원)" "$(psql_val "SEL
 check_ge "EIS :4100 (eis.dim_plant AX 사업장)" "$(psql_val "SELECT count(*) FROM eis.dim_plant WHERE company_code = 'AX' AND plant_code IN ('P01','P02');")" 2
 check_ge "EIS :4100 (eis.dim_product E2E 품목)" "$(psql_val "SELECT count(*) FROM eis.dim_product WHERE product_code LIKE '%-E2E-%' AND company_code = 'AX';")" 18
 check_ge "EIS :4100 (eis.dim_customer E2E 거래처)" "$(psql_val "SELECT count(*) FROM eis.dim_customer WHERE customer_code LIKE '%-E2E-%' AND company_code = 'AX';")" 9
+check_ge "EHS :4150 (ehs.plant_projections AX 사업장)" "$(psql_val "SELECT count(*) FROM ehs.plant_projections WHERE company_code = 'AX' AND plant_code IN ('P01','P02');")" 2
+check_ge "EHS :4150 (ehs.item_projections E2E 품목)" "$(psql_val "SELECT count(*) FROM ehs.item_projections WHERE item_code LIKE '%-E2E-%' AND company_code = 'AX';")" 18
+check_ge "EHS :4150 (ehs.partner_projections E2E 거래처)" "$(psql_val "SELECT count(*) FROM ehs.partner_projections WHERE partner_code LIKE '%-E2E-%' AND company_code = 'AX';")" 9
+check_ge "EHS :4150 (ehs.employee_projections E2E 사원)" "$(psql_val "SELECT count(*) FROM ehs.employee_projections WHERE emp_no LIKE 'EMP-E2E-%' AND company_code = 'AX';")" 12
 check_ge "E2E 중형 샘플 — MDM 품목" "$(psql_val "SELECT count(*) FROM mdm.items WHERE item_code LIKE '%-E2E-%' AND company_code = 'AX';")" 18
 check_ge "E2E 중형 샘플 — MDM 거래처" "$(psql_val "SELECT count(*) FROM mdm.partners WHERE partner_code LIKE '%-E2E-%' AND company_code = 'AX';")" 9
 check_ge "E2E 중형 샘플 — MDM EBOM" "$(psql_val "SELECT count(*) FROM mdm.boms WHERE company_code = 'AX';")" 6
