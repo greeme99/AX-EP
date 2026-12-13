@@ -3,7 +3,7 @@
 | 항목 | 내용 |
 |---|---|
 | 문서 | `docs/orchestrator/MASTER_DATA_STANDARD.md` |
-| 상태 | v1.2 (2026-12-13). 1단계 대사 PASS 31 / FAIL 0. 2단계 구현 반영 (§9) |
+| 상태 | v1.2 (2026-12-13). 전체 대사 PASS 37 / FAIL 0 (1·2단계) |
 | 정본 근거 | ADR-025 · `Project_document/32_전사_기준정보_동기화_확장설계서_v1.md` (EDP-MDM-032), ADR-007(MDM SSOT), ADR-016(DB 직접 JOIN 금지), ADR-023(PLM→MDM 위임), STD-ARC-11(company_code=AX) |
 | 1단계 범위 | ERP(:4020, Proto :8000) · CRM(:4060) · PLM(:4040) · MES(:4000) · QMS(:4070) · SCM(:4090) · FP/PP-MRP(:3006), 보조로 WMS(:4030) |
 | 2단계 범위 | AX-Portal · IMP · AMP · HRP · EIS · PM · R&D (§9) |
@@ -57,9 +57,9 @@
 | CRM | `AX-CRM/services/ax-crm`(Rust) / `axedp.crm` | `item_projections(item_id)` | `account_projections(erp_customer_id=MDM id)` | — | AX (정리 완료) | 준수 |
 | PLM | `apps/plm` / `axedp.plm` | 원천 `products` → MDM 위임 | — | `product_structures` | AX (정리 완료) | **미준수**: 위임 실패(릴레이 토큰 401) |
 | MES | `AX-MES/api` / `mes_db` | `Item(itemCode, mdmItemId)` ← 이번에 추가 | — | `Bom`/`BomLine` | 컬럼 없음 | 준수(품목·BOM) |
-| QMS | `apps/qms` / `axedp.qms` | `item_references(item_id)` | `partner_references(partner_id)` ← 추가 | — | AX (정리 완료) | 준수 (재기동 후 대사) |
+| QMS | `apps/qms` / `axedp.qms` | `item_references(item_id)` | `partner_references(partner_id)` ← 추가 | — | AX (정리 완료) | 준수 |
 | SCM | `AX-SCM/apps/api` / DB 미연결 | 파일 영속 캐시 ← 이번에 영속화 | — | — | AX | 부분 (DB 계층 미연결) |
-| FP | `AX-FPnMRP` / `axedp.ppmrp` | `Item(code, mdmItemId)` | `Partner(code, mdmPartnerId)` ← 추가 | `BomLine`(버전 없음) | `Site` ← org 이벤트 | 준수 (재기동 후 대사) |
+| FP | `AX-FPnMRP` / `axedp.ppmrp` | `Item(code, mdmItemId)` | `Partner(code, mdmPartnerId)` ← 추가 | `BomLine`(버전 없음) | `Site` ← org 이벤트 | 준수 |
 | WMS | `apps/wms` / `axedp.wms` | `item_references` (item_code 비유일) | — | — | AX | 준수 |
 
 ## 5. 연계 계약 (1단계)
@@ -89,7 +89,7 @@
 | G4 | 개발 DB의 PLM·QMS·CRM 9개 테이블 56행이 회사코드 1000/C200 | 일괄 UPDATE. `scripts/ops/20261213_company_code_ax.sql`, 롤백 `..._rollback.sql`, 백업 `ops_backup.cc20261213`. 감사로그(`*.audit_logs`)는 불변 이력이라 제외 | **해결** |
 | G5 | PLM→MDM 위임 0건. `svc-plm-relay` 토큰 발급 401 | 사용자 secret 갱신 → PLM 재기동 → 미전달 29건 재전송(`ops_backup.plm_outbox_redrive_20261213`) → MDM PLM 원천 품목 24건 | **해결** |
 | G6 | 회사·사업장 마스터에 SSOT 없음. ERP-Proto는 KR01/KR11 사용 | MDM `companies`·`plants`(DDL 005) + `org.updated` 이벤트 + snapshot 확장. ERP-Proto 자체 org 코드는 Phase 3 수렴 | **해결** (ERP-Proto 제외) |
-| G7 | QMS 거래처 참조 없음, FP `Partner`에 MDM id 없음 | `qms.partner_references`(DDL 003) + 소비자, `Partner.mdmPartnerId`(DDL 002) | **해결** (재기동 후 대사) |
+| G7 | QMS 거래처 참조 없음, FP `Partner`에 MDM id 없음 | `qms.partner_references`(DDL 003) + 소비자, `Partner.mdmPartnerId`(DDL 002) | **해결** |
 | G8 | FP Rust(`services/ax-fpnmrp`, `fpnmrp` 스키마)와 Next(`ppmrp`) 마스터 이원화 | 수렴 대상 지정 필요 | Phase 3 |
 | G9 | CRM 스키마 소유자 이원화(Rust 운영, `apps/crm` 미기동) | `apps/crm` 폐기 또는 동결 표기 | Phase 3 |
 | G10 | 불량코드·검사특성 코드 마스터 부재(MES·QMS 자유문자열) | QMS `defect_catalog_items`를 SSOT 후보로 2단계 정의 | 2단계 |
@@ -103,12 +103,12 @@
 
 | 모듈 | 실측 (2026-12-13) | 조치 | 상태 |
 |---|---|---|---|
-| AX-HRP (:4130, `AX-Platform/services/ax-hrp`) | `hrp` 스키마 미적용으로 DB 기능 503. `publish-sync`는 `companyCode`만 담은 빈 이벤트 1건을 Archive에만 보냄 | 스키마 적용 + DDL 003(`company_code`=AX, 부서 `updated_at`). `publish-sync`를 사원·부서 **행 단위** `employee/department.synced.v1` 발행으로 교체(`version`=updated_at ms). `HRP_RELAY_MAP`으로 AMP·MES Fan-Out, Archive 독립 적재. 부서 Upsert `PUT /departments/:code`, 사원 등록 시 `empNo` 지정 허용 | 구현·테스트 완료, **재기동 후 대사** |
-| AX-AMP (:4120, `services/ax-amp`) | 스키마 미적용. `sync-hr`이 HRP 소스 이벤트를 대신 만들어 MES로 재발행(소유권 위반) | 스키마 적용 + DDL 003(`hr_user_sync` 표준 컬럼·`hr_dept_sync`·`processed_events`). Inbox `POST /api/v1/internal/events/hrp-{employee,department}-synced`(멱등·버전 가드·내부 시크릿). `sync-hr`은 Pull 대사만, 대리 재발행 제거 | 구현·테스트 완료, **재기동 후 대사** |
+| AX-HRP (:4130, `AX-Platform/services/ax-hrp`) | `hrp` 스키마 미적용으로 DB 기능 503. `publish-sync`는 `companyCode`만 담은 빈 이벤트 1건을 Archive에만 보냄 | 스키마 적용 + DDL 003(`company_code`=AX, 부서 `updated_at`). `publish-sync`를 사원·부서 **행 단위** `employee/department.synced.v1` 발행으로 교체(`version`=updated_at ms). `HRP_RELAY_MAP`으로 AMP·MES Fan-Out, Archive 독립 적재. 부서 Upsert `PUT /departments/:code`, 사원 등록 시 `empNo` 지정 허용 | 완료 (대사 PASS) |
+| AX-AMP (:4120, `services/ax-amp`) | 스키마 미적용. `sync-hr`이 HRP 소스 이벤트를 대신 만들어 MES로 재발행(소유권 위반) | 스키마 적용 + DDL 003(`hr_user_sync` 표준 컬럼·`hr_dept_sync`·`processed_events`). Inbox `POST /api/v1/internal/events/hrp-{employee,department}-synced`(멱등·버전 가드·내부 시크릿). `sync-hr`은 Pull 대사만, 대리 재발행 제거 | 완료 (대사 PASS) |
 | AX-IMP (:4110) | 기준정보 없음(SSO 정책·인터페이스 카탈로그). 스키마 미적용 | 스키마 적용. 기준정보 연계 대상 아님 | 완료 |
 | AX-Portal (:3010) | 작업 기본값 `P100`/`P200`/`P300`, 회사 `2000`, 대체값 `1000` | 기본값·프리셋을 `AX`/`P01`, 창고 `WH-FG-01`/`WH-RM-01`, 라인 `WC-ASSY-01`/`WC-SMT-01`로 표준화 | 완료 |
 | AX-R&D (:4080, DB `axplatform`) | `company_code` 기본값 `DY`, 사용자 1행 DY | 기본값 AX + 마이그레이션(DY→AX, 백업 `ops_backup.rnd_cc20261213`) | 완료 |
-| MES | HRP 사원을 AMP 대리 이벤트로 수신 | HRP가 직접 Fan-Out (소비자 코드 변경 없음) | 재기동 후 대사 |
+| MES | HRP 사원을 AMP 대리 이벤트로 수신 | HRP가 직접 Fan-Out (소비자 코드 변경 없음) | 완료 (대사 PASS) |
 | AX-EIS | 백엔드 미기동. 자체 차원 `ALL/ELEC/CONS`, `P1/P2` | 3단계: `dim_*`에 `company_code`·`mdm_id` 추가, `mdm.org/item/partner` 구독, AX/P01 재시드 | 계획 |
 | AX-PM | SQLite 세션 데모, 조직 컬럼 없음 | 3단계: Postgres 이행 시 `company_code`·`dept_code`·`owner_emp_no` + snapshot Pull | 계획 |
 
