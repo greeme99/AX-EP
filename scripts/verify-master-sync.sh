@@ -65,6 +65,29 @@ check_ge "CRM :4060 (crm.account_projections)" "$(psql_val "SELECT count(*) FROM
 check_ge "CRM :4060 (crm.contacts 기본담당자)"  "$(psql_val "SELECT count(*) FROM crm.contacts WHERE email = 'buyer@hanbit-elec.example' AND company_code = 'AX';")" 1
 check_ge "전사 고객 ID 통일 (MDM=ERP=CRM)"      "$(psql_val "SELECT count(*) FROM mdm.partners p JOIN erp.customers c ON c.id = p.id JOIN crm.account_projections a ON a.erp_customer_id = p.id AND a.company_code = p.company_code WHERE p.partner_code = 'CUST-E2E-001' AND p.company_code = 'AX';")" 1
 
+echo "=== [3b] 표준 기준정보 확장 대사 (MASTER_DATA_STANDARD v1) ==="
+MES_DB="${MES_DB:-mes_db}"
+mes_val() {
+  docker exec "$PG_CONTAINER" psql -U "$PG_USER" -d "$MES_DB" -tAc "$1" 2>/dev/null | tr -d '[:space:]'
+}
+check_ge "MES :4000 (Item 품목코드)" "$(mes_val "SELECT count(*) FROM \"Item\" WHERE \"itemCode\" IN ($CODES) AND \"isActive\";")" 3
+check_ge "MES :4000 (Item.mdmItemId 이중 키 = MDM id)" "$(mes_val "SELECT count(*) FROM \"Item\" WHERE \"itemCode\" IN ($CODES) AND \"mdmItemId\" IS NOT NULL;")" 3
+check_ge "MES :4000 (MDM EBOM 수신 Bom)" "$(mes_val "SELECT count(*) FROM \"Bom\" b JOIN \"Item\" i ON i.id = b.\"parentItemId\" WHERE i.\"itemCode\" = 'PRD-E2E-001';")" 1
+check_ge "FPnMRP :3006 (Partner 고객·공급사)" "$(psql_val "SELECT count(*) FROM ppmrp.\"Partner\" WHERE code IN ('CUST-E2E-001','VEND-E2E-001');")" 2
+check_ge "FPnMRP :3006 (BomLine PRD-E2E-001 전개)" "$(psql_val "SELECT count(*) FROM ppmrp.\"BomLine\" b JOIN ppmrp.\"Item\" p ON p.id = b.\"parentItemId\" WHERE p.code = 'PRD-E2E-001';")" 2
+check_ge "MDM (공급사 VEND-E2E-001 VENDOR 역할)" "$(psql_val "SELECT count(*) FROM mdm.partners p JOIN mdm.partner_roles r ON r.partner_id = p.id AND r.role = 'VENDOR' WHERE p.partner_code = 'VEND-E2E-001';")" 1
+check_ge "PLM→MDM 위임 (source_system=PLM 품목)" "$(psql_val "SELECT count(*) FROM mdm.items WHERE source_system = 'PLM';")" 1
+check_ge "QMS :4070 (partner_references 고객·공급사)" "$(psql_val "SELECT count(*) FROM qms.partner_references WHERE partner_code IN ('CUST-E2E-001','VEND-E2E-001') AND company_code = 'AX';")" 2
+check_ge "FPnMRP :3006 (Partner.mdmPartnerId = MDM id)" "$(psql_val "SELECT count(*) FROM ppmrp.\"Partner\" f JOIN mdm.partners p ON p.id::text = f.\"mdmPartnerId\" WHERE f.code IN ('CUST-E2E-001','VEND-E2E-001');")" 2
+check_ge "MDM 조직 마스터 (AX/P01 ACTIVE)" "$(psql_val "SELECT count(*) FROM mdm.plants WHERE company_code = 'AX' AND plant_code = 'P01' AND status = 'ACTIVE';")" 1
+check_ge "FPnMRP :3006 (Site P01 ← org.updated)" "$(psql_val "SELECT count(*) FROM ppmrp.\"Site\" WHERE code = 'P01' AND \"companyCode\" = 'AX' AND \"mdmVersion\" IS NOT NULL;")" 1
+# 회사코드 표준(STD-ARC-11): 기준정보 원장·참조 테이블에 AX 외 값이 없어야 한다.
+check_eq "회사코드 표준 AX 준수 (mdm·erp·plm·qms·crm 기준정보)" "$(psql_val "SELECT count(*) FROM (
+  SELECT company_code FROM mdm.items UNION ALL SELECT company_code FROM mdm.partners UNION ALL SELECT company_code FROM mdm.boms
+  UNION ALL SELECT company_code FROM erp.customers UNION ALL SELECT company_code FROM plm.products
+  UNION ALL SELECT company_code FROM qms.item_references UNION ALL SELECT company_code FROM qms.inspection_specifications
+  UNION ALL SELECT company_code FROM crm.account_projections) t WHERE company_code <> 'AX';")" "0"
+
 echo "=== [4/5] Phase 2 창고(WMS→ERP)·공정자원(MES→FPnMRP) 대사 ==="
 WH_CODES="'WH-FG-01','WH-RM-01'"
 check_ge "ERP :4020 (erp.warehouse_references)" "$(psql_val "SELECT count(*) FROM erp.warehouse_references WHERE warehouse_code IN ($WH_CODES);")" 2
@@ -77,6 +100,16 @@ check_ge "FPnMRP :3006 (pg ppmrp.Facility)"       "$(psql_val "SELECT count(*) F
 
 REDIS_LEN="$(docker exec ax-redis redis-cli XLEN ax:events:mdm 2>/dev/null | tr -d '[:space:]' || echo 0)"
 check_ge "Redis Streams (ax:events:mdm XLEN)" "$REDIS_LEN" 1
+
+echo "=== [2단계] HRP(SSOT)→AMP·MES 인사·조직, R&D 회사코드 ==="
+EMPS="'EMP-E2E-001','EMP-E2E-002','EMP-E2E-003','EMP-E2E-004'"
+DEPTS="'PROD-01','SALES-01','CS-01','QA-01'"
+check_ge "HRP :4130 (hrp.employees AX)"      "$(psql_val "SELECT count(*) FROM hrp.employees WHERE emp_no IN ($EMPS) AND company_code = 'AX';")" 4
+check_ge "HRP :4130 (hrp.departments AX)"    "$(psql_val "SELECT count(*) FROM hrp.departments WHERE dept_code IN ($DEPTS) AND company_code = 'AX';")" 4
+check_ge "AMP :4120 (amp.hr_user_sync ← employee.synced)" "$(psql_val "SELECT count(*) FROM amp.hr_user_sync WHERE emp_no IN ($EMPS) AND company_code = 'AX' AND source_version > 0;")" 4
+check_ge "AMP :4120 (amp.hr_dept_sync ← department.synced)" "$(psql_val "SELECT count(*) FROM amp.hr_dept_sync WHERE dept_code IN ($DEPTS) AND source_version > 0;")" 4
+check_ge "MES :4000 (Operator ← employee.synced)" "$(mes_val "SELECT count(*) FROM \"Operator\" WHERE \"employeeNo\" IN ($EMPS);")" 4
+check_eq "R&D :4080 (axplatform 회사코드 AX 준수)" "$(docker exec "$PG_CONTAINER" psql -U "$PG_USER" -d axplatform -tAc "SELECT count(*) FROM public.users WHERE company_code <> 'AX';" 2>/dev/null | tr -d '[:space:]')" "0"
 
 echo "=== [5/5] 요약 ==="
 echo "PASS=$PASS FAIL=$FAIL"
