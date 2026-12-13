@@ -1,9 +1,9 @@
-# AX-EP 통합·표준 기준정보 정의서 v1.4
+# AX-EP 통합·표준 기준정보 정의서 v1.5
 
 | 항목 | 내용 |
 |---|---|
 | 문서 | `docs/orchestrator/MASTER_DATA_STANDARD.md` |
-| 상태 | v1.4 (2026-12-14). 전사 100% PostgreSQL 단일화 완료(SCM `axedp.scm` · PM `axedp.pm` · ERP-Proto `erp_proto`), 전체 대사 PASS 59 / FAIL 0 |
+| 상태 | v1.5 (2026-12-14). 전사 100% PostgreSQL 단일화 완료(PASS 59 / FAIL 0), `ADR-026`/`027` 반영(EIS Next.js 전환, WMS Rust 독립 전환, EHS 신규 온보딩 등록) |
 | 정본 근거 | ADR-025 · `Project_document/32_전사_기준정보_동기화_확장설계서_v1.md` (EDP-MDM-032), ADR-007(MDM SSOT), ADR-016(DB 직접 JOIN 금지), ADR-023(PLM→MDM 위임), STD-ARC-11(company_code=AX) |
 | 1단계 범위 | ERP(:4020, Proto :8000) · CRM(:4060) · PLM(:4040) · MES(:4000) · QMS(:4070) · SCM(:4090) · FP/PP-MRP(:3006), 보조로 WMS(:4030) |
 | 2단계 범위 | AX-Portal · IMP · AMP · HRP · EIS · PM · R&D (§9) |
@@ -60,7 +60,7 @@
 | QMS | `apps/qms` / `axedp.qms` | `item_references(item_id)` | `partner_references(partner_id)` ← 추가 | — | AX (정리 완료) | 준수 |
 | SCM | `AX-SCM/apps/api` / PG `axedp.scm` | `scm.item_references` | `scm.partner_references` | — | AX | 준수 (PG 전환 완료) |
 | FP | `AX-FPnMRP` / `axedp.ppmrp` | `Item(code, mdmItemId)` | `Partner(code, mdmPartnerId)` ← 추가 | `BomLine`(버전 없음) | `Site` ← org 이벤트 | 준수 |
-| WMS | `apps/wms` / `axedp.wms` | `item_references` (item_code 비유일) | — | — | AX | 준수 |
+| WMS | `AX-WMS/`(Rust 6-Crate 전환 중, 현행 `apps/wms`) / `axedp.wms` | `item_references` (item_code 비유일) | — | — | AX | 준수 (`ADR-027` 무수정 승계) |
 
 ## 5. 연계 계약 (1단계)
 
@@ -109,7 +109,8 @@
 | AX-Portal (:3010) | 작업 기본값 `P100`/`P200`/`P300`, 회사 `2000`, 대체값 `1000` | 기본값·프리셋을 `AX`/`P01`, 창고 `WH-FG-01`/`WH-RM-01`, 라인 `WC-ASSY-01`/`WC-SMT-01`로 표준화 | 완료 |
 | AX-R&D (:4080, DB `axplatform`) | `company_code` 기본값 `DY`, MDM 품목·거래처 미연계 | 기본값 AX + 마이그레이션 + `mdm_item_references`/`mdm_partner_references` DDL 및 MDM 이벤트 멱등 수신(`MdmSyncModule`) | 완료 (대사 PASS) |
 | MES | HRP 사원 수신 + QMS 불량·검사특성 코드 미연계 | HRP 직접 Fan-Out + QMS G10 불량·검사특성 코드 Projection 수신(`mes_defect_code_refs`, `mes_characteristic_code_refs`) | 완료 (대사 PASS) |
-| AX-EIS (:4100, `axedp.eis`) | 백엔드 미기동. 자체 차원 `ALL/ELEC/CONS`, `P1/P2` | `axedp.eis` 스키마 생성 + `dim_*` 표준 확장(`company_code`, `mdm_*_id`, `source_version`) + `EisMdmSyncModule`(org/item/partner 구독) + `:4100` 기동 | 완료 (대사 PASS) |
+| AX-EIS (:4100/:3008, `axedp.eis`) | 백엔드 미기동. 자체 차원 `ALL/ELEC/CONS`, `P1/P2` | `axedp.eis` 스키마 + `dim_*` 표준 확장 + `EisMdmSyncModule` + `AX-EIS/eis-web`(Next.js 16 standalone `:3008`, `ADR-026`) 실연동 | 완료 (대사 PASS) |
 | AX-PM (:3005, PG `axedp.pm`) | SQLite 세션 데모, 조직 컬럼·기준정보 연계 없음 | PG `axedp.pm` 전환(18개 테이블) + `projects` 표준 컬럼 + `pm.pm_item_references`/`pm.pm_hr_references` + MDM/HRP 이벤트 수신 | 완료 (대사 PASS) |
+| AX-EHS (:4150/:3014, PG `axedp.ehs`) | 신규 모듈 (`REQ-EHS-01`, `ADR-027`) | MDM(조직·품목·거래처), MES(공정·설비), HRP(부서·사원) 읽기 전용 Projection 소비자(`ehs-master-sync` Crate) + EHS 자체 SoR 구축 착수 | 착수 (온보딩) |
 
 2·3단계 대사 항목은 `scripts/verify-master-sync.sh`의 `[2단계]`·`[3단계]` 섹션이다. 중형 E2E 통합 샘플 마스터 데이터 정본은 `AX-Platform/platform/infra/seeds/e2e-golden-master/e2e-sample-master.json`이며, `SEED_FILE=.../e2e-sample-master.json bash .../seed-golden-master.sh`로 멱등 적재한다.
