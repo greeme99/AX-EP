@@ -138,6 +138,12 @@ check_ge "E2E 중형 샘플 — WMS 창고" "$(psql_val "SELECT count(*) FROM wm
 check_ge "E2E 중형 샘플 — FPnMRP 라인" "$(psql_val "SELECT count(*) FROM ppmrp.\"ProductionLine\" WHERE code IN ('WC-SMT-01','WC-ASSY-01','WC-TEST-01','WC-PACK-01');")" 4
 check_ge "E2E 중형 샘플 — HRP 부서" "$(psql_val "SELECT count(*) FROM hrp.departments WHERE company_code = 'AX';")" 7
 check_ge "E2E 중형 샘플 — HRP 사원" "$(psql_val "SELECT count(*) FROM hrp.employees WHERE emp_no LIKE 'EMP-E2E-%' AND company_code = 'AX';")" 12
+if [ -f "$ERP_PROTO_DB" ]; then
+  PROTO_CUST="$(python3 -c "import sqlite3; c=sqlite3.connect('$ERP_PROTO_DB'); print(c.execute(\"SELECT count(*) FROM customer WHERE code LIKE 'CUST-E2E-%'\").fetchone()[0])" 2>/dev/null || echo 0)"
+  PROTO_VEND="$(python3 -c "import sqlite3; c=sqlite3.connect('$ERP_PROTO_DB'); print(c.execute(\"SELECT count(*) FROM vendor WHERE code LIKE 'VEND-E2E-%'\").fetchone()[0])" 2>/dev/null || echo 0)"
+  check_ge "E2E 중형 샘플 — ERP-Proto 고객(code)" "$PROTO_CUST" 4
+  check_ge "E2E 중형 샘플 — ERP-Proto 공급사(code)" "$PROTO_VEND" 5
+fi
 
 echo "=== [5/5] 요약 ==="
 echo "PASS=$PASS FAIL=$FAIL"
