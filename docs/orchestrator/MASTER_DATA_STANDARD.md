@@ -1,9 +1,9 @@
-# AX-EP 통합·표준 기준정보 정의서 v1.3
+# AX-EP 통합·표준 기준정보 정의서 v1.4
 
 | 항목 | 내용 |
 |---|---|
 | 문서 | `docs/orchestrator/MASTER_DATA_STANDARD.md` |
-| 상태 | v1.3 (2026-12-14). 전체 대사 PASS 55 / FAIL 0 (1·2·3단계 완료 + 중형 E2E 샘플 적재) |
+| 상태 | v1.4 (2026-12-14). 전사 100% PostgreSQL 단일화 완료(SCM `axedp.scm` · PM `axedp.pm` · ERP-Proto `erp_proto`), 전체 대사 PASS 59 / FAIL 0 |
 | 정본 근거 | ADR-025 · `Project_document/32_전사_기준정보_동기화_확장설계서_v1.md` (EDP-MDM-032), ADR-007(MDM SSOT), ADR-016(DB 직접 JOIN 금지), ADR-023(PLM→MDM 위임), STD-ARC-11(company_code=AX) |
 | 1단계 범위 | ERP(:4020, Proto :8000) · CRM(:4060) · PLM(:4040) · MES(:4000) · QMS(:4070) · SCM(:4090) · FP/PP-MRP(:3006), 보조로 WMS(:4030) |
 | 2단계 범위 | AX-Portal · IMP · AMP · HRP · EIS · PM · R&D (§9) |
@@ -53,12 +53,12 @@
 |---|---|---|---|---|---|---|
 | MDM | `AX-Platform/platform/apps/mdm` / `axedp.mdm` | 원장 `items`(uuid, item_code) | 원장 `partners`+`partner_roles` | 원장 `boms`/`bom_lines` | AX | 준수 |
 | ERP | `apps/erp` / `axedp.erp` | `item_references(item_id=MDM id)` | `customers(id=MDM partner id)` | — | AX | 준수 |
-| ERP-Proto | `AX-ERP/prototype` / SQLite `erp.db` | `material.code` + `mdm_entity_map` | `customer`/`vendor` + map | `bom` | 자체 `KR01` 등 | 부분 (자체 org 코드, Phase 3 수렴) |
+| ERP-Proto | `AX-ERP/prototype` / PG `erp_proto` | `material.code` + `mdm_entity_map` | `customer`/`vendor`(code 포함) + map | `bom` | 자체 `KR01` 등 | PG 전환 완료 (자체 org 코드는 Phase 3 수렴) |
 | CRM | `AX-CRM/services/ax-crm`(Rust) / `axedp.crm` | `item_projections(item_id)` | `account_projections(erp_customer_id=MDM id)` | — | AX (정리 완료) | 준수 |
 | PLM | `apps/plm` / `axedp.plm` | 원천 `products` → MDM 위임 | — | `product_structures` | AX (정리 완료) | **미준수**: 위임 실패(릴레이 토큰 401) |
 | MES | `AX-MES/api` / `mes_db` | `Item(itemCode, mdmItemId)` ← 이번에 추가 | — | `Bom`/`BomLine` | 컬럼 없음 | 준수(품목·BOM) |
 | QMS | `apps/qms` / `axedp.qms` | `item_references(item_id)` | `partner_references(partner_id)` ← 추가 | — | AX (정리 완료) | 준수 |
-| SCM | `AX-SCM/apps/api` / DB 미연결 | 파일 영속 캐시 ← 이번에 영속화 | — | — | AX | 부분 (DB 계층 미연결) |
+| SCM | `AX-SCM/apps/api` / PG `axedp.scm` | `scm.item_references` | `scm.partner_references` | — | AX | 준수 (PG 전환 완료) |
 | FP | `AX-FPnMRP` / `axedp.ppmrp` | `Item(code, mdmItemId)` | `Partner(code, mdmPartnerId)` ← 추가 | `BomLine`(버전 없음) | `Site` ← org 이벤트 | 준수 |
 | WMS | `apps/wms` / `axedp.wms` | `item_references` (item_code 비유일) | — | — | AX | 준수 |
 
@@ -110,6 +110,6 @@
 | AX-R&D (:4080, DB `axplatform`) | `company_code` 기본값 `DY`, MDM 품목·거래처 미연계 | 기본값 AX + 마이그레이션 + `mdm_item_references`/`mdm_partner_references` DDL 및 MDM 이벤트 멱등 수신(`MdmSyncModule`) | 완료 (대사 PASS) |
 | MES | HRP 사원 수신 + QMS 불량·검사특성 코드 미연계 | HRP 직접 Fan-Out + QMS G10 불량·검사특성 코드 Projection 수신(`mes_defect_code_refs`, `mes_characteristic_code_refs`) | 완료 (대사 PASS) |
 | AX-EIS (:4100, `axedp.eis`) | 백엔드 미기동. 자체 차원 `ALL/ELEC/CONS`, `P1/P2` | `axedp.eis` 스키마 생성 + `dim_*` 표준 확장(`company_code`, `mdm_*_id`, `source_version`) + `EisMdmSyncModule`(org/item/partner 구독) + `:4100` 기동 | 완료 (대사 PASS) |
-| AX-PM (:3005, SQLite) | SQLite 세션 데모, 조직 컬럼·기준정보 연계 없음 | `projects` 표준 컬럼(`company_code`, `dept_code`, `owner_emp_no`, `mdm_item_code`) + `pm_item_references`/`pm_hr_references` + MDM/HRP 이벤트 수신 | 완료 (대사 PASS) |
+| AX-PM (:3005, PG `axedp.pm`) | SQLite 세션 데모, 조직 컬럼·기준정보 연계 없음 | PG `axedp.pm` 전환(18개 테이블) + `projects` 표준 컬럼 + `pm.pm_item_references`/`pm.pm_hr_references` + MDM/HRP 이벤트 수신 | 완료 (대사 PASS) |
 
 2·3단계 대사 항목은 `scripts/verify-master-sync.sh`의 `[2단계]`·`[3단계]` 섹션이다. 중형 E2E 통합 샘플 마스터 데이터 정본은 `AX-Platform/platform/infra/seeds/e2e-golden-master/e2e-sample-master.json`이며, `SEED_FILE=.../e2e-sample-master.json bash .../seed-golden-master.sh`로 멱등 적재한다.
