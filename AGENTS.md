@@ -5,6 +5,7 @@
 - Cost Engineering : [COST_ENGINEERING_RULES] (과다 compact 금지, 온디맨드 로딩, 4대 스킬)
 - Coding 10 Rules  : 사고→단순성→외과적변경→목표검증→끝콜론금지→한글헤더→Plan/Checklist→테스트→시맨틱커밋→에러읽기
 - Platform Vision  : Enterprise Digital OS (Business→Process→Domain→Data→Event→API→UI→Code)
+- Master/DB Std    : AX-EP-STD-001 v1.6 (STD-ARC-11~13: 전사 PG 단일화, 영역별 SSOT·4대 불변식, verify-master-sync.sh)
 - Collab Boundary  : 권한 우선순위(1~4) | 지원범위(AX-WMS/CRM/PLM/QMS/OMS) | 비간섭 규칙 | 착수 게이트
 ```
 
