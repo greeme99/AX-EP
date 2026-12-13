@@ -1,9 +1,9 @@
-# AX-EP 통합·표준 기준정보 정의서 v1.0
+# AX-EP 통합·표준 기준정보 정의서 v1.1
 
 | 항목 | 내용 |
 |---|---|
 | 문서 | `docs/orchestrator/MASTER_DATA_STANDARD.md` |
-| 상태 | v1.0 Draft (2026-12-13). 결정 2건은 사용자 승인 대기 (§8) |
+| 상태 | v1.1 (2026-12-13). 결정 2건 사용자 승인 완료 (§8) |
 | 정본 근거 | ADR-025 · `Project_document/32_전사_기준정보_동기화_확장설계서_v1.md` (EDP-MDM-032), ADR-007(MDM SSOT), ADR-016(DB 직접 JOIN 금지), ADR-023(PLM→MDM 위임), STD-ARC-11(company_code=AX) |
 | 1단계 범위 | ERP(:4020, Proto :8000) · CRM(:4060) · PLM(:4040) · MES(:4000) · QMS(:4070) · SCM(:4090) · FP/PP-MRP(:3006), 보조로 WMS(:4030) |
 | 2단계 범위 | AX-Portal · IMP · AMP · HRP · EIS · PM · R&D (§9) |
@@ -26,9 +26,9 @@
 |---|---|---|---|---|---|
 | 1 | 품목 | PLM(설계 원천) → MDM 위임 → **MDM 단일 발행** | `mdmItemId`(uuid v7) + `itemCode` | `com.ax.mdm.item.{created,updated,deactivated}.v1` | ERP·ERP-Proto·CRM·MES·QMS·SCM·FP·WMS |
 | 2 | EBOM | **MDM** (PLM 위임은 Phase 2) | `mdmBomId` + `parentItemCode` + `version` | `com.ax.mdm.bom.released.v1` | MES·FP·ERP-Proto |
-| 3 | 거래처 | **MDM**(공통) → ERP(신용·결제) | `mdmPartnerId` + `partnerCode`. 고객 ID는 MDM=ERP=CRM 동일 UUID | `com.ax.mdm.partner.{created,updated}.v1`, `com.ax.erp.customer.updated.v1` | ERP·ERP-Proto·CRM·FP (QMS는 미구현) |
-| 4 | 회사·사업장 | **미정 (결정 1)** | `companyCode` + `plantCode` | 신설 예정 `com.ax.mdm.org.updated.v1` | 전 모듈 |
-| 5 | 단위·공통코드 | **MDM** `mdm.uoms`·`mdm.code_values` (이벤트 미발행) | `uomCode`, (`codeType`,`code`) | 결정 1과 함께 신설 | 전 모듈 |
+| 3 | 거래처 | **MDM**(공통) → ERP(신용·결제) | `mdmPartnerId` + `partnerCode`. 고객 ID는 MDM=ERP=CRM 동일 UUID | `com.ax.mdm.partner.{created,updated}.v1`, `com.ax.erp.customer.updated.v1` | ERP·ERP-Proto·CRM·FP·QMS |
+| 4 | 회사·사업장 | **MDM** `mdm.companies`·`mdm.plants` (결정 1) | `companyCode` + `plantCode` | `com.ax.mdm.org.updated.v1` (`PUT /api/v1/org/companies/:code[/plants/:plantCode]`) | FP(`Site`). 나머지는 snapshot Pull·JWT `company_code` |
+| 5 | 단위·공통코드 | **MDM** `mdm.uoms`·`mdm.code_values` | `uomCode`, (`codeType`,`code`) | 이벤트 없음. `GET /api/v1/mdm/snapshot`의 `uoms`·`codeValues`로 Pull (구독자 생기면 이벤트 추가) | 전 모듈 |
 | 6 | 창고·로케이션 | **WMS** | `companyCode` + `warehouseCode` | `com.ax.wms.warehouse.synced.v1` | ERP·ERP-Proto·FP |
 | 7 | 공정·설비 | **MES** | `workCenterCode`, `machineCode` | `com.ax.mes.resource.synced.v1` | FP(QMS는 2단계) |
 | 8 | 인사·조직(부서) | **HRP** → AMP/Keycloak | `empNo`, `deptCode`, `keycloakUserId` | `com.ax.hrp.{employee,department}.synced.v1` | MES(작업자). 나머지는 2단계 |
@@ -54,12 +54,12 @@
 | MDM | `AX-Platform/platform/apps/mdm` / `axedp.mdm` | 원장 `items`(uuid, item_code) | 원장 `partners`+`partner_roles` | 원장 `boms`/`bom_lines` | AX | 준수 |
 | ERP | `apps/erp` / `axedp.erp` | `item_references(item_id=MDM id)` | `customers(id=MDM partner id)` | — | AX | 준수 |
 | ERP-Proto | `AX-ERP/prototype` / SQLite `erp.db` | `material.code` + `mdm_entity_map` | `customer`/`vendor` + map | `bom` | 자체 `KR01` 등 | 부분 (자체 org 코드, Phase 3 수렴) |
-| CRM | `AX-CRM/services/ax-crm`(Rust) / `axedp.crm` | `item_projections(item_id)` | `account_projections(erp_customer_id=MDM id)` | — | AX (과거 데이터 1000/C200 혼재) | 준수, 데이터 정리 필요 |
-| PLM | `apps/plm` / `axedp.plm` | 원천 `products` → MDM 위임 | — | `product_structures` | **1000 데이터** | **미준수**: 위임 실패(릴레이 토큰 401), 회사코드 |
+| CRM | `AX-CRM/services/ax-crm`(Rust) / `axedp.crm` | `item_projections(item_id)` | `account_projections(erp_customer_id=MDM id)` | — | AX (정리 완료) | 준수 |
+| PLM | `apps/plm` / `axedp.plm` | 원천 `products` → MDM 위임 | — | `product_structures` | AX (정리 완료) | **미준수**: 위임 실패(릴레이 토큰 401) |
 | MES | `AX-MES/api` / `mes_db` | `Item(itemCode, mdmItemId)` ← 이번에 추가 | — | `Bom`/`BomLine` | 컬럼 없음 | 준수(품목·BOM) |
-| QMS | `apps/qms` / `axedp.qms` | `item_references(item_id)` | **없음** | — | 검사기준 1000 데이터 | 부분 |
+| QMS | `apps/qms` / `axedp.qms` | `item_references(item_id)` | `partner_references(partner_id)` ← 추가 | — | AX (정리 완료) | 준수 (재기동 후 대사) |
 | SCM | `AX-SCM/apps/api` / DB 미연결 | 파일 영속 캐시 ← 이번에 영속화 | — | — | AX | 부분 (DB 계층 미연결) |
-| FP | `AX-FPnMRP` / `axedp.ppmrp` | `Item(code, mdmItemId)` | `Partner(code)` MDM id 없음 | `BomLine`(버전 없음) | `Site.companyCode`=AX | 부분 |
+| FP | `AX-FPnMRP` / `axedp.ppmrp` | `Item(code, mdmItemId)` | `Partner(code, mdmPartnerId)` ← 추가 | `BomLine`(버전 없음) | `Site` ← org 이벤트 | 준수 (재기동 후 대사) |
 | WMS | `apps/wms` / `axedp.wms` | `item_references` (item_code 비유일) | — | — | AX | 준수 |
 
 ## 5. 연계 계약 (1단계)
@@ -86,18 +86,18 @@
 | G1 | SCM 품목 캐시가 인메모리라 재기동하면 유실됨 (대사 FAIL) | 파일 영속 캐시 + 재기동 테스트 | **해결** (AX-SCM 브랜치) |
 | G2 | MES가 MDM UUID를 저장하지 않음 | `Item.mdmItemId` 컬럼, DDL 003, consumer 저장 | **해결** (AX-MES 브랜치) |
 | G3 | PLM·QMS 이벤트 수신 시 회사코드 기본값 `"1000"` | 기본값 `"AX"` | **해결** (AX-Platform 브랜치) |
-| G4 | 개발 DB의 PLM·QMS·CRM 33행이 회사코드 1000/C200 | 일괄 UPDATE | **승인 대기** (결정 2) |
+| G4 | 개발 DB의 PLM·QMS·CRM 9개 테이블 56행이 회사코드 1000/C200 | 일괄 UPDATE. `scripts/ops/20261213_company_code_ax.sql`, 롤백 `..._rollback.sql`, 백업 `ops_backup.cc20261213`. 감사로그(`*.audit_logs`)는 불변 이력이라 제외 | **해결** |
 | G5 | PLM→MDM 위임 0건. `svc-plm-relay` 토큰 발급 401 | Keycloak 시드 재실행 후 `.env.dev` secret 갱신 (사용자 작업, 시크릿) | **사용자 조치 필요** |
-| G6 | 회사·사업장 마스터에 SSOT 없음. ERP-Proto는 KR01/KR11 사용 | MDM org 마스터 + 이벤트 | **결정 1** |
-| G7 | QMS 거래처 참조 없음, FP `Partner`에 MDM id 없음 | `qms.partner_references`, `Partner.mdmPartnerId` | 결정 1 이후 일괄 |
+| G6 | 회사·사업장 마스터에 SSOT 없음. ERP-Proto는 KR01/KR11 사용 | MDM `companies`·`plants`(DDL 005) + `org.updated` 이벤트 + snapshot 확장. ERP-Proto 자체 org 코드는 Phase 3 수렴 | **해결** (ERP-Proto 제외) |
+| G7 | QMS 거래처 참조 없음, FP `Partner`에 MDM id 없음 | `qms.partner_references`(DDL 003) + 소비자, `Partner.mdmPartnerId`(DDL 002) | **해결** (재기동 후 대사) |
 | G8 | FP Rust(`services/ax-fpnmrp`, `fpnmrp` 스키마)와 Next(`ppmrp`) 마스터 이원화 | 수렴 대상 지정 필요 | Phase 3 |
 | G9 | CRM 스키마 소유자 이원화(Rust 운영, `apps/crm` 미기동) | `apps/crm` 폐기 또는 동결 표기 | Phase 3 |
 | G10 | 불량코드·검사특성 코드 마스터 부재(MES·QMS 자유문자열) | QMS `defect_catalog_items`를 SSOT 후보로 2단계 정의 | 2단계 |
 
 ## 8. 사용자 결정 사항
 
-1. **회사·사업장·공통코드 SSOT.** 권장안은 MDM 확장이다. `mdm.companies`·`mdm.plants`를 신설하고, `code_values`·`uoms`를 이벤트로 발행한다(추가 전용, 비파괴). 대안은 32번 원안대로 ERP/AMP가 소유하고 2단계로 미루는 것이다.
-2. **개발 DB 회사코드 정리.** PLM·QMS·CRM의 `1000`/`C200` 행 33건을 `AX`로 UPDATE한다.
+1. **회사·사업장·공통코드 SSOT = MDM** (2026-12-13 승인). 32번 §2 #4의 "ERP/AMP 소유"를 대체한다. 이벤트는 추가만 했다(`@ax/event-schema` 0.11.0, 비파괴).
+2. **개발 DB 회사코드 AX 일괄 정리** (2026-12-13 승인, 실행 완료). 운영 DB에는 적용하지 않았다.
 
 ## 9. 2단계 계획 (나머지 모듈)
 

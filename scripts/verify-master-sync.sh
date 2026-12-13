@@ -77,6 +77,10 @@ check_ge "FPnMRP :3006 (Partner 고객·공급사)" "$(psql_val "SELECT count(*)
 check_ge "FPnMRP :3006 (BomLine PRD-E2E-001 전개)" "$(psql_val "SELECT count(*) FROM ppmrp.\"BomLine\" b JOIN ppmrp.\"Item\" p ON p.id = b.\"parentItemId\" WHERE p.code = 'PRD-E2E-001';")" 2
 check_ge "MDM (공급사 VEND-E2E-001 VENDOR 역할)" "$(psql_val "SELECT count(*) FROM mdm.partners p JOIN mdm.partner_roles r ON r.partner_id = p.id AND r.role = 'VENDOR' WHERE p.partner_code = 'VEND-E2E-001';")" 1
 check_ge "PLM→MDM 위임 (source_system=PLM 품목)" "$(psql_val "SELECT count(*) FROM mdm.items WHERE source_system = 'PLM';")" 1
+check_ge "QMS :4070 (partner_references 고객·공급사)" "$(psql_val "SELECT count(*) FROM qms.partner_references WHERE partner_code IN ('CUST-E2E-001','VEND-E2E-001') AND company_code = 'AX';")" 2
+check_ge "FPnMRP :3006 (Partner.mdmPartnerId = MDM id)" "$(psql_val "SELECT count(*) FROM ppmrp.\"Partner\" f JOIN mdm.partners p ON p.id::text = f.\"mdmPartnerId\" WHERE f.code IN ('CUST-E2E-001','VEND-E2E-001');")" 2
+check_ge "MDM 조직 마스터 (AX/P01 ACTIVE)" "$(psql_val "SELECT count(*) FROM mdm.plants WHERE company_code = 'AX' AND plant_code = 'P01' AND status = 'ACTIVE';")" 1
+check_ge "FPnMRP :3006 (Site P01 ← org.updated)" "$(psql_val "SELECT count(*) FROM ppmrp.\"Site\" WHERE code = 'P01' AND \"companyCode\" = 'AX' AND \"mdmVersion\" IS NOT NULL;")" 1
 # 회사코드 표준(STD-ARC-11): 기준정보 원장·참조 테이블에 AX 외 값이 없어야 한다.
 check_eq "회사코드 표준 AX 준수 (mdm·erp·plm·qms·crm 기준정보)" "$(psql_val "SELECT count(*) FROM (
   SELECT company_code FROM mdm.items UNION ALL SELECT company_code FROM mdm.partners UNION ALL SELECT company_code FROM mdm.boms
