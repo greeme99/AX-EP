@@ -47,14 +47,12 @@ check_ge "ERP :4020 (erp.item_references)" "$(psql_val "SELECT count(*) FROM erp
 check_ge "QMS :4070 (qms.item_references)" "$(psql_val "SELECT count(*) FROM qms.item_references WHERE item_code IN ($CODES);")" 3
 check_ge "CRM :4060 (crm.item_projections)" "$(psql_val "SELECT count(*) FROM crm.item_projections WHERE item_code IN ($CODES) AND company_code = 'AX';")" 3
 
-SCM_COUNT="$(curl -sf http://127.0.0.1:4090/api/v1/internal/events/mdm-items | python3 -c "import sys,json; d=json.load(sys.stdin); print(sum(1 for x in d.get('items',[]) if x.get('itemCode') in {'PRD-E2E-001','SEMI-E2E-001','RM-E2E-001'}))" 2>/dev/null || echo 0)"
-check_ge "SCM :4090 (mdm-items API)" "$SCM_COUNT" 3
+check_ge "SCM :4090 (pg scm.item_references)" "$(psql_val "SELECT count(*) FROM scm.item_references WHERE item_code IN ($CODES) AND company_code = 'AX';")" 3
 
-ERP_PROTO_DB="$ROOT/AX-ERP/prototype/app/erp.db"
-if [ -f "$ERP_PROTO_DB" ]; then
-  PROTO_ITEMS="$(python3 -c "import sqlite3; c=sqlite3.connect('$ERP_PROTO_DB'); print(c.execute(\"SELECT count(*) FROM material WHERE code IN ($CODES)\").fetchone()[0])" 2>/dev/null || echo 0)"
-  check_ge "ERP-Proto :8000 (sqlite material)" "$PROTO_ITEMS" 3
-fi
+erp_proto_val() {
+  docker exec "$PG_CONTAINER" psql -U "$PG_USER" -d erp_proto -tAc "$1" 2>/dev/null | tr -d '[:space:]'
+}
+check_ge "ERP-Proto :8000 (pg erp_proto.material)" "$(erp_proto_val "SELECT count(*) FROM material WHERE code IN ($CODES);")" 3
 
 check_ge "FPnMRP :3006 (pg ppmrp.Item)" "$(psql_val "SELECT count(*) FROM ppmrp.\"Item\" WHERE code IN ($CODES);")" 3
 
@@ -91,10 +89,7 @@ check_eq "회사코드 표준 AX 준수 (mdm·erp·plm·qms·crm 기준정보)" 
 echo "=== [4/5] Phase 2 창고(WMS→ERP)·공정자원(MES→FPnMRP) 대사 ==="
 WH_CODES="'WH-FG-01','WH-RM-01'"
 check_ge "ERP :4020 (erp.warehouse_references)" "$(psql_val "SELECT count(*) FROM erp.warehouse_references WHERE warehouse_code IN ($WH_CODES);")" 2
-if [ -f "$ERP_PROTO_DB" ]; then
-  PROTO_WH="$(python3 -c "import sqlite3; c=sqlite3.connect('$ERP_PROTO_DB'); print(c.execute(\"SELECT count(*) FROM warehouse WHERE code IN ($WH_CODES)\").fetchone()[0])" 2>/dev/null || echo 0)"
-  check_ge "ERP-Proto :8000 (sqlite warehouse)" "$PROTO_WH" 2
-fi
+check_ge "ERP-Proto :8000 (pg erp_proto.warehouse)" "$(erp_proto_val "SELECT count(*) FROM warehouse WHERE code IN ($WH_CODES);")" 2
 check_ge "FPnMRP :3006 (pg ppmrp.ProductionLine)" "$(psql_val "SELECT count(*) FROM ppmrp.\"ProductionLine\" WHERE code IN ('WC-SMT-01','WC-ASSY-01');")" 2
 check_ge "FPnMRP :3006 (pg ppmrp.Facility)"       "$(psql_val "SELECT count(*) FROM ppmrp.\"Facility\" WHERE code IN ('MC-SMT-01','MC-ASSY-01');")" 2
 
@@ -110,6 +105,37 @@ check_ge "AMP :4120 (amp.hr_user_sync ← employee.synced)" "$(psql_val "SELECT 
 check_ge "AMP :4120 (amp.hr_dept_sync ← department.synced)" "$(psql_val "SELECT count(*) FROM amp.hr_dept_sync WHERE dept_code IN ($DEPTS) AND source_version > 0;")" 4
 check_ge "MES :4000 (Operator ← employee.synced)" "$(mes_val "SELECT count(*) FROM \"Operator\" WHERE \"employeeNo\" IN ($EMPS);")" 4
 check_eq "R&D :4080 (axplatform 회사코드 AX 준수)" "$(docker exec "$PG_CONTAINER" psql -U "$PG_USER" -d axplatform -tAc "SELECT count(*) FROM public.users WHERE company_code <> 'AX';" 2>/dev/null | tr -d '[:space:]')" "0"
+
+echo "=== [3단계] QMS↔MES(G10)·R&D·PM·EIS 표준 연계 및 중형 E2E 샘플 대사 ==="
+rnd_val() {
+  docker exec "$PG_CONTAINER" psql -U "$PG_USER" -d axplatform -tAc "$1" 2>/dev/null | tr -d '[:space:]'
+}
+check_ge "QMS :4070 (qms.defect_catalog_items DEFECT)" "$(psql_val "SELECT count(*) FROM qms.defect_catalog_items WHERE company_code = 'AX' AND kind = 'DEFECT' AND active = true;")" 6
+check_ge "QMS :4070 (qms.characteristic_catalog_items)" "$(psql_val "SELECT count(*) FROM qms.characteristic_catalog_items WHERE company_code = 'AX' AND status = 'ACTIVE';")" 5
+check_ge "MES :4000 (mes_defect_code_refs ← QMS G10)" "$(mes_val "SELECT count(*) FROM mes_defect_code_refs WHERE company_code = 'AX' AND status = 'ACTIVE';")" 6
+check_ge "MES :4000 (mes_characteristic_code_refs ← QMS G10)" "$(mes_val "SELECT count(*) FROM mes_characteristic_code_refs WHERE company_code = 'AX' AND status = 'ACTIVE';")" 5
+check_ge "R&D :4080 (mdm_item_references E2E 품목)" "$(rnd_val "SELECT count(*) FROM public.mdm_item_references WHERE item_code LIKE '%-E2E-%' AND company_code = 'AX';")" 18
+check_ge "R&D :4080 (mdm_partner_references E2E 거래처)" "$(rnd_val "SELECT count(*) FROM public.mdm_partner_references WHERE partner_code LIKE '%-E2E-%' AND company_code = 'AX';")" 9
+check_ge "SCM :4090 (pg scm.item_references E2E 품목)" "$(psql_val "SELECT count(*) FROM scm.item_references WHERE item_code LIKE '%-E2E-%' AND company_code = 'AX';")" 18
+check_ge "SCM :4090 (pg scm.partner_references E2E 거래처)" "$(psql_val "SELECT count(*) FROM scm.partner_references WHERE partner_code LIKE '%-E2E-%' AND company_code = 'AX';")" 9
+check_ge "PM :3005 (pg pm.pm_item_references E2E 품목)" "$(psql_val "SELECT count(*) FROM pm.pm_item_references WHERE item_code LIKE '%-E2E-%' AND company_code = 'AX';")" 18
+check_ge "PM :3005 (pg pm.pm_hr_references HRP 부서·사원)" "$(psql_val "SELECT count(*) FROM pm.pm_hr_references WHERE company_code = 'AX';")" 19
+check_ge "EIS :4100 (eis.dim_plant AX 사업장)" "$(psql_val "SELECT count(*) FROM eis.dim_plant WHERE company_code = 'AX' AND plant_code IN ('P01','P02');")" 2
+check_ge "EIS :4100 (eis.dim_product E2E 품목)" "$(psql_val "SELECT count(*) FROM eis.dim_product WHERE product_code LIKE '%-E2E-%' AND company_code = 'AX';")" 18
+check_ge "EIS :4100 (eis.dim_customer E2E 거래처)" "$(psql_val "SELECT count(*) FROM eis.dim_customer WHERE customer_code LIKE '%-E2E-%' AND company_code = 'AX';")" 9
+check_ge "EHS :4150 (ehs.plant_projections AX 사업장)" "$(psql_val "SELECT count(*) FROM ehs.plant_projections WHERE company_code = 'AX' AND plant_code IN ('P01','P02');")" 2
+check_ge "EHS :4150 (ehs.item_projections E2E 품목)" "$(psql_val "SELECT count(*) FROM ehs.item_projections WHERE item_code LIKE '%-E2E-%' AND company_code = 'AX';")" 18
+check_ge "EHS :4150 (ehs.partner_projections E2E 거래처)" "$(psql_val "SELECT count(*) FROM ehs.partner_projections WHERE partner_code LIKE '%-E2E-%' AND company_code = 'AX';")" 9
+check_ge "EHS :4150 (ehs.employee_projections E2E 사원)" "$(psql_val "SELECT count(*) FROM ehs.employee_projections WHERE emp_no LIKE 'EMP-E2E-%' AND company_code = 'AX';")" 12
+check_ge "E2E 중형 샘플 — MDM 품목" "$(psql_val "SELECT count(*) FROM mdm.items WHERE item_code LIKE '%-E2E-%' AND company_code = 'AX';")" 18
+check_ge "E2E 중형 샘플 — MDM 거래처" "$(psql_val "SELECT count(*) FROM mdm.partners WHERE partner_code LIKE '%-E2E-%' AND company_code = 'AX';")" 9
+check_ge "E2E 중형 샘플 — MDM EBOM" "$(psql_val "SELECT count(*) FROM mdm.boms WHERE company_code = 'AX';")" 6
+check_ge "E2E 중형 샘플 — WMS 창고" "$(psql_val "SELECT count(*) FROM wms.warehouses WHERE code IN ('WH-FG-01','WH-RM-01','WH-SF-01','WH-QA-01');")" 4
+check_ge "E2E 중형 샘플 — FPnMRP 라인" "$(psql_val "SELECT count(*) FROM ppmrp.\"ProductionLine\" WHERE code IN ('WC-SMT-01','WC-ASSY-01','WC-TEST-01','WC-PACK-01');")" 4
+check_ge "E2E 중형 샘플 — HRP 부서" "$(psql_val "SELECT count(*) FROM hrp.departments WHERE company_code = 'AX';")" 7
+check_ge "E2E 중형 샘플 — HRP 사원" "$(psql_val "SELECT count(*) FROM hrp.employees WHERE emp_no LIKE 'EMP-E2E-%' AND company_code = 'AX';")" 12
+check_ge "E2E 중형 샘플 — ERP-Proto 고객(pg)" "$(erp_proto_val "SELECT count(*) FROM customer WHERE code LIKE 'CUST-E2E-%';")" 4
+check_ge "E2E 중형 샘플 — ERP-Proto 공급사(pg)" "$(erp_proto_val "SELECT count(*) FROM vendor WHERE code LIKE 'VEND-E2E-%';")" 5
 
 echo "=== [5/5] 요약 ==="
 echo "PASS=$PASS FAIL=$FAIL"
