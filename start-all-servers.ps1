@@ -9,7 +9,15 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-$WS      = $PSScriptRoot
+# AX-Portal 은 AX-EP 를 가리키는 정션이다. 정션 표기로 실행하면 프로젝트 경로가
+# AX-Portal\... 로 잡히는데 pnpm 심링크는 AX-EP\... 를 가리켜, Next.js Turbopack 이
+# next 패키지를 "프로젝트 바깥"으로 보고 거부한다. 항상 정규 경로로 맞춘다.
+$WS = $PSScriptRoot
+$wsItem = Get-Item -LiteralPath $WS -Force
+if ($wsItem.LinkType -in @('Junction', 'SymbolicLink')) {
+  $resolved = @($wsItem.Target)[0]
+  if ($resolved) { $WS = $resolved }
+}
 $LOG_DIR = Join-Path $WS '.server-logs'
 New-Item -ItemType Directory -Force -Path $LOG_DIR | Out-Null
 
