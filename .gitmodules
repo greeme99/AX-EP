@@ -87,6 +87,11 @@
 	url = https://github.com/greeme99/AX-EIS.git
 	branch = main
 
+[submodule "AX-EHS"]
+	path = AX-EHS
+	url = https://github.com/greeme99/AX-EHS.git
+	branch = main
+
 [submodule "Project_document"]
 	path = Project_document
 	url = https://github.com/greeme99/Project_document.git
