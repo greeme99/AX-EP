@@ -50,12 +50,12 @@ start_api() {
 }
 start_api mdm 4010 mdm oidc
 # AX-ERP Rust API(:4020) + Worker — NestJS ERP 대체
-# 전제: AX-EP PR #16 (CloudEvents 정규화 + EVENT_RELAY_MAP) 병합 필요
+# 정본: AX-Platform/services/ax-erp (AX-ERP에서 이전됨)
 # 기존 erp 스키마와 호환됨 (동일 테이블·컬럼)
 # NestJS ERP로 되돌리려면: 이 블록을 주석처리하고 `start_api erp 4020 erp dual` 복원
 if ! port_up 4020; then
   (
-    cd "$ROOT/AX-ERP/services"
+    cd "$ROOT/AX-Platform/services/ax-erp"
     export DATABASE_URL="postgresql://${PG_USER}:${PG_PASS}@127.0.0.1:15432/${PG_DB}?options=-csearch_path%3Derp"
     export AUTH_REQUIRED=true
     export KEYCLOAK_ISSUER="$OIDC_ISSUER"
@@ -67,7 +67,7 @@ if ! port_up 4020; then
   echo "[START] ax-erp-api(Rust) :4020 (최초 실행 시 cargo 빌드로 기동이 지연될 수 있음)"
   # ERP Worker — outbox 이벤트를 WMS·CRM 등으로 릴레이
   (
-    cd "$ROOT/AX-ERP/services"
+    cd "$ROOT/AX-Platform/services/ax-erp"
     export DATABASE_URL="postgresql://${PG_USER}:${PG_PASS}@127.0.0.1:15432/${PG_DB}?options=-csearch_path%3Derp"
     export INTERNAL_EVENT_SECRET="${INTERNAL_EVENT_SECRET:-ax-internal-dev-secret}"
     export ARCHIVE_URL="http://127.0.0.1:4050/api/v1/internal/events/archive"
