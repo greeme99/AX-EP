@@ -80,6 +80,12 @@ _erp_check_tbl outbox
 _erp_check_tbl inventory
 # Worker backoff에 필요한 컬럼 (migration 0042)
 _erp_check_col outbox next_retry_at
+# NestJS→Rust 스키마 정렬 (migration 0043): timestamptz 타입 확인
+if PGPASSWORD="$PG_PASS" psql -U "$PG_USER" -h 127.0.0.1 -p 15432 -d "$PG_DB" -tAc \
+  "SELECT data_type FROM information_schema.columns WHERE table_schema='erp' AND table_name='customers' AND column_name='created_at'" 2>/dev/null | grep -q 'without'; then
+  erp_schema_ok=false
+  erp_missing="${erp_missing}  - erp.customers.created_at 타입이 timestamp(tz 아님) — migration 0043 필요\n"
+fi
 
 if [ "$erp_schema_ok" != "true" ]; then
   echo ""
