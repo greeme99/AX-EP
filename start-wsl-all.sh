@@ -87,6 +87,10 @@ if PGPASSWORD="$PG_PASS" psql -U "$PG_USER" -h 127.0.0.1 -p 15432 -d "$PG_DB" -t
   erp_missing="${erp_missing}  - erp.customers.created_at 타입이 timestamp(tz 아님) — migration 0043 필요\n"
 fi
 
+# Idempotency 인프라 (migration 0044)
+_erp_check_tbl idempotency_keys
+_erp_check_col billing_dues wms_ledger_id
+
 if [ "$erp_schema_ok" != "true" ]; then
   echo ""
   echo "======================================================================="
