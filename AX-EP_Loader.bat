@@ -17,13 +17,17 @@ set "WSL_ROOT=/home/summm1/workspace/AX-EP"
 set "UNC_ROOT=\\wsl.localhost\%DISTRO%\home\summm1\workspace\AX-EP"
 set "LAUNCH=%WSL_ROOT%/wsl-launch.sh"
 set "PORTAL_URL=http://localhost:3010"
-set "ACCOUNT=greeme / moon4606"
+set "ACCOUNT=greeme"
 
-REM ── Keycloak SSO 동기화용 (.env.dev dev 기본값) ─────────────────────────────
+REM ── Keycloak SSO 동기화용 — 비밀번호는 환경변수로 주입 ─────────────────────────
 set "KEYCLOAK_BASE=http://localhost:8081"
 set "KEYCLOAK_REALM=ax-enterprise"
 set "KEYCLOAK_ADMIN=greeme"
-set "KEYCLOAK_ADMIN_PASSWORD=moon4606"
+if not defined KEYCLOAK_ADMIN_PASSWORD (
+  echo [ERROR] KEYCLOAK_ADMIN_PASSWORD 환경변수를 설정해 주세요.
+  pause
+  exit /b 1
+)
 set "SSO_PS1=%UNC_ROOT%\AX-Platform\platform\infra\keycloak\sync-sso-local.ps1"
 set "SSO_LOG=%UNC_ROOT%\.server-logs\sso-sync.log"
 

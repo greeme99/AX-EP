@@ -33,7 +33,7 @@ fi
 # Keycloak 관리자 토큰 발급 (ax-e2e-cli / dev.admin)
 TOKEN="$(curl -sS -X POST "http://localhost:8081/realms/ax-enterprise/protocol/openid-connect/token" \
   -d "grant_type=password" -d "client_id=ax-e2e-cli" -d "scope=openid profile email ax-claims" \
-  -d "username=dev.admin" -d "password=devadmin123!" \
+  -d "username=${AX_E2E_USER:-dev.admin}" -d "password=${AX_E2E_PASSWORD:?Set AX_E2E_PASSWORD}" \
   | python3 -c "import sys,json; print(json.load(sys.stdin).get('access_token',''))" 2>/dev/null || true)"
 if [ -n "$TOKEN" ]; then
   pass "Keycloak OIDC 토큰 발급 (dev.admin)"
