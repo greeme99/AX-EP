@@ -36,9 +36,9 @@ start_api() {
       export REDIS_STREAMS_URL="${REDIS_STREAMS_URL:-redis://127.0.0.1:16379}"
       export MDM_RELAY_MAP='{"com.ax.mdm.item.created.v1":[{"target":"wms","url":"http://127.0.0.1:4030/api/v1/internal/events/mdm-item-upserted"},{"target":"erp","url":"http://127.0.0.1:4020/api/v1/internal/events/mdm-item-upserted"},{"target":"erp-proto","url":"http://127.0.0.1:8000/api/v1/internal/events/mdm-item-upserted"},{"target":"mes","url":"http://127.0.0.1:4000/api/internal/events/mdm-item-upserted"},{"target":"fpnmrp","url":"http://127.0.0.1:3006/api/internal/events/mdm-item-upserted"},{"target":"scm","url":"http://127.0.0.1:4090/api/v1/internal/events/mdm-item-upserted"},{"target":"qms","url":"http://127.0.0.1:4070/api/v1/internal/events/mdm-item-upserted"},{"target":"crm","url":"http://127.0.0.1:4060/api/v1/internal/events"},{"target":"rnd","url":"http://127.0.0.1:4080/api/v1/internal/events/mdm-item-upserted"},{"target":"pm","url":"http://127.0.0.1:3005/api/internal/events/mdm-item-upserted"},{"target":"eis","url":"http://127.0.0.1:4100/api/eis/internal/events/mdm-item-upserted"},{"target":"ehs","url":"http://127.0.0.1:4150/api/v1/internal/events/mdm-item-upserted"}],"com.ax.mdm.item.updated.v1":[{"target":"wms","url":"http://127.0.0.1:4030/api/v1/internal/events/mdm-item-upserted"},{"target":"erp","url":"http://127.0.0.1:4020/api/v1/internal/events/mdm-item-upserted"},{"target":"erp-proto","url":"http://127.0.0.1:8000/api/v1/internal/events/mdm-item-upserted"},{"target":"mes","url":"http://127.0.0.1:4000/api/internal/events/mdm-item-upserted"},{"target":"fpnmrp","url":"http://127.0.0.1:3006/api/internal/events/mdm-item-upserted"},{"target":"scm","url":"http://127.0.0.1:4090/api/v1/internal/events/mdm-item-upserted"},{"target":"qms","url":"http://127.0.0.1:4070/api/v1/internal/events/mdm-item-upserted"},{"target":"crm","url":"http://127.0.0.1:4060/api/v1/internal/events"},{"target":"rnd","url":"http://127.0.0.1:4080/api/v1/internal/events/mdm-item-upserted"},{"target":"pm","url":"http://127.0.0.1:3005/api/internal/events/mdm-item-upserted"},{"target":"eis","url":"http://127.0.0.1:4100/api/eis/internal/events/mdm-item-upserted"},{"target":"ehs","url":"http://127.0.0.1:4150/api/v1/internal/events/mdm-item-upserted"}],"com.ax.mdm.item.deactivated.v1":[{"target":"wms","url":"http://127.0.0.1:4030/api/v1/internal/events/mdm-item-deactivated"},{"target":"erp","url":"http://127.0.0.1:4020/api/v1/internal/events/mdm-item-deactivated"},{"target":"erp-proto","url":"http://127.0.0.1:8000/api/v1/internal/events/mdm-item-deactivated"},{"target":"mes","url":"http://127.0.0.1:4000/api/internal/events/mdm-item-deactivated"},{"target":"fpnmrp","url":"http://127.0.0.1:3006/api/internal/events/mdm-item-deactivated"},{"target":"scm","url":"http://127.0.0.1:4090/api/v1/internal/events/mdm-item-deactivated"},{"target":"qms","url":"http://127.0.0.1:4070/api/v1/internal/events/mdm-item-deactivated"},{"target":"crm","url":"http://127.0.0.1:4060/api/v1/internal/events"},{"target":"rnd","url":"http://127.0.0.1:4080/api/v1/internal/events/mdm-item-deactivated"},{"target":"pm","url":"http://127.0.0.1:3005/api/internal/events/mdm-item-deactivated"},{"target":"eis","url":"http://127.0.0.1:4100/api/eis/internal/events/mdm-item-deactivated"}],"com.ax.mdm.partner.created.v1":[{"target":"erp","url":"http://127.0.0.1:4020/api/v1/internal/events/mdm-partner-upserted"},{"target":"crm","url":"http://127.0.0.1:4060/api/v1/internal/events"},{"target":"erp-proto","url":"http://127.0.0.1:8000/api/v1/internal/events/mdm-partner-upserted"},{"target":"fpnmrp","url":"http://127.0.0.1:3006/api/internal/events/mdm-partner-upserted"},{"target":"qms","url":"http://127.0.0.1:4070/api/v1/internal/events/mdm-partner-upserted"},{"target":"scm","url":"http://127.0.0.1:4090/api/v1/internal/events/mdm-partner-upserted"},{"target":"rnd","url":"http://127.0.0.1:4080/api/v1/internal/events/mdm-partner-upserted"},{"target":"eis","url":"http://127.0.0.1:4100/api/eis/internal/events/mdm-partner-upserted"},{"target":"ehs","url":"http://127.0.0.1:4150/api/v1/internal/events/mdm-partner-upserted"}],"com.ax.mdm.partner.updated.v1":[{"target":"erp","url":"http://127.0.0.1:4020/api/v1/internal/events/mdm-partner-upserted"},{"target":"crm","url":"http://127.0.0.1:4060/api/v1/internal/events"},{"target":"erp-proto","url":"http://127.0.0.1:8000/api/v1/internal/events/mdm-partner-upserted"},{"target":"fpnmrp","url":"http://127.0.0.1:3006/api/internal/events/mdm-partner-upserted"},{"target":"qms","url":"http://127.0.0.1:4070/api/v1/internal/events/mdm-partner-upserted"},{"target":"scm","url":"http://127.0.0.1:4090/api/v1/internal/events/mdm-partner-upserted"},{"target":"rnd","url":"http://127.0.0.1:4080/api/v1/internal/events/mdm-partner-upserted"},{"target":"eis","url":"http://127.0.0.1:4100/api/eis/internal/events/mdm-partner-upserted"},{"target":"ehs","url":"http://127.0.0.1:4150/api/v1/internal/events/mdm-partner-upserted"}],"com.ax.mdm.bom.released.v1":[{"target":"mes","url":"http://127.0.0.1:4000/api/internal/events/mdm-bom-released"},{"target":"fpnmrp","url":"http://127.0.0.1:3006/api/internal/events/mdm-bom-released"},{"target":"erp-proto","url":"http://127.0.0.1:8000/api/v1/internal/events/mdm-bom-released"}],"com.ax.mdm.org.updated.v1":[{"target":"fpnmrp","url":"http://127.0.0.1:3006/api/internal/events/mdm-org-updated"},{"target":"eis","url":"http://127.0.0.1:4100/api/eis/internal/events/mdm-org-updated"},{"target":"wms","url":"http://127.0.0.1:4030/api/v1/internal/events/mdm-org-updated"},{"target":"ehs","url":"http://127.0.0.1:4150/api/v1/internal/events/mdm-org-updated"}]}'
     fi
-    [ "$app" = "erp" ] && export EVENT_RELAY_MAP='{"com.ax.erp.shipment-instruction.issued.v1":["http://127.0.0.1:4030/api/v1/internal/events/erp-shipment-instruction-issued","http://127.0.0.1:4060/api/v1/internal/events"],"com.ax.erp.sales-order.confirmed.v1":"http://127.0.0.1:4060/api/v1/internal/events","com.ax.erp.sales-order.cancelled.v1":"http://127.0.0.1:4060/api/v1/internal/events","com.ax.erp.invoice.issued.v1":"http://127.0.0.1:4060/api/v1/internal/events","com.ax.erp.customer.updated.v1":"http://127.0.0.1:4060/api/v1/internal/events","com.ax.erp.crm-handoff.completed.v1":"http://127.0.0.1:4060/api/v1/internal/events"}'
+    # ERP EVENT_RELAY_MAP은 Rust ERP worker가 직접 처리 (아래 Rust ERP 블록 참조)
     [ "$app" = "qms" ] && export EVENT_RELAY_MAP='{"com.ax.qms.customer-claim.status-changed.v1":"http://127.0.0.1:4060/api/v1/internal/events","com.ax.qms.capa.completed.v1":"http://127.0.0.1:4060/api/v1/internal/events","com.ax.qms.defect-code.synced.v1":"http://127.0.0.1:4000/api/internal/events/qms-defect-code-synced","com.ax.qms.characteristic-code.synced.v1":"http://127.0.0.1:4000/api/internal/events/qms-characteristic-code-synced"}'
-    [ "$app" = "wms" ] && export OUTBOX_TRANSPORT="http" OUTBOX_HTTP_GOODS_ISSUE_URL="http://127.0.0.1:4020/api/v1/internal/events/wms-goods-issue"
+    [ "$app" = "wms" ] && export OUTBOX_TRANSPORT="http" OUTBOX_HTTP_GOODS_ISSUE_URL="http://127.0.0.1:4020/api/v1/internal/events/wms-goods-issue" OUTBOX_HTTP_EVENT_SECRET="${INTERNAL_EVENT_SECRET:-ax-internal-dev-secret}"
     [ "$app" = "plm" ] && export OUTBOX_TRANSPORT="http" OUTBOX_HTTP_REVISION_RELEASED_URL="http://127.0.0.1:4000/api/internal/events/plm-revision-released"
     if [ -f dist/main.js ]; then
       setsid nohup node dist/main.js > "$LOG/api-$app.log" 2>&1 &
@@ -49,7 +49,35 @@ start_api() {
   )
 }
 start_api mdm 4010 mdm oidc
-start_api erp 4020 erp dual
+# AX-ERP Rust API(:4020) + Worker — NestJS ERP 대체
+# 전제: AX-EP PR #16 (CloudEvents 정규화 + EVENT_RELAY_MAP) 병합 필요
+# 기존 erp 스키마와 호환됨 (동일 테이블·컬럼)
+# NestJS ERP로 되돌리려면: 이 블록을 주석처리하고 `start_api erp 4020 erp dual` 복원
+if ! port_up 4020; then
+  (
+    cd "$ROOT/AX-ERP/services"
+    export DATABASE_URL="postgresql://${PG_USER}:${PG_PASS}@127.0.0.1:15432/${PG_DB}?options=-csearch_path%3Derp"
+    export AUTH_REQUIRED=true
+    export KEYCLOAK_ISSUER="$OIDC_ISSUER"
+    export INTERNAL_EVENT_SECRET="${INTERNAL_EVENT_SECRET:-ax-internal-dev-secret}"
+    export ARCHIVE_URL="http://127.0.0.1:4050/api/v1/internal/events/archive"
+    export PORT=4020
+    setsid nohup cargo run --bin ax-erp-api --release > "$LOG/api-erp.log" 2>&1 &
+  )
+  echo "[START] ax-erp-api(Rust) :4020 (최초 실행 시 cargo 빌드로 기동이 지연될 수 있음)"
+  # ERP Worker — outbox 이벤트를 WMS·CRM 등으로 릴레이
+  (
+    cd "$ROOT/AX-ERP/services"
+    export DATABASE_URL="postgresql://${PG_USER}:${PG_PASS}@127.0.0.1:15432/${PG_DB}?options=-csearch_path%3Derp"
+    export INTERNAL_EVENT_SECRET="${INTERNAL_EVENT_SECRET:-ax-internal-dev-secret}"
+    export ARCHIVE_URL="http://127.0.0.1:4050/api/v1/internal/events/archive"
+    export EVENT_RELAY_MAP='{"com.ax.erp.shipment-instruction.issued.v1":["http://127.0.0.1:4030/api/v1/internal/events/erp-shipment-instruction-issued","http://127.0.0.1:4060/api/v1/internal/events"],"com.ax.erp.sales-order.confirmed.v1":"http://127.0.0.1:4060/api/v1/internal/events","com.ax.erp.sales-order.cancelled.v1":"http://127.0.0.1:4060/api/v1/internal/events","com.ax.erp.invoice.issued.v1":"http://127.0.0.1:4060/api/v1/internal/events","com.ax.erp.customer.updated.v1":"http://127.0.0.1:4060/api/v1/internal/events","com.ax.erp.crm-handoff.completed.v1":"http://127.0.0.1:4060/api/v1/internal/events"}'
+    setsid nohup cargo run --bin ax-erp-worker --release > "$LOG/erp-worker.log" 2>&1 &
+  )
+  echo "[START] ax-erp-worker(Rust)"
+else
+  echo "[SKIP] ax-erp-api :4020"
+fi
 # AX-WMS 신규 Rust API(:4030) 전환 (STD-ARC-10~13 / PG axedp.wms)
 if ! port_up 4030; then
   (
