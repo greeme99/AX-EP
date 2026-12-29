@@ -50,12 +50,62 @@ start_api() {
 }
 start_api mdm 4010 mdm oidc
 # AX-ERP Rust API(:4020) + Worker — NestJS ERP 대체
-# 전제: AX-EP PR #16 (CloudEvents 정규화 + EVENT_RELAY_MAP) 병합 필요
+# 정본: AX-Platform/services/ax-erp (AX-ERP에서 이전됨)
 # 기존 erp 스키마와 호환됨 (동일 테이블·컬럼)
 # NestJS ERP로 되돌리려면: 이 블록을 주석처리하고 `start_api erp 4020 erp dual` 복원
-if ! port_up 4020; then
+
+# --- Rust ERP 스키마 사전 점검 (자동 마이그레이션 없음) ---
+erp_schema_ok=true
+erp_missing=""
+_erp_check_col() {
+  local tbl=$1 col=$2
+  if ! PGPASSWORD="$PG_PASS" psql -U "$PG_USER" -h 127.0.0.1 -p 15432 -d "$PG_DB" -tAc \
+    "SELECT 1 FROM information_schema.columns WHERE table_schema='erp' AND table_name='$tbl' AND column_name='$col'" 2>/dev/null | grep -q 1; then
+    erp_schema_ok=false
+    erp_missing="${erp_missing}  - erp.$tbl.$col\n"
+  fi
+}
+_erp_check_tbl() {
+  local tbl=$1
+  if ! PGPASSWORD="$PG_PASS" psql -U "$PG_USER" -h 127.0.0.1 -p 15432 -d "$PG_DB" -tAc \
+    "SELECT 1 FROM information_schema.tables WHERE table_schema='erp' AND table_name='$tbl'" 2>/dev/null | grep -q 1; then
+    erp_schema_ok=false
+    erp_missing="${erp_missing}  - erp.$tbl (테이블 없음)\n"
+  fi
+}
+# 핵심 테이블 존재 여부
+_erp_check_tbl customers
+_erp_check_tbl sales_orders
+_erp_check_tbl outbox
+_erp_check_tbl inventory
+# Worker backoff에 필요한 컬럼 (migration 0042)
+_erp_check_col outbox next_retry_at
+# NestJS→Rust 스키마 정렬 (migration 0043): timestamptz 타입 확인
+if PGPASSWORD="$PG_PASS" psql -U "$PG_USER" -h 127.0.0.1 -p 15432 -d "$PG_DB" -tAc \
+  "SELECT data_type FROM information_schema.columns WHERE table_schema='erp' AND table_name='customers' AND column_name='created_at'" 2>/dev/null | grep -q 'without'; then
+  erp_schema_ok=false
+  erp_missing="${erp_missing}  - erp.customers.created_at 타입이 timestamp(tz 아님) — migration 0043 필요\n"
+fi
+
+if [ "$erp_schema_ok" != "true" ]; then
+  echo ""
+  echo "======================================================================="
+  echo "[ERROR] Rust ERP에 필요한 스키마가 누락되어 ERP를 기동하지 않습니다."
+  echo ""
+  echo "누락 항목:"
+  echo -e "$erp_missing"
+  echo "적용 방법:"
+  echo "  cd \$ROOT/AX-Platform/services/ax-erp"
+  echo "  for f in migrations/0*.sql; do"
+  echo "    PGPASSWORD=\$PG_PASS psql -U \$PG_USER -h 127.0.0.1 -p 15432 -d $PG_DB -f \"\$f\""
+  echo "  done"
+  echo ""
+  echo "모든 migration은 IF NOT EXISTS/IF EXISTS를 사용하므로 기존 데이터에 안전합니다."
+  echo "======================================================================="
+  echo ""
+elif ! port_up 4020; then
   (
-    cd "$ROOT/AX-ERP/services"
+    cd "$ROOT/AX-Platform/services/ax-erp"
     export DATABASE_URL="postgresql://${PG_USER}:${PG_PASS}@127.0.0.1:15432/${PG_DB}?options=-csearch_path%3Derp"
     export AUTH_REQUIRED=true
     export KEYCLOAK_ISSUER="$OIDC_ISSUER"
@@ -67,7 +117,7 @@ if ! port_up 4020; then
   echo "[START] ax-erp-api(Rust) :4020 (최초 실행 시 cargo 빌드로 기동이 지연될 수 있음)"
   # ERP Worker — outbox 이벤트를 WMS·CRM 등으로 릴레이
   (
-    cd "$ROOT/AX-ERP/services"
+    cd "$ROOT/AX-Platform/services/ax-erp"
     export DATABASE_URL="postgresql://${PG_USER}:${PG_PASS}@127.0.0.1:15432/${PG_DB}?options=-csearch_path%3Derp"
     export INTERNAL_EVENT_SECRET="${INTERNAL_EVENT_SECRET:-ax-internal-dev-secret}"
     export ARCHIVE_URL="http://127.0.0.1:4050/api/v1/internal/events/archive"
