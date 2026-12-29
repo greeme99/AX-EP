@@ -53,7 +53,51 @@ start_api mdm 4010 mdm oidc
 # 정본: AX-Platform/services/ax-erp (AX-ERP에서 이전됨)
 # 기존 erp 스키마와 호환됨 (동일 테이블·컬럼)
 # NestJS ERP로 되돌리려면: 이 블록을 주석처리하고 `start_api erp 4020 erp dual` 복원
-if ! port_up 4020; then
+
+# --- Rust ERP 스키마 사전 점검 (자동 마이그레이션 없음) ---
+erp_schema_ok=true
+erp_missing=""
+_erp_check_col() {
+  local tbl=$1 col=$2
+  if ! PGPASSWORD="$PG_PASS" psql -U "$PG_USER" -h 127.0.0.1 -p 15432 -d "$PG_DB" -tAc \
+    "SELECT 1 FROM information_schema.columns WHERE table_schema='erp' AND table_name='$tbl' AND column_name='$col'" 2>/dev/null | grep -q 1; then
+    erp_schema_ok=false
+    erp_missing="${erp_missing}  - erp.$tbl.$col\n"
+  fi
+}
+_erp_check_tbl() {
+  local tbl=$1
+  if ! PGPASSWORD="$PG_PASS" psql -U "$PG_USER" -h 127.0.0.1 -p 15432 -d "$PG_DB" -tAc \
+    "SELECT 1 FROM information_schema.tables WHERE table_schema='erp' AND table_name='$tbl'" 2>/dev/null | grep -q 1; then
+    erp_schema_ok=false
+    erp_missing="${erp_missing}  - erp.$tbl (테이블 없음)\n"
+  fi
+}
+# 핵심 테이블 존재 여부
+_erp_check_tbl customers
+_erp_check_tbl sales_orders
+_erp_check_tbl outbox
+_erp_check_tbl inventory
+# Worker backoff에 필요한 컬럼 (migration 0042)
+_erp_check_col outbox next_retry_at
+
+if [ "$erp_schema_ok" != "true" ]; then
+  echo ""
+  echo "======================================================================="
+  echo "[ERROR] Rust ERP에 필요한 스키마가 누락되어 ERP를 기동하지 않습니다."
+  echo ""
+  echo "누락 항목:"
+  echo -e "$erp_missing"
+  echo "적용 방법:"
+  echo "  cd \$ROOT/AX-Platform/services/ax-erp"
+  echo "  for f in migrations/0*.sql; do"
+  echo "    PGPASSWORD=\$PG_PASS psql -U \$PG_USER -h 127.0.0.1 -p 15432 -d $PG_DB -f \"\$f\""
+  echo "  done"
+  echo ""
+  echo "모든 migration은 IF NOT EXISTS/IF EXISTS를 사용하므로 기존 데이터에 안전합니다."
+  echo "======================================================================="
+  echo ""
+elif ! port_up 4020; then
   (
     cd "$ROOT/AX-Platform/services/ax-erp"
     export DATABASE_URL="postgresql://${PG_USER}:${PG_PASS}@127.0.0.1:15432/${PG_DB}?options=-csearch_path%3Derp"
