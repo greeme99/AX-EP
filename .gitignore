@@ -20,9 +20,7 @@ tmp/
 .ax-portal-logs/
 .server-logs/
 *.zip
-harness_backup/global_codex/plugins/
-harness_backup/global_codex/packages/
-harness_backup/global_claude/projects/
+harness_backup/
 
 # Cost Engineering 로컬 백업 및 비활성 스킬 격리
 .cost-eng-backups/
