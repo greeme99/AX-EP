@@ -1,4 +1,4 @@
-# AX 전체 시스템 일괄 구동 스크립트 (Windows / PowerShell)
+﻿# AX 전체 시스템 일괄 구동 스크립트 (Windows / PowerShell)
 # macOS 판(start-all-servers.sh)과 동일한 서비스/포트 구성을 사용한다.
 # 워크스페이스 경로는 스크립트 위치에서 자동으로 잡는다 (하드코딩 없음).
 
@@ -103,6 +103,10 @@ if (Test-Path $erpUvicorn) {
   Write-Host "[FAIL] ERP — venv 없음. 먼저 실행: python -m venv .venv; .\.venv\Scripts\pip install -r requirements.txt"
 }
 
+# 11. ERP Web (5183) — Vite dev server
+Start-Service-Entry -Name 'ERP-WEB' -Port 5183 -WorkDir 'AX-ERP\prototype\frontend' `
+  -Exe $npm -ExeArgs @('run','dev') -Log 'erp-web'
+
 Write-Host ""
 Write-Host "================================================"
 Write-Host " 서버 준비 대기 중 (최대 60초)..."
@@ -114,6 +118,7 @@ $services = @(
   @{ Name='QMS';        Port=3004 }, @{ Name='PP/MRP';     Port=3006 }
   @{ Name='R&D';        Port=3007 }, @{ Name='SCM';        Port=3009 }
   @{ Name='All-in-One'; Port=3010 }, @{ Name='ERP';        Port=8000 }
+  @{ Name='ERP-WEB';    Port=5183 }
 )
 
 # 전부 뜨거나 60초가 지날 때까지 대기 (첫 Next.js 컴파일이 느리다)

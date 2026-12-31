@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     AX 통합 포털 - 전체 서버 일괄 구동 (Windows 네이티브)
 
@@ -52,6 +52,7 @@ $Services = @(
     @{ Name='RND';    Port=3007; Dir='AX-R&D\apps\web';                        Kind='pnpm';   Args=@('run','dev','-p','3007') }
     @{ Name='SCM';    Port=3009; Dir='AX-SCM\apps\web';                        Kind='pnpm';   Args=@('run','dev') }
     @{ Name='ERP';    Port=8000; Dir='AX-ERP\prototype';                       Kind='uvicorn' }
+    @{ Name='ERP-WEB'; Port=5183; Dir='AX-ERP\prototype\frontend';             Kind='npm';    Args=@('run','dev') }
 )
 
 function Test-PortInUse {
