@@ -17,13 +17,13 @@ set "WSL_ROOT=/home/summm1/workspace/AX-EP"
 set "UNC_ROOT=\\wsl.localhost\%DISTRO%\home\summm1\workspace\AX-EP"
 set "LAUNCH=%WSL_ROOT%/wsl-launch.sh"
 set "PORTAL_URL=http://localhost:3010"
-set "ACCOUNT=greeme / moon4606"
+set "ACCOUNT=greeme / (.env.dev 참조)"
 
 REM ── Keycloak SSO 동기화용 (.env.dev dev 기본값) ─────────────────────────────
 set "KEYCLOAK_BASE=http://localhost:8081"
 set "KEYCLOAK_REALM=ax-enterprise"
-set "KEYCLOAK_ADMIN=greeme"
-set "KEYCLOAK_ADMIN_PASSWORD=moon4606"
+set "KEYCLOAK_ADMIN=admin"
+for /f "usebackq tokens=1,* delims==" %%a in (`findstr /b "KEYCLOAK_ADMIN_PASSWORD=" "%UNC_ROOT%\AX-Platform\platform\.env.dev"`) do set "%%a=%%b"
 set "SSO_PS1=%UNC_ROOT%\AX-Platform\platform\infra\keycloak\sync-sso-local.ps1"
 set "SSO_LOG=%UNC_ROOT%\.server-logs\sso-sync.log"
 

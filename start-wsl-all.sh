@@ -12,7 +12,7 @@ set -a
 [ -f "$ROOT/AX-Platform/platform/.env.dev" ] && source "$ROOT/AX-Platform/platform/.env.dev"
 set +a
 PG_USER="${POSTGRES_USER:-greeme}"
-PG_PASS="${POSTGRES_PASSWORD:-moon4606}"
+PG_PASS="${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}"
 PG_DB="${POSTGRES_DB:-axedp}"
 OIDC_ISSUER="${KEYCLOAK_BASE:-http://localhost:8081}/realms/ax-enterprise"
 
