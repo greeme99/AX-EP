@@ -103,6 +103,9 @@ echo.
 echo   --- 서비스 포트 상태 ---
 call :report "PostgreSQL " 15432
 call :report "Keycloak   " 8081
+call :report "Redis      " 16379
+call :report "MQTT       " 1883
+call :report "Gateway    " 8080
 call :report "MDM  API   " 4010
 call :report "ERP  API   " 4020
 call :report "WMS  API   " 4030
@@ -113,10 +116,14 @@ call :report "QMS  API   " 4070
 call :report "AX-IMP API " 4110
 call :report "AX-AMP API " 4120
 call :report "AX-HRP API " 4130
+call :report "FPnMRP API " 4140
 call :report "MES  API   " 4000
 call :report "R&D  API   " 4080
 call :report "SCM  API   " 4090
-call :report "ERP  API   " 8000
+call :report "EIS  API   " 4100
+call :report "EHS  API   " 4150
+call :report "EHS Ingest " 4151
+call :report "ERP  Proto " 8000
 call :report "Portal     " 3010
 call :report "MES  Web   " 3000
 call :report "PLM  Web   " 3001
@@ -128,7 +135,8 @@ call :report "R&D  Web   " 3007
 call :report "PM   Web   " 3005
 call :report "EIS  Web   " 3008
 call :report "SCM  Web   " 3009
-call :report "ERP  Web   " 5183
+call :report "EHS  Web   " 3014
+call :report "ERP  Web   " 5184
 echo.
 
 REM ── 5. Chrome 오픈 ──────────────────────────────────────────────────────────
@@ -142,13 +150,15 @@ echo.
 
 echo ================================================================
 echo   Portal URL : %PORTAL_URL%
-echo   Web 11종   : MES(3000) PLM(3001) WMS(3002) CRM(3003) QMS(3004)
-echo                PP/MRP(3006) R^&D(3007) PM(3005) EIS(3008) SCM(3009) ERP(5183)
+echo   Web 12종   : MES(3000) PLM(3001) WMS(3002) CRM(3003) QMS(3004)
+echo                PP/MRP(3006) R^&D(3007) PM(3005) EIS(3008) SCM(3009) EHS(3014) ERP(5184)
 echo   PlatformAPI: MDM(4010) ERP(4020) WMS(4030) PLM(4040)
 echo                Archive(4050) CRM(4060) QMS(4070)
-echo   MotherRust : AX-IMP(4110) AX-AMP(4120) AX-HRP(4130)
-echo   모듈 API   : MES(4000) R^&D(4080) SCM(4090) ERP-proto(8000)
+echo   MotherRust : AX-IMP(4110) AX-AMP(4120) AX-HRP(4130) FPnMRP(4140)
+echo   모듈 API   : MES(4000) R^&D(4080) SCM(4090) EIS(4100) EHS(4150) ERP-proto(8000)
+REM [guard] cmd chcp 65001 UTF-8 line-offset bug: the line after the next one lost its first bytes.
 echo   인프라     : PostgreSQL(15432) Keycloak(8081) + SSO 동기화
+                                rem
 echo   계정       : %ACCOUNT%
 echo   로그 경로  : %UNC_ROOT%\.server-logs
 echo   종료       : AX-EP_WSL_Stop.bat
@@ -171,9 +181,9 @@ exit /b !errorlevel!
 set "R_NAME=%~1"
 call :tcp_up %~2
 if not errorlevel 1 (
-  echo     [ OK ] %R_NAME% :%~2
+  echo     [ OK ] !R_NAME! :%~2
 ) else (
-  echo     [ -- ] %R_NAME% :%~2  ^(미응답^)
+  echo     [ -- ] !R_NAME! :%~2  ^(미응답^)
 )
 exit /b 0
 

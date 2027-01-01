@@ -16,8 +16,7 @@ REM ============================================================================
 set "DISTRO=Ubuntu"
 set "WSL_ROOT=/home/summm1/workspace/AX-EP"
 set "STOP_SH=%WSL_ROOT%/stop-wsl-all.sh"
-set "DEV_COMPOSE=%WSL_ROOT%/AX-Platform/platform/infra/dev/docker-compose.yml"
-set "KC_COMPOSE=%WSL_ROOT%/AX-Platform/platform/infra/keycloak/docker-compose.yml"
+REM  Keycloak 데이터는 컨테이너 안에 있다. compose down 은 계정을 지우므로 docker stop 만 쓴다.
 
 REM ── 플래그 해석 ─────────────────────────────────────────────────────────────
 set "STOP_KC=0"
@@ -33,19 +32,19 @@ echo.
 
 REM ── 1. WSL 내부 앱/API 서비스 종료 ──────────────────────────────────────────
 echo [1/3] WSL(%DISTRO%) 앱/API 서비스 종료 중...
-wsl -d %DISTRO% -- bash %STOP_SH%
+wsl -d %DISTRO% -- env KEEP_INFRA=1 bash %STOP_SH%
 echo   [OK] 앱/API 포트 정리 요청 완료
 echo.
 
 REM ── 2. Docker 인프라 처리 (기본 유지) ───────────────────────────────────────
 echo [2/3] Docker 인프라 (Keycloak :8081, ax-postgres :15432) 처리...
 if "%STOP_KC%"=="1" (
-  wsl -d %DISTRO% -- bash -c "docker compose -f %KC_COMPOSE% down"
+  wsl -d %DISTRO% -- bash -c "docker stop -t 30 ax-keycloak"
   echo   [OK] Keycloak 컨테이너 종료 완료
 )
 if "%STOP_PG%"=="1" (
-  wsl -d %DISTRO% -- bash -c "docker compose -f %DEV_COMPOSE% down"
-  echo   [OK] ax-postgres 컨테이너 종료 완료
+  wsl -d %DISTRO% -- bash -c "docker stop ax-gateway ax-mqtt ax-redis ax-postgres"
+  echo   [OK] ax-postgres, Redis, MQTT, Gateway 컨테이너 종료 완료
 )
 if "%STOP_KC%"=="0" if "%STOP_PG%"=="0" (
   echo   [INFO] Keycloak과 ax-postgres는 데이터 정본 보호를 위해 유지합니다.
@@ -66,10 +65,14 @@ call :report "QMS  API   " 4070
 call :report "AX-IMP API " 4110
 call :report "AX-AMP API " 4120
 call :report "AX-HRP API " 4130
+call :report "FPnMRP API " 4140
 call :report "MES  API   " 4000
 call :report "R&D  API   " 4080
 call :report "SCM  API   " 4090
-call :report "ERP  API   " 8000
+call :report "EIS  API   " 4100
+call :report "EHS  API   " 4150
+call :report "EHS Ingest " 4151
+call :report "ERP  Proto " 8000
 call :report "Portal     " 3010
 call :report "MES  Web   " 3000
 call :report "PLM  Web   " 3001
@@ -78,12 +81,17 @@ call :report "CRM  Web   " 3003
 call :report "QMS  Web   " 3004
 call :report "PPMRP Web  " 3006
 call :report "R&D  Web   " 3007
+call :report "PM   Web   " 3005
 call :report "EIS  Web   " 3008
 call :report "SCM  Web   " 3009
-call :report "ERP  Web   " 5183
+call :report "EHS  Web   " 3014
+call :report "ERP  Web   " 5184
 echo   --- 인프라 ---
 call :report "PostgreSQL " 15432
 call :report "Keycloak   " 8081
+call :report "Redis      " 16379
+call :report "MQTT       " 1883
+call :report "Gateway    " 8080
 echo.
 
 echo ================================================================
@@ -108,8 +116,8 @@ exit /b !errorlevel!
 set "R_NAME=%~1"
 call :tcp_up %~2
 if not errorlevel 1 (
-  echo     [ ON ] %R_NAME% :%~2  ^(아직 실행 중^)
+  echo     [ ON ] !R_NAME! :%~2  ^(아직 실행 중^)
 ) else (
-  echo     [ -- ] %R_NAME% :%~2
+  echo     [ -- ] !R_NAME! :%~2
 )
 exit /b 0
