@@ -240,9 +240,9 @@ start_standalone_web ehs-web 3014 "$ROOT/AX-EHS/apps/ehs-web"
 start_standalone_web erp-web 5184 "$ROOT/AX-ERP/apps/erp-web"
 
 
-# 기동 확인 (Rust 최초 빌드는 더 걸릴 수 있다)
+# 기동 확인 — 모두 뜨면 바로 끝난다. Rust 재빌드를 고려해 최대 6분 기다린다.
 ALL_PORTS="3000 3001 3002 3003 3004 3005 3006 3007 3008 3009 3010 3014 4000 4010 4020 4030 4040 4050 4060 4070 4080 4090 4100 4110 4120 4130 4140 4150 4151 5184 8000 1883 8080 8081 15432 16379"
-for _ in $(seq 45); do
+for _ in $(seq 180); do
   MISSING=""
   for p in $ALL_PORTS; do port_up "$p" || MISSING="$MISSING :$p"; done
   for w in ax-erp-worker ax-wms-worker; do pgrep -x "$w" >/dev/null || MISSING="$MISSING $w"; done
