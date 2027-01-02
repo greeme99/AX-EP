@@ -17,6 +17,8 @@ esac
 set -a
 [ -f "$ROOT/AX-Platform/platform/.env.dev" ] && source "$ROOT/AX-Platform/platform/.env.dev"
 set +a
+# HRP MDM 자격증명과 테스트 비밀번호는 다른 서비스 프로세스에 전달하지 않는다.
+export -n MDM_SNAPSHOT_URL HRP_MDM_TOKEN_URL HRP_MDM_CLIENT_ID HRP_MDM_CLIENT_SECRET HRP_TEST_PASSWORD
 PG_USER="${POSTGRES_USER:-greeme}"
 PG_PASS="${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}"
 PG_DB="${POSTGRES_DB:-axedp}"
@@ -158,6 +160,9 @@ start_mother_rust() {
     export DATABASE_URL="postgresql://${PG_USER}:${PG_PASS}@127.0.0.1:15432/${PG_DB}"
     export KEYCLOAK_ISSUER="$OIDC_ISSUER"
     export INTERNAL_EVENT_SECRET="${INTERNAL_EVENT_SECRET:-ax-internal-dev-secret}"
+    if [ "$app" = "ax-hrp" ]; then
+      export MDM_SNAPSHOT_URL HRP_MDM_TOKEN_URL HRP_MDM_CLIENT_ID HRP_MDM_CLIENT_SECRET
+    fi
     # HRP 사원·부서 이벤트 Fan-Out (MASTER_DATA_STANDARD 2·3단계)
     [ "$app" = "ax-hrp" ] && export HRP_RELAY_MAP='{"com.ax.hrp.employee.synced.v1":[{"target":"amp","url":"http://127.0.0.1:4120/api/v1/internal/events/hrp-employee-synced"},{"target":"mes","url":"http://127.0.0.1:4000/api/internal/events/hrp-employee-synced"},{"target":"pm","url":"http://127.0.0.1:3005/api/internal/events/hrp-employee-synced"},{"target":"ehs","url":"http://127.0.0.1:4150/api/v1/internal/events/hrp-employee-synced"}],"com.ax.hrp.department.synced.v1":[{"target":"amp","url":"http://127.0.0.1:4120/api/v1/internal/events/hrp-department-synced"},{"target":"pm","url":"http://127.0.0.1:3005/api/internal/events/hrp-department-synced"}]}'
     setsid nohup cargo run > "$LOG/$app.log" 2>&1 &
