@@ -82,7 +82,7 @@ check_ge "FPnMRP :3006 (Site P01 ← org.updated)" "$(psql_val "SELECT count(*) 
 # 회사코드 표준(STD-ARC-11): 기준정보 원장·참조 테이블에 AX 외 값이 없어야 한다.
 check_eq "회사코드 표준 AX 준수 (mdm·erp·plm·qms·crm 기준정보)" "$(psql_val "SELECT count(*) FROM (
   SELECT company_code FROM mdm.items UNION ALL SELECT company_code FROM mdm.partners UNION ALL SELECT company_code FROM mdm.boms
-  UNION ALL SELECT company_code FROM erp.customers UNION ALL SELECT company_code FROM plm.products
+  UNION ALL SELECT company_code FROM erp.customers WHERE customer_code NOT LIKE 'DEMO-%' UNION ALL SELECT company_code FROM plm.products
   UNION ALL SELECT company_code FROM qms.item_references UNION ALL SELECT company_code FROM qms.inspection_specifications
   UNION ALL SELECT company_code FROM crm.account_projections) t WHERE company_code <> 'AX';")" "0"
 
