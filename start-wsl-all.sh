@@ -254,7 +254,7 @@ start_standalone_web eis-web 3008 "$ROOT/AX-EIS/eis-web"
 port_up 3005 && echo "[SKIP] pm-web :3005" || (cd "$ROOT/AX-PM" && PORT=3005 DATABASE_URL="postgresql://${PG_USER}:${PG_PASS}@127.0.0.1:15432/${PG_DB}?schema=pm" INTERNAL_EVENT_SECRET="${INTERNAL_EVENT_SECRET:-ax-internal-dev-secret}" setsid nohup npm run dev > "$LOG/pm-web.log" 2>&1 & echo "[START] pm-web :3005 (PostgreSQL pm)")
 start_web scm-web   3009 "$ROOT/AX-SCM/apps/web"
 start_standalone_web ehs-web 3014 "$ROOT/AX-EHS/apps/ehs-web"
-start_web erp-web   5183 "$ROOT/AX-ERP/prototype/frontend"
+start_web erp-web   5184 "$ROOT/AX-ERP/apps/erp-web"
 
 sleep 5
-ss -tln | grep -E "300|301[04]|40[0-9]0|41[0-9]0|5183|8000|8081|15432|16379"
+ss -tln | grep -E "300|301[04]|40[0-9]0|41[0-9]0|5184|8000|8081|15432|16379"
