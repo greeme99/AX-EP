@@ -144,7 +144,19 @@ if ! port_up 4060; then
 else
   echo "[SKIP] ax-crm :4060"
 fi
-start_api qms 4070 qms dual
+if ! port_up 4070; then
+  (
+    cd "$ROOT/AX-QMS/services"
+    export PORT=4070 QMS_PORT=4070
+    export DATABASE_URL="postgresql://${PG_USER}:${PG_PASS}@127.0.0.1:15432/${PG_DB}"
+    export INTERNAL_EVENT_SECRET="${INTERNAL_EVENT_SECRET:-ax-internal-dev-secret}"
+    export EVENT_RELAY_MAP='{"com.ax.qms.customer-claim.status-changed.v1":"http://127.0.0.1:4060/api/v1/internal/events","com.ax.qms.capa.completed.v1":"http://127.0.0.1:4060/api/v1/internal/events","com.ax.qms.defect-code.synced.v1":"http://127.0.0.1:4000/api/internal/events/qms-defect-code-synced","com.ax.qms.characteristic-code.synced.v1":"http://127.0.0.1:4000/api/internal/events/qms-characteristic-code-synced"}'
+    setsid nohup cargo run --bin ax-qms-api > "$LOG/api-qms.log" 2>&1 &
+  )
+  echo "[START] ax-qms(Rust) :4070"
+else
+  echo "[SKIP] ax-qms :4070"
+fi
 
 echo "=== [2.5/4] Mother Rust API 4종(4110~4140) 기동 ==="
 start_mother_rust() {
@@ -177,7 +189,18 @@ REQUIRE_AUTH=true start_mother_rust ax-fpnmrp 4140
 echo "=== [3/4] 모듈 API (4000, 4080, 4090, 4100, 4150, 8000) 기동 ==="
 port_up 4000 || (cd "$ROOT/AX-MES/api" && PORT=4000 INTERNAL_EVENT_SECRET="${INTERNAL_EVENT_SECRET:-ax-internal-dev-secret}" setsid nohup npm run start:dev > "$LOG/mes-api.log" 2>&1 &)
 port_up 4080 || (cd "$ROOT/AX-R&D/apps/api" && PORT=4080 INTERNAL_EVENT_SECRET="${INTERNAL_EVENT_SECRET:-ax-internal-dev-secret}" setsid nohup node dist/main.js > "$LOG/rnd-api.log" 2>&1 &)
-port_up 4090 || (cd "$ROOT/AX-SCM/apps/api" && PORT=4090 DATABASE_URL="postgresql://${PG_USER}:${PG_PASS}@127.0.0.1:15432/${PG_DB}?schema=scm" INTERNAL_EVENT_SECRET="${INTERNAL_EVENT_SECRET:-ax-internal-dev-secret}" setsid nohup node dist/main.js > "$LOG/scm-api.log" 2>&1 &)
+if ! port_up 4090; then
+  (
+    cd "$ROOT/AX-SCM/services"
+    export PORT=4090 SCM_API_PORT=4090
+    export DATABASE_URL="postgresql://${PG_USER}:${PG_PASS}@127.0.0.1:15432/${PG_DB}"
+    export INTERNAL_EVENT_SECRET="${INTERNAL_EVENT_SECRET:-ax-internal-dev-secret}"
+    setsid nohup cargo run --bin ax-scm-api > "$LOG/scm-api.log" 2>&1 &
+  )
+  echo "[START] ax-scm(Rust) :4090"
+else
+  echo "[SKIP] ax-scm :4090"
+fi
 port_up 4100 || (cd "$ROOT/AX-EIS/eis-backend" && PORT=4100 DATABASE_URL="postgresql://${PG_USER}:${PG_PASS}@127.0.0.1:15432/${PG_DB}?options=-c%20search_path%3Deis,public" REDIS_URL="redis://127.0.0.1:16379" INTERNAL_EVENT_SECRET="${INTERNAL_EVENT_SECRET:-ax-internal-dev-secret}" setsid nohup node dist/main.js > "$LOG/eis-api.log" 2>&1 &)
 if ! port_up 4150; then
   (
