@@ -149,6 +149,7 @@ start_mother_rust() {
   local app=$1 port=$2
   port_up "$port" && echo "[SKIP] $app :$port" && return
   local dir="$ROOT/AX-Platform/services/$app"
+  [ "$app" = "ax-hrp" ] && dir="$ROOT/AX-HRP/services/ax-hrp"
   [ -f "$dir/Cargo.toml" ] || { echo "[WARN] $app Cargo.toml 없음 - 건너뜀"; return; }
   command -v cargo >/dev/null 2>&1 || { echo "[WARN] cargo 없음 - $app 건너뜀"; return; }
   (
